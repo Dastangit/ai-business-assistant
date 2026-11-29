@@ -1145,13 +1145,15 @@ html, body { overflow-x: clip; width: 100%; }
   /* Debajo de la apertura, toda la página entra igual que el titular (sube y se enfoca) la primera vez que se ve.
      .ed-anim la pone un script antes de pintar y .is-visto el observador de components/paginas/Inicio.jsx.
      Los títulos h2 entran palabra a palabra; los grupos en fila (cifras, pasos, fotos) uno detrás de otro (--r) */
+  /* Lo que espera al scroll arranca en opacidad 0 (no 0.01): está bajo la primera pantalla, así que no toca el LCP, y
+     PageSpeed, que no baja, lo da por oculto en vez de contarlo como texto sin contraste */
   /* Relleno «backwards» y no «both»: al acabar, el elemento vuelve a sus estilos (el apagado de filas al pasar el ratón sigue) */
-  .ed-anim .ed-revela:not(.ed-h2):not(.is-visto) { opacity: 0.01; transform: translateY(24px); filter: blur(6px); }
+  .ed-anim .ed-revela:not(.ed-h2):not(.is-visto) { opacity: 0; transform: translateY(24px); filter: blur(6px); }
   .ed-anim .ed-revela.is-visto:not(.ed-h2) {
     animation: ed-revela 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--r, 0) * 110ms);
   }
   .ed-palabra-r { display: inline-block; }
-  .ed-anim .ed-h2:not(.is-visto) .ed-palabra-r { opacity: 0.01; transform: translateY(0.45em); filter: blur(6px); }
+  .ed-anim .ed-h2:not(.is-visto) .ed-palabra-r { opacity: 0; transform: translateY(0.45em); filter: blur(6px); }
   .ed-anim .ed-h2.is-visto .ed-palabra-r { animation: ed-palabra 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 45ms); }
 }
 @keyframes ed-palabra { from { opacity: 0.01; transform: translateY(0.45em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
