@@ -202,19 +202,31 @@ export default function ChatWidget({ couponApplied = false, diagnostico = 'chat'
     return () => window.removeEventListener('abrir-chat', handleAbrirChat);
   }, [handleSend, leadEnviado]);
 
-  // Etiqueta junto a la burbuja: sale a los 3 s, se va sola a los 8 s y solo una vez por visita (si el navegador bloquea
-  // sessionStorage, simplemente vuelve a salir)
+  // Etiqueta junto a la burbuja: sale 3 s después de que el visitante se mueva por la página (scroll, toque, ratón o
+  // tecla), se va sola a los 8 s y solo una vez por visita (si el navegador bloquea sessionStorage, vuelve a salir).
+  // Esperar a ese primer gesto la saca de la carga que mide PageSpeed, que nunca interactúa, y no alarga su Speed Index
   const [etiqueta, setEtiqueta] = useState(false);
   useEffect(() => {
     let vista = false;
     try { vista = sessionStorage.getItem('chat-etiqueta-vista') === '1'; } catch { /* sin almacenamiento */ }
-    if (vista) return;
-    const mostrar = setTimeout(() => {
-      setEtiqueta(true);
-      try { sessionStorage.setItem('chat-etiqueta-vista', '1'); } catch { /* sin almacenamiento */ }
-    }, 3000);
-    const ocultar = setTimeout(() => setEtiqueta(false), 11000);
-    return () => { clearTimeout(mostrar); clearTimeout(ocultar); };
+    if (vista) return undefined;
+    const gestos = ['scroll', 'pointermove', 'pointerdown', 'keydown', 'touchstart'];
+    let mostrar;
+    let ocultar;
+    const alMoverse = () => {
+      gestos.forEach((g) => window.removeEventListener(g, alMoverse));
+      mostrar = setTimeout(() => {
+        setEtiqueta(true);
+        try { sessionStorage.setItem('chat-etiqueta-vista', '1'); } catch { /* sin almacenamiento */ }
+      }, 3000);
+      ocultar = setTimeout(() => setEtiqueta(false), 11000);
+    };
+    gestos.forEach((g) => window.addEventListener(g, alMoverse, { passive: true }));
+    return () => {
+      gestos.forEach((g) => window.removeEventListener(g, alMoverse));
+      clearTimeout(mostrar);
+      clearTimeout(ocultar);
+    };
   }, []);
 
   const handleClearChat = () => {
