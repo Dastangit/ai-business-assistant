@@ -104,13 +104,14 @@ p { text-wrap: pretty; }
    PIEZAS COMPARTIDAS
    ========================================= */
 
-/* Logotipo: la X plana del ícono de pestaña + un solo nombre */
+/* Logotipo: monograma DX + un solo nombre. La D toma el color del texto; la X, --brand-mark-x */
 .brand {
   display: inline-flex; align-items: center; gap: 10px;
   color: inherit; text-decoration: none;
   font-size: 14px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap;
 }
-.brand-mark { width: 28px; height: 28px; flex-shrink: 0; display: block; }
+.brand-mark { width: auto; height: 22px; flex-shrink: 0; display: block; }
+.site-header--light .brand, .site-footer--light .brand { --brand-mark-x: var(--brand-on-light); }
 
 /* Etiquetas y números en Geist Mono */
 .label-mono {

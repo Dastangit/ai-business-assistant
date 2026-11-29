@@ -108,8 +108,8 @@ export default function Vip({ t, lang }) {
 
       {/* SECCIÓN HERO VIP */}
       <section style={{ position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', textAlign: 'center', padding: '4rem 1rem 2rem' }}>
-        {/* Logo único: el mismo orbe circular del ícono de pestaña */}
-        <BrandMark className="vip-logo" title="DASTAN X-TECH" size={72} />
+        {/* Logo único: el monograma DX */}
+        <BrandMark className="vip-logo" title="DASTAN X-TECH" size={56} />
         <div style={{ height: '1.5rem' }} />
 
         <span className="label-mono" style={{ color: 'var(--action)', marginBottom: '1.25rem' }}>
