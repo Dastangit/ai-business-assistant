@@ -1,5 +1,7 @@
 'use client';
 import React from 'react';
+import { respuestaWeb } from '@/lib/lexRespuestas';
+import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -29,7 +31,7 @@ const jsonLd = [
     '@type': 'BlogPosting',
     inLanguage: 'en',
     headline: 'How much does a website cost in 2026?',
-    author: { '@type': 'Person', name: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
+    author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
     publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' },
     datePublished: '2026-10-06',
     dateModified: REVISIONES['/en/blog/how-much-does-a-website-cost'],
@@ -70,9 +72,9 @@ export default function BlogPost() {
           How much does a website cost in 2026?
         </h1>
         <div className="byline">
-          <div className="byline-avatar" aria-hidden="true">DT</div>
+          <div className="byline-avatar" aria-hidden="true">AT</div>
           <p className="byline-text">
-            <strong>Dastan Tamayo</strong>
+            <strong>Agustín Tamayo (Dastan)</strong>
             Founder of DASTAN X-TECH · 4 min read
           </p>
         </div>
@@ -80,6 +82,8 @@ export default function BlogPost() {
         <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
           A small business website can cost anything from a few hundred to several thousand dollars: it depends on who builds it and what it needs. At DASTAN X-TECH, building or redesigning a small business website costs <strong>100 USD</strong>, fixed price, and it’s ready in <strong>under 48 hours</strong> once we have your brand and your content. Below is what the US market charges, so you can compare.
         </p>
+
+        <AvisoServicio servicio="web" lang="en" />
 
         <h2 style={h2}>What makes a website cost more or less</h2>
         <ul style={lista}>
@@ -177,14 +181,14 @@ export default function BlogPost() {
 
         <div style={{ background: '#FAF9FC', border: '1px solid var(--line-light)', borderRadius: 'var(--radius-card)', padding: '2rem', marginTop: '3rem', textAlign: 'center' }}>
           <p style={{ color: 'var(--ink)', fontSize: '1.1rem', marginBottom: '1.5rem' }}>
-            Want to know what it would cost you? Start by seeing what your website is missing, for free.
+            Want your website for 100 USD, ready in under 48 hours?
           </p>
           <button
-            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { diagnostico: true } }))}
+            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { pregunta: 'I want a website for my business', respuesta: respuestaWeb('en') } }))}
             type="button"
             className="btn btn-suave"
           >
-            Get your free SEO report
+            I want my website
           </button>
         </div>
       </article>

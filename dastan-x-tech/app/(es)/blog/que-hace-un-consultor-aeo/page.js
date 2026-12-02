@@ -1,5 +1,7 @@
 'use client';
 import React from 'react';
+import { respuestaAeo } from '@/lib/lexRespuestas';
+import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -15,7 +17,7 @@ const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: '¿Qué hace un consultor AEO?',
-  author: { '@type': 'Person', name: 'Dastan Tamayo', jobTitle: 'Fundador', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' } },
+  author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Fundador', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' } },
   publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' },
   datePublished: '2026-10-29',
   dateModified: REVISIONES['/blog/que-hace-un-consultor-aeo'],
@@ -48,9 +50,9 @@ export default function BlogPost() {
           ¿Qué hace un consultor AEO?
         </h1>
         <div className="byline">
-          <div className="byline-avatar" aria-hidden="true">DT</div>
+          <div className="byline-avatar" aria-hidden="true">AT</div>
           <p className="byline-text">
-            <strong>Dastan Tamayo</strong>
+            <strong>Agustín Tamayo (Dastan)</strong>
             Fundador de DASTAN X-TECH · 5 min de lectura
           </p>
         </div>
@@ -58,6 +60,8 @@ export default function BlogPost() {
         <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
           Un consultor AEO prepara tu negocio para que los asistentes de IA —ChatGPT, Gemini, Perplexity o Claude— lo entiendan, se fíen de él y lo recomienden cuando alguien les pregunta por un servicio como el tuyo. Es el trabajo que hacemos en DASTAN X-TECH. Aquí lo contamos paso a paso, con nuestra propia web como ejemplo.
         </p>
+
+        <AvisoServicio servicio="aeo" lang="es" />
 
         <h2 style={h2}>AEO y SEO, en una frase</h2>
         <p style={parrafo}>
@@ -111,7 +115,7 @@ export default function BlogPost() {
             ¿Quieres que la IA recomiende tu negocio?
           </p>
           <button
-            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: 'Quiero información sobre Posicionamiento AEO' }))}
+            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { pregunta: 'Quiero información sobre Posicionamiento AEO', respuesta: respuestaAeo('es') } }))}
             type="button"
             className="btn btn-suave"
           >

@@ -1,5 +1,7 @@
 'use client';
 import React from 'react';
+import { respuestaAeo } from '@/lib/lexRespuestas';
+import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -33,7 +35,7 @@ const jsonLd = [
     '@type': 'BlogPosting',
     inLanguage: 'es',
     headline: 'Cómo aparecer en los resultados de búsqueda con IA',
-    author: { '@type': 'Person', name: 'Dastan Tamayo', jobTitle: 'Fundador', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' } },
+    author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Fundador', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' } },
     publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' },
     datePublished: '2026-11-24',
     dateModified: REVISIONES['/blog/como-aparecer-en-resultados-de-ia'],
@@ -74,9 +76,9 @@ export default function BlogPost() {
           Cómo aparecer en los resultados de búsqueda con IA
         </h1>
         <div className="byline">
-          <div className="byline-avatar" aria-hidden="true">DT</div>
+          <div className="byline-avatar" aria-hidden="true">AT</div>
           <p className="byline-text">
-            <strong>Dastan Tamayo</strong>
+            <strong>Agustín Tamayo (Dastan)</strong>
             Fundador de DASTAN X-TECH · 7 min de lectura
           </p>
         </div>
@@ -84,6 +86,8 @@ export default function BlogPost() {
         <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
           Para aparecer en los resultados de búsqueda con IA, tu web tiene que estar <strong>indexada en el buscador del que tira cada IA</strong>, abierta a su robot y escrita para que una frase se pueda citar como respuesta. No existe un único «índice de la IA»: Google AI Overviews, ChatGPT, Perplexity, Copilot y Gemini leen cada uno de un sitio distinto. En esta guía de SEO para IA (lo que en España llaman GEO) verás de dónde saca sus respuestas cada uno y cómo comprobar si tu negocio está ahí.
         </p>
+
+        <AvisoServicio servicio="aeo" lang="es" />
 
         <h2 style={h2}>De dónde saca sus respuestas cada buscador con IA</h2>
 
@@ -151,7 +155,7 @@ export default function BlogPost() {
             ¿Quieres saber si tu negocio aparece en los resultados de la IA?
           </p>
           <button
-            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: 'Leí la guía de cómo aparecer en los resultados de IA y quiero que mi negocio salga' }))}
+            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { pregunta: 'Leí la guía de cómo aparecer en los resultados de IA y quiero que mi negocio salga', respuesta: respuestaAeo('es', { comprobar: true }) } }))}
             type="button"
             className="btn btn-primary"
           >

@@ -62,7 +62,19 @@ const organizationJsonLd = {
   },
   email: 'dastanxtech.services@gmail.com',
   telephone: '+1-605-500-3653',
-  founder: { '@type': 'Person', name: 'Dastan Tamayo' },
+  founder: {
+    '@type': 'Person',
+    name: 'Agustín Tamayo',
+    alternateName: 'Dastan Tamayo',
+    // Certificado de Semrush Academy (examen aprobado el 29-nov-2026, caduca el 30-nov-2027; id 9efab89dbb)
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'SEO Essentials with Semrush',
+      credentialCategory: 'certificate',
+      identifier: '9efab89dbb',
+      recognizedBy: { '@type': 'Organization', name: 'Semrush Academy', url: 'https://www.semrush.com/academy/' },
+    },
+  },
   sameAs: [
     'https://www.instagram.com/dastan.xtech/',
     'https://www.linkedin.com/in/dastantech',

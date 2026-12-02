@@ -38,7 +38,7 @@ const t = {
     {
       titulo: 'Quiénes somos',
       parrafos: [
-        'Somos Dastan Tamayo, fundador de DASTAN X-TECH, e Isdiel Martínez, consultor y estratega digital. Trabajamos de manera remota con negocios de México, Colombia, Estados Unidos, España y el resto del mundo.',
+        'Somos Agustín Tamayo (Dastan), fundador de DASTAN X-TECH, e Isdiel Martínez, consultor y estratega digital. Trabajamos de manera remota con negocios de México, Colombia, Estados Unidos, España y el resto del mundo.',
       ],
     },
   ],

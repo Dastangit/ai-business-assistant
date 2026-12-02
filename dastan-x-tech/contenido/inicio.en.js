@@ -35,12 +35,12 @@ const t = {
   quienes: {
     etiqueta: 'Team',
     titulo: 'Who we *are*',
-    texto: <>We are <strong>Dastan Tamayo</strong>, founder of DASTAN X-TECH, and <strong>Isdiel Martínez</strong>, digital consultant and strategist. We work with small businesses in any industry —clinics, spas, salons, home services, shops, professional firms— that do great work but don&apos;t show it online: the website doesn&apos;t convince, the WhatsApp number is hard to find or answered late, and when someone asks an AI, it recommends the competition. We work 100% remotely with businesses in the United States, Mexico, Colombia, Spain and the rest of the world.</>,
+    texto: <>We are <strong>Agustín Tamayo (Dastan)</strong>, founder of DASTAN X-TECH, and <strong>Isdiel Martínez</strong>, digital consultant and strategist. We work with small businesses in any industry —clinics, spas, salons, home services, shops, professional firms— that do great work but don&apos;t show it online: the website doesn&apos;t convince, the WhatsApp number is hard to find or answered late, and when someone asks an AI, it recommends the competition. We work 100% remotely with businesses in the United States, Mexico, Colombia, Spain and the rest of the world.</>,
     enlace: 'Our story →',
   },
   // Same order as the photos in components/paginas/Inicio.jsx: Dastan, Isdiel
   equipo: [
-    { nombre: 'Dastan Tamayo', rol: 'Founder of DASTAN X-TECH', alt: 'Dastan Tamayo, founder of DASTAN X-TECH' },
+    { nombre: 'Agustín Tamayo (Dastan)', rol: 'Founder of DASTAN X-TECH', credencial: 'SEO Essentials certificate · Semrush Academy', alt: 'Agustín Tamayo (Dastan), founder of DASTAN X-TECH' },
     { nombre: 'Isdiel Martínez', rol: 'Digital consultant and strategist', alt: 'Isdiel Martínez, digital consultant and strategist at DASTAN X-TECH' },
   ],
   // Prices (fixed) must match PRECIOS in app/api/chat/route.js.

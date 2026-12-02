@@ -36,7 +36,7 @@ export const metadata = {
     url: 'https://dastanxtech.com',
     // La imagen vive en app/opengraph-image.jsx (fuera del route group, para conservar la URL /opengraph-image)
     // ?v=: LinkedIn y WhatsApp guardan la imagen por su URL; súbelo cada vez que cambie el diseño de la imagen
-    images: [{ url: '/opengraph-image?v=3', type: 'image/png', width: 1200, height: 630, alt: 'DASTAN X-TECH | Consultoría digital de alto nivel, diseño web y posicionamiento para pymes' }],
+    images: [{ url: '/opengraph-image?v=4', type: 'image/png', width: 1200, height: 630, alt: 'DASTAN X-TECH | Consultoría digital de alto nivel, diseño web y posicionamiento para pymes' }],
     siteName: 'DASTAN X-TECH',
     locale: 'es_MX',
     type: 'website',
@@ -68,7 +68,19 @@ const organizationJsonLd = {
   },
   email: 'dastanxtech.services@gmail.com',
   telephone: '+1-605-500-3653',
-  founder: { '@type': 'Person', name: 'Dastan Tamayo' },
+  founder: {
+    '@type': 'Person',
+    name: 'Agustín Tamayo',
+    alternateName: 'Dastan Tamayo',
+    // Certificado de Semrush Academy (examen aprobado el 29-nov-2026, caduca el 30-nov-2027; id 9efab89dbb)
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'SEO Essentials with Semrush',
+      credentialCategory: 'certificate',
+      identifier: '9efab89dbb',
+      recognizedBy: { '@type': 'Organization', name: 'Semrush Academy', url: 'https://www.semrush.com/academy/' },
+    },
+  },
   sameAs: [
     'https://www.instagram.com/dastan.xtech/',
     'https://www.linkedin.com/in/dastantech',

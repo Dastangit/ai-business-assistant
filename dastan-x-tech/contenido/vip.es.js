@@ -104,7 +104,7 @@ const t = {
     ],
     boton: 'Quiero la membresía',
   },
-  pie: ['Esta es una propuesta privada. Por favor, no compartas este enlace.', 'Dastan Tamayo e Isdiel Martínez · DASTAN X-TECH'],
+  pie: ['Esta es una propuesta privada. Por favor, no compartas este enlace.', 'Agustín Tamayo (Dastan) e Isdiel Martínez · DASTAN X-TECH'],
 };
 
 export default t;
