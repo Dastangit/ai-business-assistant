@@ -20,6 +20,10 @@ const FAQ = [
     a: 'No. GPTBot is the crawler OpenAI uses for training its models. The one that decides whether you appear in ChatGPT search is OAI-SearchBot. You can block the first and allow the second.',
   },
   {
+    q: 'How do I get my business to appear in AI answers?',
+    a: 'Make sure your website is indexed in Google and Bing, that your robots.txt lets AI search bots in, that each page answers what the customer is looking for in its first sentences, and that other sites (reviews, directories, mentions) confirm your details. With that, ChatGPT, Gemini, Perplexity and Copilot can find your business and cite it in their answers.',
+  },
+  {
     q: 'How do I know how many visits come from AI?',
     a: 'Google Search Console counts AI Overviews and AI Mode inside the normal Web results, without separating them. Visits from ChatGPT, Perplexity or Copilot show up in your analytics as referral traffic from chatgpt.com, perplexity.ai or copilot.microsoft.com.',
   },
@@ -125,7 +129,7 @@ export default function BlogPost() {
           <li><strong>Repeat every month.</strong> AI answers change from one day to the next; what matters is the trend, not a single search.</li>
         </ol>
 
-        <h2 style={h2}>What makes a page get cited</h2>
+        <h2 style={h2}>What makes AI cite your page in its answers</h2>
         <p style={paragraph}>
           Once an AI can read your page, it chooses what to quote. In our checks, the pages that get cited have three things in common:
         </p>

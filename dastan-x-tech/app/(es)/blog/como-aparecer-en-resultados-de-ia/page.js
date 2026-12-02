@@ -20,6 +20,10 @@ const FAQ = [
     a: 'No. GPTBot es el robot que OpenAI usa para entrenar sus modelos. El que decide si sales en las búsquedas de ChatGPT es OAI-SearchBot. Puedes bloquear el primero y permitir el segundo.',
   },
   {
+    q: '¿Cómo hago que mi negocio aparezca en la IA?',
+    a: 'Que tu web esté indexada en Google y en Bing, que tu robots.txt deje pasar a los robots de búsqueda de la IA, que cada página responda en sus primeras frases lo que busca el cliente y que otros sitios (reseñas, directorios, menciones) confirmen tus datos. Con eso, ChatGPT, Gemini, Perplexity y Copilot pueden encontrar tu negocio y citarlo en sus respuestas.',
+  },
+  {
     q: '¿Cómo sé cuántas visitas me llegan desde la IA?',
     a: 'Google Search Console cuenta AI Overviews y el Modo IA dentro de los resultados web normales, sin separarlos. Las visitas desde ChatGPT, Perplexity o Copilot aparecen en tu analítica como tráfico de referencia de chatgpt.com, perplexity.ai o copilot.microsoft.com.',
   },
@@ -125,7 +129,7 @@ export default function BlogPost() {
           <li><strong>Repite cada mes.</strong> Las respuestas de la IA cambian de un día a otro; lo que importa es la tendencia, no una búsqueda suelta.</li>
         </ol>
 
-        <h2 style={h2}>Qué hace que una página se cite</h2>
+        <h2 style={h2}>Qué hace que la IA cite tu página en sus respuestas</h2>
         <p style={parrafo}>
           Cuando la IA ya puede leer tu página, elige qué citar. En nuestras revisiones, las páginas que se citan tienen tres cosas en común:
         </p>

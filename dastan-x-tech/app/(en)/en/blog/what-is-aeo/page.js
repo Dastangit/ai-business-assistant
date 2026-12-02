@@ -55,7 +55,12 @@ export default function BlogPost() {
 
         <AvisoServicio servicio="aeo" lang="en" />
 
-        <h2 style={{ fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' }}>AEO doesn&apos;t replace SEO, it complements it</h2>
+        <h2 style={{ fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' }}>What does AEO stand for?</h2>
+        <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
+          AEO stands for <strong>Answer Engine Optimization</strong>. An answer engine is any tool that replies with an answer instead of a list of links: ChatGPT, Gemini, Perplexity or Google&apos;s AI Overviews. When people search for &quot;AEO SEO&quot;, they mean the same thing: optimizing your business so those engines use it in their answers.
+        </p>
+
+        <h2 style={{ fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' }}>AEO vs SEO: it doesn&apos;t replace it, it complements it</h2>
         <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
           Traditional SEO aims to get Google to show you in a list of ten blue links so the user can choose. AEO aims for something different: getting the AI to read, understand and cite your business as THE answer, without the user having to compare anything. They&apos;re related games, but with different rules.
         </p>

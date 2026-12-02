@@ -5,7 +5,7 @@ import { conImagenHeredada } from '@/lib/metadatos';
 // Semrush (19-22 nov 2026): «seo para ia» ES 480, «posicionamiento en ia» ES 140. En España se dice GEO.
 // Enfoque: qué lee cada buscador con IA y cómo comprobarlo; los pasos comunes están en blogChatgpt.
 const metadata = {
-  title: 'Cómo aparecer en resultados de búsqueda con IA | DASTAN X-TECH',
+  title: 'Cómo aparecer en las respuestas y resultados de la IA',
   description: 'De dónde sacan sus respuestas AI Overviews, ChatGPT, Perplexity, Copilot y Gemini, cómo ver si tu negocio sale en cada uno y qué ajustar. SEO para IA.',
   alternates: alternates('blogResultadosIa', 'es'),
   openGraph: {

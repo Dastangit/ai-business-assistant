@@ -53,7 +53,12 @@ export default function BlogPost() {
 
         <AvisoServicio servicio="aeo" lang="es" />
 
-        <h2 style={{ fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' }}>AEO no reemplaza al SEO, lo complementa</h2>
+        <h2 style={{ fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' }}>¿Qué significa AEO?</h2>
+        <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
+          AEO son las siglas de <strong>Answer Engine Optimization</strong>, optimización para motores de respuesta. Un motor de respuesta es cualquier herramienta que contesta con una respuesta en lugar de una lista de enlaces: ChatGPT, Gemini, Perplexity o los AI Overviews de Google. Cuando alguien busca «AEO SEO» se refiere a lo mismo: optimizar tu negocio para que esos motores lo usen en sus respuestas.
+        </p>
+
+        <h2 style={{ fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' }}>AEO vs SEO: no lo reemplaza, lo complementa</h2>
         <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
           El SEO tradicional busca que Google te muestre en una lista de diez resultados azules para que el usuario elija. El AEO busca algo distinto: que la IA lea, entienda y cite tu negocio como LA respuesta, sin que el usuario tenga que comparar nada. Son juegos relacionados, pero con reglas distintas.
         </p>
