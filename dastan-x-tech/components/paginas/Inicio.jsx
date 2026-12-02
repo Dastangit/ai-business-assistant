@@ -261,7 +261,9 @@ export default function Inicio({ t, lang }) {
                 <figcaption>
                   <strong>{p.nombre}</strong>
                   <span>{p.rol}</span>
-                  {p.credencial && <span className="credencial">{p.credencial}</span>}
+                  {p.credencial && (p.credencialUrl
+                    ? <a className="credencial" href={p.credencialUrl} target="_blank" rel="noopener">{p.credencial}</a>
+                    : <span className="credencial">{p.credencial}</span>)}
                 </figcaption>
               </figure>
             ))}

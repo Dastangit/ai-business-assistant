@@ -406,9 +406,13 @@ html { scroll-padding-top: 84px; }
 .equipo-ficha span { color: var(--text-2); font-size: 15px; }
 /* Certificado bajo el cargo (contenido/inicio: equipo[].credencial) */
 .equipo-ficha .credencial { font-size: 13px; margin-top: 2px; }
+/* Con enlace al PDF del certificado: mismo color que el texto de al lado, subrayado para que se vea que se puede abrir */
+a.credencial { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.equipo-ficha a.credencial { color: var(--text-2); }
+.ed-equipo a.credencial { color: var(--ink-2); }
 /* Nuestra historia (fondo claro): nombres y fotos con los colores de crema */
 .theme-light .equipo-ficha strong { color: var(--ink); }
-.theme-light .equipo-ficha span { color: var(--ink-2); }
+.theme-light .equipo-ficha span, .theme-light .equipo-ficha a.credencial { color: var(--ink-2); }
 .theme-light .equipo-foto { border-color: var(--line-light); }
 /* Historia breve (Quiénes somos): bloque con filete de marca a la izquierda para que se lea como un relato aparte */
 .historia { margin-top: 2rem; padding: 1.5rem 1.5rem 1.5rem 1.4rem; border-left: 3px solid var(--brand); border-radius: 0 var(--radius-card) var(--radius-card) 0; background: var(--surface); }

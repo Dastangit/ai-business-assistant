@@ -72,6 +72,7 @@ const organizationJsonLd = {
       name: 'SEO Essentials with Semrush',
       credentialCategory: 'certificate',
       identifier: '9efab89dbb',
+      url: 'https://static.semrush.com/academy/certificates/9efab89dbb/agustin-tamayo_25.pdf',
       recognizedBy: { '@type': 'Organization', name: 'Semrush Academy', url: 'https://www.semrush.com/academy/' },
     },
   },
