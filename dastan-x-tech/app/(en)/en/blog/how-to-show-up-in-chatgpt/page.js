@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
-import { respuestaAeo } from '@/lib/lexAeo';
-import AvisoAeo from '@/components/AvisoAeo';
+import { respuestaAeo } from '@/lib/lexRespuestas';
+import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -87,7 +87,7 @@ export default function BlogPost() {
           For ChatGPT to recommend your business, it has to be able to <strong>find it, read it and trust it</strong>. The answer can&apos;t be bought: AI names the businesses whose public information is clear, consistent and backed up by other sites. These are the 7 steps we follow, and they work the same for Gemini, Perplexity and Claude.
         </p>
 
-        <AvisoAeo lang="en" />
+        <AvisoServicio servicio="aeo" lang="en" />
 
         <h2 style={h2}>First: check whether ChatGPT already mentions you</h2>
         <p style={paragraph}>

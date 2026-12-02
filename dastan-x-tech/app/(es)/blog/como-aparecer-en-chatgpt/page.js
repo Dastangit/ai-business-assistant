@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
-import { respuestaAeo } from '@/lib/lexAeo';
-import AvisoAeo from '@/components/AvisoAeo';
+import { respuestaAeo } from '@/lib/lexRespuestas';
+import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -87,7 +87,7 @@ export default function BlogPost() {
           Para que ChatGPT recomiende tu negocio, tiene que poder <strong>encontrarlo, leerlo y fiarse de él</strong>. La respuesta no se compra: la IA nombra a los negocios cuya información pública es clara, coherente y está respaldada por otros sitios. Estos son los 7 pasos que seguimos, y sirven igual para Gemini, Perplexity y Claude.
         </p>
 
-        <AvisoAeo lang="es" />
+        <AvisoServicio servicio="aeo" lang="es" />
 
         <h2 style={h2}>Primero: comprueba si ChatGPT ya te nombra</h2>
         <p style={parrafo}>

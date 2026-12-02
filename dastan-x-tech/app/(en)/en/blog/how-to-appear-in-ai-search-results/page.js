@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
-import { respuestaAeo } from '@/lib/lexAeo';
-import AvisoAeo from '@/components/AvisoAeo';
+import { respuestaAeo } from '@/lib/lexRespuestas';
+import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -87,7 +87,7 @@ export default function BlogPost() {
           To appear in AI search results, your website has to be <strong>indexed by the search engine each AI relies on</strong>, open to that AI&apos;s crawler, and written so a sentence can be quoted as an answer. There&apos;s no single &quot;AI index&quot;: Google AI Overviews, ChatGPT, Perplexity, Copilot and Gemini each read from a different place. This guide shows where each one gets its answers and how to check whether your business is there.
         </p>
 
-        <AvisoAeo lang="en" />
+        <AvisoServicio servicio="aeo" lang="en" />
 
         <h2 style={h2}>Where each AI search engine gets its answers</h2>
 

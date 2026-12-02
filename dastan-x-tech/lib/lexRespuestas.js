@@ -1,4 +1,5 @@
-// Respuestas fijas de Lex para los botones de las guías sobre aparecer en la IA (y su caso real).
+// Respuestas fijas de Lex para los botones de las guías: quien pulsa ahí ya se interesa por un servicio concreto.
+// Guías sobre aparecer en la IA (y su caso real): Posicionamiento AEO.
 // Quien pulsa ahí ya se interesa por el Posicionamiento AEO: se le contesta directo sobre ese servicio,
 // sin pasar por la IA y sin desviarlo al diagnóstico SEO gratis. El precio debe coincidir con PRECIOS de app/api/chat/route.js.
 const SERVICIO = {
@@ -16,4 +17,15 @@ export function respuestaAeo(lang = 'es', { comprobar = false } = {}) {
   if (!comprobar) return SERVICIO[l];
   const s = SERVICIO[l];
   return COMPROBAR[l] + s.charAt(0).toLowerCase() + s.slice(1);
+}
+
+// Botones de la guía «cuánto cuesta una página web»: quien la lee quiere una web, así que se le habla del Diseño web
+// (precios de PRECIOS y MXN en app/api/chat/route.js)
+const WEB = {
+  es: 'Nuestro Diseño web cuesta 100 USD (1,900 MXN en México), precio cerrado: renovamos tu web o te la creamos desde cero, con tu marca real, tus servicios explicados y tu WhatsApp siempre visible. Está lista en menos de 48 horas desde que nos das tu marca y tus contenidos. Para empezar, escríbenos por WhatsApp al +16055003653.',
+  en: 'Our Web Design is 100 USD, fixed price: we redo your website or build it from scratch, with your real brand, your services explained and your WhatsApp always in sight. It’s ready in under 48 hours from the moment you send us your brand and your content. To get started, message us on WhatsApp at +16055003653.',
+};
+
+export function respuestaWeb(lang = 'es') {
+  return WEB[lang === 'en' ? 'en' : 'es'];
 }

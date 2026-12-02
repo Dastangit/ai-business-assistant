@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
-import { respuestaAeo } from '@/lib/lexAeo';
-import AvisoAeo from '@/components/AvisoAeo';
+import { respuestaAeo } from '@/lib/lexRespuestas';
+import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -87,7 +87,7 @@ export default function BlogPost() {
           Para aparecer en los resultados de búsqueda con IA, tu web tiene que estar <strong>indexada en el buscador del que tira cada IA</strong>, abierta a su robot y escrita para que una frase se pueda citar como respuesta. No existe un único «índice de la IA»: Google AI Overviews, ChatGPT, Perplexity, Copilot y Gemini leen cada uno de un sitio distinto. En esta guía de SEO para IA (lo que en España llaman GEO) verás de dónde saca sus respuestas cada uno y cómo comprobar si tu negocio está ahí.
         </p>
 
-        <AvisoAeo lang="es" />
+        <AvisoServicio servicio="aeo" lang="es" />
 
         <h2 style={h2}>De dónde saca sus respuestas cada buscador con IA</h2>
 

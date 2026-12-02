@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
-import { respuestaAeo } from '@/lib/lexAeo';
-import AvisoAeo from '@/components/AvisoAeo';
+import { respuestaAeo } from '@/lib/lexRespuestas';
+import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -61,7 +61,7 @@ export default function BlogPost() {
           An AEO consultant gets your business ready so AI assistants —ChatGPT, Gemini, Perplexity or Claude— understand it, trust it and recommend it when someone asks about a service like yours. It’s the work we do at DASTAN X-TECH. Here it is step by step, with our own website as the example.
         </p>
 
-        <AvisoAeo lang="en" />
+        <AvisoServicio servicio="aeo" lang="en" />
 
         <h2 style={h2}>AEO and SEO in one sentence</h2>
         <p style={parrafo}>

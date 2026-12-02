@@ -24,8 +24,8 @@ const QUE_ES_DIAGNOSTICO = 'Diagnóstico SEO gratis (solo para negocios que ya t
 const FORMULARIO = 'se abre un formulario donde la persona escribe su nombre, su web (obligatoria) y su propio número de WhatsApp';
 // Nombres de los botones del chat (deben coincidir con TEXTOS de components/ChatWidget.jsx)
 const BOTONES = {
-  es: { chat: 'Diagnóstico gratis', final: 'Pedir diagnóstico SEO gratis', sinWeb: 'No tengo web: quiero una', rutaAeo: '/servicios/posicionamiento-aeo' },
-  en: { chat: 'Free report', final: 'Get my free SEO report', sinWeb: 'No website yet? I want one', rutaAeo: '/en/services/aeo' },
+  es: { chat: 'Diagnóstico gratis', final: 'Pedir diagnóstico SEO gratis', sinWeb: 'No tengo web: quiero una', rutaAeo: '/servicios/posicionamiento-aeo', rutaWeb: '/servicios/diseno-web' },
+  en: { chat: 'Free report', final: 'Get my free SEO report', sinWeb: 'No website yet? I want one', rutaAeo: '/en/services/aeo', rutaWeb: '/en/services/web-design' },
 };
 const diagnosticoPara = (b) => ({
   chat: {
@@ -39,6 +39,14 @@ const diagnosticoPara = (b) => ({
     revisar: 'Para eso está el diagnóstico SEO gratis.',
     ofrecer: 'ofrece el diagnóstico SEO gratis para ver su caso',
     interes: 'invítala a pedir el diagnóstico SEO gratis con el botón del final de esta página',
+  },
+  // Guía «cuánto cuesta una página web» (GlobalChatWidget): quien la lee quiere una web
+  web: {
+    enfoque: `\n\nENFOQUE DE ESTA PÁGINA (manda sobre lo demás): la persona está leyendo cuánto cuesta una página web. Lo que le interesa es el Diseño web: contesta directo y corto sobre él (precio cerrado, qué incluye y que está lista en menos de 48 horas desde que nos da su marca y sus contenidos; la página del servicio es ${b.rutaWeb}) y, si quiere avanzar, que escriba por WhatsApp al +16055003653. Aquí sí puedes dar el precio aunque no lo pregunte: es el tema de la página. Si ya tiene web y solo quiere arreglar lo urgente, menciona el Arreglo exprés. No le ofrezcas otros servicios por tu cuenta.`,
+    oferta: 'Diagnóstico SEO gratis: en esta página no lo ofrezcas por tu cuenta. Solo si la persona ya tiene web y pregunta qué le falla, dile que puede pedirlo por WhatsApp al +16055003653.',
+    revisar: 'Para ver su caso, que escriba por WhatsApp.',
+    ofrecer: 'ofrece el WhatsApp para ver su caso',
+    interes: 'invítala a escribir por WhatsApp al +16055003653 para pedir su web',
   },
   // Página del Posicionamiento AEO y guías del blog sobre aparecer en la IA (GlobalChatWidget)
   ninguno: {

@@ -14,6 +14,7 @@ import { claveDeRuta, idiomaDeRuta } from '@/lib/i18n';
 // el chat va en su versión clara, con el mismo violeta que la página (#7C3AED). El VIP monta el suyo, oscuro.
 // Guías del blog sobre aparecer en la IA: quien las lee busca el Posicionamiento AEO, así que Lex se centra en ese servicio
 // y no lo desvía al diagnóstico SEO gratis (igual que en la página del servicio).
+// La guía «cuánto cuesta una página web» va con el Diseño web ('web').
 const TEMA_AEO = new Set(['aeo', 'blogAeo', 'blogConsultorAeo', 'blogChatgpt', 'blogResultadosIa', 'blogAuditorAeo']);
 
 export default function GlobalChatWidget() {
@@ -22,6 +23,7 @@ export default function GlobalChatWidget() {
   if (clave === 'vip' || pathname.startsWith('/admin')) return null;
   let diagnostico = 'chat';
   if (TEMA_AEO.has(clave)) diagnostico = 'ninguno';
+  else if (clave === 'blogPrecioWeb') diagnostico = 'web';
   else if (clave === 'disenoWeb' || clave === 'auditoria') diagnostico = 'final';
   return <ChatWidget diagnostico={diagnostico} lang={idiomaDeRuta(pathname)} tono="claro" />;
 }

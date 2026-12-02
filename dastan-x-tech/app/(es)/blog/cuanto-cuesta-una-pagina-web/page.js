@@ -1,5 +1,7 @@
 'use client';
 import React from 'react';
+import { respuestaWeb } from '@/lib/lexRespuestas';
+import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -81,6 +83,8 @@ export default function BlogPost() {
         <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
           Una página web para un negocio pequeño puede costar desde unos cientos hasta varios miles de dólares: depende de quién la haga y de lo que necesite. En DASTAN X-TECH, crear o renovar la web de un negocio cuesta <strong>100 USD</strong> (<strong>1,900 MXN</strong> en México), precio cerrado, y está lista en <strong>menos de 48 horas</strong> desde que tenemos tu marca y tus contenidos. Abajo tienes lo que cobra el mercado en México y en España, para que compares.
         </p>
+
+        <AvisoServicio servicio="web" lang="es" />
 
         <h2 style={h2}>Qué hace que una web cueste más o menos</h2>
         <ul style={lista}>
@@ -177,14 +181,14 @@ export default function BlogPost() {
 
         <div style={{ background: '#FAF9FC', border: '1px solid var(--line-light)', borderRadius: 'var(--radius-card)', padding: '2rem', marginTop: '3rem', textAlign: 'center' }}>
           <p style={{ color: 'var(--ink)', fontSize: '1.1rem', marginBottom: '1.5rem' }}>
-            ¿Quieres saber cuánto te costaría a ti? Empieza por ver qué le falta a tu web, gratis.
+            ¿Quieres tu web por 100 USD, lista en menos de 48 horas?
           </p>
           <button
-            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { diagnostico: true } }))}
+            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { pregunta: 'Quiero una web para mi negocio', respuesta: respuestaWeb('es') } }))}
             type="button"
             className="btn btn-suave"
           >
-            Pide tu diagnóstico SEO gratis
+            Quiero mi web
           </button>
         </div>
       </article>

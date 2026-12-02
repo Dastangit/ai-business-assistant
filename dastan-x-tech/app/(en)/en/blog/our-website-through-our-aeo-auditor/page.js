@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { respuestaAeo } from '@/lib/lexAeo';
+import { respuestaAeo } from '@/lib/lexRespuestas';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';

@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
-import { respuestaAeo } from '@/lib/lexAeo';
-import AvisoAeo from '@/components/AvisoAeo';
+import { respuestaAeo } from '@/lib/lexRespuestas';
+import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -61,7 +61,7 @@ export default function BlogPost() {
           Un consultor AEO prepara tu negocio para que los asistentes de IA —ChatGPT, Gemini, Perplexity o Claude— lo entiendan, se fíen de él y lo recomienden cuando alguien les pregunta por un servicio como el tuyo. Es el trabajo que hacemos en DASTAN X-TECH. Aquí lo contamos paso a paso, con nuestra propia web como ejemplo.
         </p>
 
-        <AvisoAeo lang="es" />
+        <AvisoServicio servicio="aeo" lang="es" />
 
         <h2 style={h2}>AEO y SEO, en una frase</h2>
         <p style={parrafo}>
