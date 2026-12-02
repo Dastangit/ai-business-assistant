@@ -18,9 +18,10 @@ const nextConfig = {
     ].join(', ');
     const markdown = [{ key: 'Content-Type', value: 'text/markdown; charset=utf-8' }];
     // Cabeceras de seguridad básicas para todo el sitio (SEO-006).
-    // La CSP va de momento en modo Report-Only: no bloquea nada y manda los avisos a /api/csp-report
-    // (logs de Vercel). Cuando pasen unos días sin avisos legítimos, cambiar la llave a
-    // Content-Security-Policy. 'unsafe-inline' en scripts hace falta sin nonces (guía de CSP de Next).
+    // CSP activa (SEO-006): estuvo en Report-Only desde el 28-nov y el 2-dic se recorrieron las 60
+    // páginas (sitemap, muestrario, ejemplos y 404) sin ningún aviso. Los avisos que surjan siguen
+    // llegando a /api/csp-report (logs de Vercel). 'unsafe-inline' en scripts hace falta sin nonces
+    // (guía de CSP de Next).
     const csp = [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
@@ -35,7 +36,7 @@ const nextConfig = {
       'report-uri /api/csp-report',
     ].join('; ');
     const seguridad = [
-      { key: 'Content-Security-Policy-Report-Only', value: csp },
+      { key: 'Content-Security-Policy', value: csp },
       { key: 'X-Content-Type-Options', value: 'nosniff' },
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' },

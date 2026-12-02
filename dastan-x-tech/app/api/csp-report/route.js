@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
-// Recibe los avisos de la CSP en modo Report-Only (SEO-006) y los deja en los logs de Vercel.
-// No bloquea nada: sirve para ver qué rompería la política antes de activarla de verdad.
+// Recibe los avisos de la CSP (SEO-006) y los deja en los logs de Vercel.
+// Sirve para ver qué bloquea la política en navegadores reales.
 // Es pública, así que solo registra tres campos recortados.
 export async function POST(request) {
   const body = await request.json().catch(() => null);
