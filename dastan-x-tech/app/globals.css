@@ -404,6 +404,8 @@ html { scroll-padding-top: 84px; }
 .equipo-ficha figcaption { display: flex; flex-direction: column; gap: 2px; }
 .equipo-ficha strong { color: var(--text); font-size: 17px; font-weight: 600; }
 .equipo-ficha span { color: var(--text-2); font-size: 15px; }
+/* Certificado bajo el cargo (contenido/inicio: equipo[].credencial) */
+.equipo-ficha .credencial { font-size: 13px; margin-top: 2px; }
 /* Nuestra historia (fondo claro): nombres y fotos con los colores de crema */
 .theme-light .equipo-ficha strong { color: var(--ink); }
 .theme-light .equipo-ficha span { color: var(--ink-2); }
@@ -1064,6 +1066,7 @@ html, body { overflow-x: clip; width: 100%; }
 }
 .ed-equipo strong { display: block; color: var(--ink); font-size: 16px; font-weight: 600; }
 .ed-equipo span { color: var(--ink-2); font-size: 14px; }
+.ed-equipo .credencial { display: block; margin-top: 4px; font-size: 13px; }
 
 /* Preguntas frecuentes */
 .ed-faq { border-bottom: 1px solid var(--line-light); max-width: 860px; }
@@ -1165,3 +1168,12 @@ html, body { overflow-x: clip; width: 100%; }
   .ed-cinta-banda { overflow-x: auto; }
   .ed-cinta-grupo[aria-hidden] { display: none; }
 }
+
+/* Recuadro del servicio AEO al principio de las guías sobre la IA (components/AvisoAeo.jsx) */
+.aviso-aeo {
+  background: #ECEAF0; border: 1px solid #DDD9E3; border-radius: var(--radius-card);
+  padding: 1.25rem 1.5rem; margin: 0 0 2rem;
+}
+.aviso-aeo-titulo { font-weight: 600; color: var(--ink); margin-bottom: 0.35rem; }
+.aviso-aeo-texto { color: var(--ink-2); line-height: 1.6; margin-bottom: 1rem; }
+.aviso-aeo-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }

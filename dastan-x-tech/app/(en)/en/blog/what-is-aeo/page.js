@@ -1,5 +1,7 @@
 'use client';
 import React from 'react';
+import { respuestaAeo } from '@/lib/lexAeo';
+import AvisoAeo from '@/components/AvisoAeo';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -11,7 +13,7 @@ const articleJsonLd = {
   '@type': 'BlogPosting',
   inLanguage: 'en',
   headline: 'What is AEO (and GEO)? AEO vs SEO, with a real example',
-  author: { '@type': 'Person', name: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
+  author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
   publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' },
   datePublished: '2026-09-23',
   dateModified: REVISIONES['/en/blog/what-is-aeo'],
@@ -40,9 +42,9 @@ export default function BlogPost() {
           What is AEO (and GEO)? AEO vs SEO, with a real example
         </h1>
         <div className="byline">
-          <div className="byline-avatar" aria-hidden="true">DT</div>
+          <div className="byline-avatar" aria-hidden="true">AT</div>
           <p className="byline-text">
-            <strong>Dastan Tamayo</strong>
+            <strong>Agustín Tamayo (Dastan)</strong>
             Founder of DASTAN X-TECH · 5 min read
           </p>
         </div>
@@ -50,6 +52,8 @@ export default function BlogPost() {
         <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
           More and more people don&apos;t search on Google — they ask ChatGPT, Gemini or Perplexity directly. According to BrightLocal&apos;s 2026 Local Consumer Review Survey, 45% of people have already used this kind of AI tool to find local businesses. AEO (Answer Engine Optimization) means preparing your business so those AIs recommend you first.
         </p>
+
+        <AvisoAeo lang="en" />
 
         <h2 style={{ fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' }}>AEO doesn&apos;t replace SEO, it complements it</h2>
         <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
@@ -95,7 +99,7 @@ export default function BlogPost() {
             Want to know whether AI is already recommending you, or your competitors?
           </p>
           <button
-            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: 'I read the post about AEO and I want to know if AI is recommending me' }))}
+            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { pregunta: 'I read the post about AEO and I want to know if AI is recommending me', respuesta: respuestaAeo('en', { comprobar: true }) } }))}
             type="button"
             className="btn btn-primary"
           >

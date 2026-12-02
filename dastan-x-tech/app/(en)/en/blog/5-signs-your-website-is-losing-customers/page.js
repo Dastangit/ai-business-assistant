@@ -10,7 +10,7 @@ const articleJsonLd = {
   '@type': 'BlogPosting',
   inLanguage: 'en',
   headline: '5 signs your website is losing you customers',
-  author: { '@type': 'Person', name: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
+  author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
   publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' },
   datePublished: '2026-09-23',
   dateModified: REVISIONES['/en/blog/5-signs-your-website-is-losing-customers'],
@@ -42,9 +42,9 @@ export default function BlogPost() {
           5 signs your website is losing you customers
         </h1>
         <div className="byline">
-          <div className="byline-avatar" aria-hidden="true">DT</div>
+          <div className="byline-avatar" aria-hidden="true">AT</div>
           <p className="byline-text">
-            <strong>Dastan Tamayo</strong>
+            <strong>Agustín Tamayo (Dastan)</strong>
             Founder of DASTAN X-TECH · 5 min read
           </p>
         </div>

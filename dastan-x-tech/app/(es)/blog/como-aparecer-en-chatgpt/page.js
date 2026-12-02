@@ -1,5 +1,7 @@
 'use client';
 import React from 'react';
+import { respuestaAeo } from '@/lib/lexAeo';
+import AvisoAeo from '@/components/AvisoAeo';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -34,7 +36,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'Cómo hacer que tu negocio aparezca en ChatGPT',
-    author: { '@type': 'Person', name: 'Dastan Tamayo', jobTitle: 'Fundador', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' } },
+    author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Fundador', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' } },
     publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' },
     datePublished: '2026-11-18',
     dateModified: REVISIONES['/blog/como-aparecer-en-chatgpt'],
@@ -74,9 +76,9 @@ export default function BlogPost() {
           Cómo hacer que tu negocio aparezca en ChatGPT
         </h1>
         <div className="byline">
-          <div className="byline-avatar" aria-hidden="true">DT</div>
+          <div className="byline-avatar" aria-hidden="true">AT</div>
           <p className="byline-text">
-            <strong>Dastan Tamayo</strong>
+            <strong>Agustín Tamayo (Dastan)</strong>
             Fundador de DASTAN X-TECH · 6 min de lectura
           </p>
         </div>
@@ -84,6 +86,8 @@ export default function BlogPost() {
         <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
           Para que ChatGPT recomiende tu negocio, tiene que poder <strong>encontrarlo, leerlo y fiarse de él</strong>. La respuesta no se compra: la IA nombra a los negocios cuya información pública es clara, coherente y está respaldada por otros sitios. Estos son los 7 pasos que seguimos, y sirven igual para Gemini, Perplexity y Claude.
         </p>
+
+        <AvisoAeo lang="es" />
 
         <h2 style={h2}>Primero: comprueba si ChatGPT ya te nombra</h2>
         <p style={parrafo}>
@@ -168,7 +172,7 @@ export default function BlogPost() {
             ¿Quieres saber qué le falta a tu negocio para que ChatGPT lo recomiende?
           </p>
           <button
-            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: 'Leí la guía de cómo aparecer en ChatGPT y quiero que la IA recomiende mi negocio' }))}
+            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { pregunta: 'Leí la guía de cómo aparecer en ChatGPT y quiero que la IA recomiende mi negocio', respuesta: respuestaAeo('es', { comprobar: true }) } }))}
             type="button"
             className="btn btn-primary"
           >

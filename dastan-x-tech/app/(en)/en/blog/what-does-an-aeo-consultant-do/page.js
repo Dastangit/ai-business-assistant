@@ -1,5 +1,7 @@
 'use client';
 import React from 'react';
+import { respuestaAeo } from '@/lib/lexAeo';
+import AvisoAeo from '@/components/AvisoAeo';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -15,7 +17,7 @@ const articleJsonLd = {
   '@type': 'BlogPosting',
   inLanguage: 'en',
   headline: 'What does an AEO consultant do?',
-  author: { '@type': 'Person', name: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
+  author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
   publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' },
   datePublished: '2026-10-29',
   dateModified: REVISIONES['/en/blog/what-does-an-aeo-consultant-do'],
@@ -48,9 +50,9 @@ export default function BlogPost() {
           What does an AEO consultant do?
         </h1>
         <div className="byline">
-          <div className="byline-avatar" aria-hidden="true">DT</div>
+          <div className="byline-avatar" aria-hidden="true">AT</div>
           <p className="byline-text">
-            <strong>Dastan Tamayo</strong>
+            <strong>Agustín Tamayo (Dastan)</strong>
             Founder of DASTAN X-TECH · 5 min read
           </p>
         </div>
@@ -58,6 +60,8 @@ export default function BlogPost() {
         <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
           An AEO consultant gets your business ready so AI assistants —ChatGPT, Gemini, Perplexity or Claude— understand it, trust it and recommend it when someone asks about a service like yours. It’s the work we do at DASTAN X-TECH. Here it is step by step, with our own website as the example.
         </p>
+
+        <AvisoAeo lang="en" />
 
         <h2 style={h2}>AEO and SEO in one sentence</h2>
         <p style={parrafo}>
@@ -111,7 +115,7 @@ export default function BlogPost() {
             Want AI to recommend your business?
           </p>
           <button
-            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: "I'd like information about AI Search Optimization (AEO)" }))}
+            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { pregunta: "I'd like information about AI Search Optimization (AEO)", respuesta: respuestaAeo('en') } }))}
             type="button"
             className="btn btn-suave"
           >

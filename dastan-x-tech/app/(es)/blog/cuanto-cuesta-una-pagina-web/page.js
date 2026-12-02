@@ -29,7 +29,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: '¿Cuánto cuesta una página web en 2026?',
-    author: { '@type': 'Person', name: 'Dastan Tamayo', jobTitle: 'Fundador', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' } },
+    author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Fundador', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' } },
     publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' },
     datePublished: '2026-10-06',
     dateModified: REVISIONES['/blog/cuanto-cuesta-una-pagina-web'],
@@ -71,9 +71,9 @@ export default function BlogPost() {
           ¿Cuánto cuesta una página web en 2026?
         </h1>
         <div className="byline">
-          <div className="byline-avatar" aria-hidden="true">DT</div>
+          <div className="byline-avatar" aria-hidden="true">AT</div>
           <p className="byline-text">
-            <strong>Dastan Tamayo</strong>
+            <strong>Agustín Tamayo (Dastan)</strong>
             Fundador de DASTAN X-TECH · 5 min de lectura
           </p>
         </div>

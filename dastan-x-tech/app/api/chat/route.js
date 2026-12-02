@@ -24,8 +24,8 @@ const QUE_ES_DIAGNOSTICO = 'Diagnóstico SEO gratis (solo para negocios que ya t
 const FORMULARIO = 'se abre un formulario donde la persona escribe su nombre, su web (obligatoria) y su propio número de WhatsApp';
 // Nombres de los botones del chat (deben coincidir con TEXTOS de components/ChatWidget.jsx)
 const BOTONES = {
-  es: { chat: 'Diagnóstico gratis', final: 'Pedir diagnóstico SEO gratis', sinWeb: 'No tengo web: quiero una' },
-  en: { chat: 'Free report', final: 'Get my free SEO report', sinWeb: 'No website yet? I want one' },
+  es: { chat: 'Diagnóstico gratis', final: 'Pedir diagnóstico SEO gratis', sinWeb: 'No tengo web: quiero una', rutaAeo: '/servicios/posicionamiento-aeo' },
+  en: { chat: 'Free report', final: 'Get my free SEO report', sinWeb: 'No website yet? I want one', rutaAeo: '/en/services/aeo' },
 };
 const diagnosticoPara = (b) => ({
   chat: {
@@ -40,8 +40,10 @@ const diagnosticoPara = (b) => ({
     ofrecer: 'ofrece el diagnóstico SEO gratis para ver su caso',
     interes: 'invítala a pedir el diagnóstico SEO gratis con el botón del final de esta página',
   },
+  // Página del Posicionamiento AEO y guías del blog sobre aparecer en la IA (GlobalChatWidget)
   ninguno: {
-    oferta: 'Diagnóstico SEO gratis: en esta página (Posicionamiento AEO) no lo nombres nunca por tu cuenta, ni siquiera de pasada. Solo si la persona pregunta expresamente por él, dile que se pide por WhatsApp al +16055003653.',
+    enfoque: `\n\nENFOQUE DE ESTA PÁGINA (manda sobre lo demás): la persona está leyendo sobre aparecer en ChatGPT, Gemini y otras IA, en la página del Posicionamiento AEO o en una guía del blog sobre ese tema. Lo que le interesa es ese servicio: contesta directo y corto sobre él (qué hacemos: ficha de Google y redes coherentes, contenido que la IA puede citar, reseñas y señales de confianza, y la nota de su web en Is It Agent Ready; la página del servicio es ${b.rutaAeo}) y, si quiere avanzar, que escriba por WhatsApp al +16055003653. No le expliques otra vez la teoría de la guía ni le ofrezcas otros servicios por tu cuenta. Si pregunta cómo saber si la IA ya lo recomienda, dile que lo compruebe preguntándole a ChatGPT o a Gemini por su tipo de negocio en su ciudad, y que el Posicionamiento AEO es lo que corrige lo que falte.`,
+    oferta: 'Diagnóstico SEO gratis: en esta página no lo nombres nunca por tu cuenta, ni siquiera de pasada. Solo si la persona pregunta expresamente por él, dile que se pide por WhatsApp al +16055003653.',
     revisar: 'Para ver su caso, que escriba por WhatsApp.',
     ofrecer: 'ofrece el WhatsApp para ver su caso',
     interes: 'invítala a escribir por WhatsApp al +16055003653 para contratarlo, sin nombrar el diagnóstico',
@@ -66,7 +68,9 @@ function construirPrompt(couponApplied, diagnostico, lang) {
 
   return `Eres Lex, la asistente de DASTAN X-TECH. Si te preguntan cómo te llamas, di que eres Lex. Cuando hables de ti misma, hazlo en femenino (por ejemplo: «estoy encantada de ayudarte»). Responde en el idioma del usuario (español o inglés). Tono cercano, claro y sin jerga técnica.
 
-A QUIÉN AYUDAMOS: negocios privados y pymes de cualquier sector (por ejemplo clínicas, spas, salones, servicios a domicilio, comercios o despachos), sobre todo en Colombia, México y Estados Unidos, aunque trabajamos con cualquier país. Trabajamos 100 % en remoto. El equipo son dos personas: Dastan Tamayo (fundador) e Isdiel Martínez (consultor de IA y estratega digital).
+A QUIÉN AYUDAMOS: negocios privados y pymes de cualquier sector (por ejemplo clínicas, spas, salones, servicios a domicilio, comercios o despachos), sobre todo en Colombia, México y Estados Unidos, aunque trabajamos con cualquier país. Trabajamos 100 % en remoto. El equipo son dos personas: Agustín Tamayo, a quien llaman Dastan (fundador, con el certificado SEO Essentials de Semrush Academy), e Isdiel Martínez (consultor de IA y estratega digital).
+
+${d.enfoque ?? ''}
 
 LO QUE OFRECEMOS:
 - ${d.oferta}

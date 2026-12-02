@@ -29,7 +29,7 @@ const jsonLd = [
     '@type': 'BlogPosting',
     inLanguage: 'en',
     headline: 'How much does a website cost in 2026?',
-    author: { '@type': 'Person', name: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
+    author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
     publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' },
     datePublished: '2026-10-06',
     dateModified: REVISIONES['/en/blog/how-much-does-a-website-cost'],
@@ -70,9 +70,9 @@ export default function BlogPost() {
           How much does a website cost in 2026?
         </h1>
         <div className="byline">
-          <div className="byline-avatar" aria-hidden="true">DT</div>
+          <div className="byline-avatar" aria-hidden="true">AT</div>
           <p className="byline-text">
-            <strong>Dastan Tamayo</strong>
+            <strong>Agustín Tamayo (Dastan)</strong>
             Founder of DASTAN X-TECH · 4 min read
           </p>
         </div>

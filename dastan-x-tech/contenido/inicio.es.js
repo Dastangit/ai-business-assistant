@@ -36,12 +36,12 @@ const t = {
   quienes: {
     etiqueta: 'Equipo',
     titulo: 'Quiénes *somos*',
-    texto: <>Somos <strong>Dastan Tamayo</strong>, fundador de DASTAN X-TECH, e <strong>Isdiel Martínez</strong>, consultor y estratega digital. Trabajamos con negocios privados y pymes de cualquier sector —clínicas, spas, salones, servicios a domicilio, comercios, despachos— que hacen un buen trabajo pero no lo reflejan en internet: la web no convence, el WhatsApp no se ve o se contesta tarde, y cuando alguien le pregunta a una IA, recomienda a la competencia. Trabajamos 100 % en remoto con negocios de México, Colombia, Estados Unidos, España y el resto del mundo.</>,
+    texto: <>Somos <strong>Agustín Tamayo (Dastan)</strong>, fundador de DASTAN X-TECH, e <strong>Isdiel Martínez</strong>, consultor y estratega digital. Trabajamos con negocios privados y pymes de cualquier sector —clínicas, spas, salones, servicios a domicilio, comercios, despachos— que hacen un buen trabajo pero no lo reflejan en internet: la web no convence, el WhatsApp no se ve o se contesta tarde, y cuando alguien le pregunta a una IA, recomienda a la competencia. Trabajamos 100 % en remoto con negocios de México, Colombia, Estados Unidos, España y el resto del mundo.</>,
     enlace: 'Nuestra historia →',
   },
   // Mismo orden que las fotos de components/paginas/Inicio.jsx: Dastan, Isdiel
   equipo: [
-    { nombre: 'Dastan Tamayo', rol: 'Fundador de DASTAN X-TECH', alt: 'Dastan Tamayo, fundador de DASTAN X-TECH' },
+    { nombre: 'Agustín Tamayo (Dastan)', rol: 'Fundador de DASTAN X-TECH', credencial: 'Certificado SEO Essentials · Semrush Academy', alt: 'Agustín Tamayo (Dastan), fundador de DASTAN X-TECH' },
     { nombre: 'Isdiel Martínez', rol: 'Consultor y estratega digital', alt: 'Isdiel Martínez, consultor y estratega digital de DASTAN X-TECH' },
   ],
   // Los precios (cerrados) deben coincidir con PRECIOS de app/api/chat/route.js.

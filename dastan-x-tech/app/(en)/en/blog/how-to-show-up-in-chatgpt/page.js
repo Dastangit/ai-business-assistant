@@ -1,5 +1,7 @@
 'use client';
 import React from 'react';
+import { respuestaAeo } from '@/lib/lexAeo';
+import AvisoAeo from '@/components/AvisoAeo';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -33,7 +35,7 @@ const jsonLd = [
     '@type': 'BlogPosting',
     inLanguage: 'en',
     headline: 'How to get your business to show up in ChatGPT',
-    author: { '@type': 'Person', name: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
+    author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
     publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' },
     datePublished: '2026-11-18',
     dateModified: REVISIONES['/en/blog/how-to-show-up-in-chatgpt'],
@@ -74,9 +76,9 @@ export default function BlogPost() {
           How to get your business to show up in ChatGPT
         </h1>
         <div className="byline">
-          <div className="byline-avatar" aria-hidden="true">DT</div>
+          <div className="byline-avatar" aria-hidden="true">AT</div>
           <p className="byline-text">
-            <strong>Dastan Tamayo</strong>
+            <strong>Agustín Tamayo (Dastan)</strong>
             Founder of DASTAN X-TECH · 6 min read
           </p>
         </div>
@@ -84,6 +86,8 @@ export default function BlogPost() {
         <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
           For ChatGPT to recommend your business, it has to be able to <strong>find it, read it and trust it</strong>. The answer can&apos;t be bought: AI names the businesses whose public information is clear, consistent and backed up by other sites. These are the 7 steps we follow, and they work the same for Gemini, Perplexity and Claude.
         </p>
+
+        <AvisoAeo lang="en" />
 
         <h2 style={h2}>First: check whether ChatGPT already mentions you</h2>
         <p style={paragraph}>
@@ -168,7 +172,7 @@ export default function BlogPost() {
             Want to know what your business is missing for ChatGPT to recommend it?
           </p>
           <button
-            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: 'I read the guide on showing up in ChatGPT and I want AI to recommend my business' }))}
+            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { pregunta: 'I read the guide on showing up in ChatGPT and I want AI to recommend my business', respuesta: respuestaAeo('en', { comprobar: true }) } }))}
             type="button"
             className="btn btn-primary"
           >

@@ -1,5 +1,7 @@
 'use client';
 import React from 'react';
+import { respuestaAeo } from '@/lib/lexAeo';
+import AvisoAeo from '@/components/AvisoAeo';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -33,7 +35,7 @@ const jsonLd = [
     '@type': 'BlogPosting',
     inLanguage: 'en',
     headline: 'How to appear in AI search results',
-    author: { '@type': 'Person', name: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
+    author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
     publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' },
     datePublished: '2026-11-24',
     dateModified: REVISIONES['/en/blog/how-to-appear-in-ai-search-results'],
@@ -74,9 +76,9 @@ export default function BlogPost() {
           How to appear in AI search results
         </h1>
         <div className="byline">
-          <div className="byline-avatar" aria-hidden="true">DT</div>
+          <div className="byline-avatar" aria-hidden="true">AT</div>
           <p className="byline-text">
-            <strong>Dastan Tamayo</strong>
+            <strong>Agustín Tamayo (Dastan)</strong>
             Founder of DASTAN X-TECH · 7 min read
           </p>
         </div>
@@ -84,6 +86,8 @@ export default function BlogPost() {
         <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
           To appear in AI search results, your website has to be <strong>indexed by the search engine each AI relies on</strong>, open to that AI&apos;s crawler, and written so a sentence can be quoted as an answer. There&apos;s no single &quot;AI index&quot;: Google AI Overviews, ChatGPT, Perplexity, Copilot and Gemini each read from a different place. This guide shows where each one gets its answers and how to check whether your business is there.
         </p>
+
+        <AvisoAeo lang="en" />
 
         <h2 style={h2}>Where each AI search engine gets its answers</h2>
 
@@ -151,7 +155,7 @@ export default function BlogPost() {
             Want to know whether your business appears in AI search results?
           </p>
           <button
-            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: 'I read the guide on appearing in AI search results and I want my business to show up' }))}
+            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { pregunta: 'I read the guide on appearing in AI search results and I want my business to show up', respuesta: respuestaAeo('en', { comprobar: true }) } }))}
             type="button"
             className="btn btn-primary"
           >

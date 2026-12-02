@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import { respuestaAeo } from '@/lib/lexAeo';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -11,7 +12,7 @@ const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: 'Perfeccionamos nuestra web con nuestro auditor AEO',
-  author: { '@type': 'Person', name: 'Dastan Tamayo', jobTitle: 'Fundador', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' } },
+  author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Fundador', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' } },
   publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' },
   datePublished: '2026-10-03',
   dateModified: REVISIONES['/blog/perfeccionamos-nuestra-web-auditor-aeo'],
@@ -44,9 +45,9 @@ export default function BlogPost() {
           Perfeccionamos nuestra web con nuestro auditor AEO
         </h1>
         <div className="byline">
-          <div className="byline-avatar" aria-hidden="true">DT</div>
+          <div className="byline-avatar" aria-hidden="true">AT</div>
           <p className="byline-text">
-            <strong>Dastan Tamayo</strong>
+            <strong>Agustín Tamayo (Dastan)</strong>
             Fundador de DASTAN X-TECH · 4 min de lectura
           </p>
         </div>
@@ -112,7 +113,7 @@ export default function BlogPost() {
             ¿Quieres saber qué ve la IA cuando lee tu web?
           </p>
           <button
-            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: 'Quiero información sobre Posicionamiento AEO' }))}
+            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { pregunta: 'Quiero información sobre Posicionamiento AEO', respuesta: respuestaAeo('es') } }))}
             type="button"
             className="btn btn-suave"
           >

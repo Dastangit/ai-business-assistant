@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import { respuestaAeo } from '@/lib/lexAeo';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
@@ -12,7 +13,7 @@ const articleJsonLd = {
   '@type': 'BlogPosting',
   inLanguage: 'en',
   headline: 'We perfected our website with our AEO auditor',
-  author: { '@type': 'Person', name: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
+  author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
   publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' },
   datePublished: '2026-10-03',
   dateModified: REVISIONES['/en/blog/our-website-through-our-aeo-auditor'],
@@ -45,9 +46,9 @@ export default function BlogPost() {
           We perfected our website with our AEO auditor
         </h1>
         <div className="byline">
-          <div className="byline-avatar" aria-hidden="true">DT</div>
+          <div className="byline-avatar" aria-hidden="true">AT</div>
           <p className="byline-text">
-            <strong>Dastan Tamayo</strong>
+            <strong>Agustín Tamayo (Dastan)</strong>
             Founder of DASTAN X-TECH · 4 min read
           </p>
         </div>
@@ -113,7 +114,7 @@ export default function BlogPost() {
             Want to know what AI sees when it reads your website?
           </p>
           <button
-            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: "I'd like information about AI Search Optimization (AEO)" }))}
+            onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { pregunta: "I'd like information about AI Search Optimization (AEO)", respuesta: respuestaAeo('en') } }))}
             type="button"
             className="btn btn-suave"
           >

@@ -38,7 +38,7 @@ const t = {
     {
       titulo: 'Who we are',
       parrafos: [
-        "We're Dastan Tamayo, founder of DASTAN X-TECH, and Isdiel Martínez, digital consultant and strategist. We work remotely with businesses in Mexico, Colombia, the United States, Spain and the rest of the world.",
+        "We're Agustín Tamayo (Dastan), founder of DASTAN X-TECH, and Isdiel Martínez, digital consultant and strategist. We work remotely with businesses in Mexico, Colombia, the United States, Spain and the rest of the world.",
       ],
     },
   ],

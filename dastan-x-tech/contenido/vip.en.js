@@ -104,7 +104,7 @@ const t = {
     ],
     boton: 'I want the plan',
   },
-  pie: ['This is a private proposal. Please do not share this link.', 'Dastan Tamayo and Isdiel Martínez · DASTAN X-TECH'],
+  pie: ['This is a private proposal. Please do not share this link.', 'Agustín Tamayo (Dastan) and Isdiel Martínez · DASTAN X-TECH'],
 };
 
 export default t;
