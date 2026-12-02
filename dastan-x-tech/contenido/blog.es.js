@@ -6,7 +6,7 @@ const t = {
     description: 'Guías y casos reales sobre SEO, AEO y diseño web para pequeños negocios: cómo aparecer en Google y en ChatGPT y dejar de perder clientes.',
   },
   titulo: 'Blog de SEO, AEO y diseño web para pymes',
-  subtitulo: 'Notas honestas sobre SEO, AEO, diseño web y auditoría de negocio.',
+  subtitulo: 'Notas honestas sobre SEO, AEO, diseño web y auditoría de negocio. Muchas parten de lo que probamos primero en nuestra propia web, con los números reales, y todas buscan algo práctico que puedas aplicar en tu negocio.',
   posts: [
     {
       clave: 'blogGoogleMaps',

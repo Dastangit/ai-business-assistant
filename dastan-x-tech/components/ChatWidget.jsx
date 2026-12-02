@@ -276,7 +276,7 @@ export default function ChatWidget({ couponApplied = false, diagnostico = 'chat'
       const justNumbers = part.trim().replace(/[\s-]/g, '');
       if (justNumbers === '+16055003653' || justNumbers === '16055003653') {
         return (
-          <a key={index} href="https://wa.me/16055003653" target="_blank" rel="noopener noreferrer">
+          <a key={index} href="https://api.whatsapp.com/send?phone=16055003653" target="_blank" rel="noopener noreferrer">
             +1 605-500-3653
           </a>
         );

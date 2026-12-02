@@ -30,14 +30,14 @@ export default function Privacidad({ t, lang, clave = 'privacidad' }) {
 
         {t.secciones.map((s) => (
           <section key={s.titulo}>
-            <h2 style={h2}>{s.titulo}</h2>
+            <h2 className="privacidad-h2">{s.titulo}</h2>
             {s.bloques.map((b, i) =>
               b.tipo === 'ul' ? (
-                <ul key={i} style={lista}>
+                <ul key={i} className="privacidad-lista">
                   {b.contenido.map((item, j) => <li key={j}>{item}</li>)}
                 </ul>
               ) : (
-                <p key={i} style={p}>{b.contenido}</p>
+                <p key={i} className="art-p">{b.contenido}</p>
               )
             )}
           </section>

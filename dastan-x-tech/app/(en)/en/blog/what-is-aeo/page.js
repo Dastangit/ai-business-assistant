@@ -34,11 +34,11 @@ export default function BlogPost() {
       <SiteHeader tone="light" lang="en" />
       <main id="contenido">
 
-      <article style={{ maxWidth: '720px', margin: '0 auto', padding: '4rem 5% 2rem' }}>
-        <p className="label-mono" style={{ marginBottom: '1rem' }}>
+      <article className="art">
+        <p className="label-mono art-mb">
           Practical guide · September 23, 2026
         </p>
-        <h1 style={{ fontSize: 'clamp(2rem, 5vw, 2.4rem)', fontWeight: '700', color: 'var(--ink)', lineHeight: '1.15', marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>
+        <h1 className="art-h1">
           What is AEO (and GEO)? AEO vs SEO, with a real example
         </h1>
         <div className="byline">
@@ -49,58 +49,58 @@ export default function BlogPost() {
           </p>
         </div>
 
-        <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
+        <p className="art-entrada">
           More and more people don&apos;t search on Google — they ask ChatGPT, Gemini or Perplexity directly. According to BrightLocal&apos;s 2026 Local Consumer Review Survey, 45% of people have already used this kind of AI tool to find local businesses. AEO (Answer Engine Optimization) means preparing your business so those AIs recommend you first.
         </p>
 
         <AvisoServicio servicio="aeo" lang="en" />
 
-        <h2 style={{ fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' }}>What does AEO stand for?</h2>
-        <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
+        <h2 className="art-h2">What does AEO stand for?</h2>
+        <p className="art-p">
           AEO stands for <strong>Answer Engine Optimization</strong>. An answer engine is any tool that replies with an answer instead of a list of links: ChatGPT, Gemini, Perplexity or Google&apos;s AI Overviews. When people search for &quot;AEO SEO&quot;, they mean the same thing: optimizing your business so those engines use it in their answers.
         </p>
 
-        <h2 style={{ fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' }}>AEO vs SEO: it doesn&apos;t replace it, it complements it</h2>
-        <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
+        <h2 className="art-h2">AEO vs SEO: it doesn&apos;t replace it, it complements it</h2>
+        <p className="art-p">
           Traditional SEO aims to get Google to show you in a list of ten blue links so the user can choose. AEO aims for something different: getting the AI to read, understand and cite your business as THE answer, without the user having to compare anything. They&apos;re related games, but with different rules.
         </p>
 
-        <h2 style={{ fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' }}>AEO, GEO or &quot;SEO for AI&quot;: what is it called?</h2>
-        <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
+        <h2 className="art-h2">AEO, GEO or &quot;SEO for AI&quot;: what is it called?</h2>
+        <p className="art-p">
           If you look up what SEO for artificial intelligence is called, you&apos;ll find several names:
         </p>
-        <ul style={{ lineHeight: '1.9', paddingLeft: '1.3rem', marginBottom: '1rem' }}>
+        <ul className="art-lista-mb">
           <li><strong>AEO (Answer Engine Optimization):</strong> the oldest one. It was born with Google&apos;s featured snippets and voice assistants, and today it&apos;s used for ChatGPT, Gemini or Perplexity.</li>
           <li><strong>GEO (Generative Engine Optimization):</strong> popularized by a 2023 academic study with that same name, focused on search engines that write the answer with AI.</li>
           <li><strong>&quot;SEO for AI&quot;, &quot;SEO for ChatGPT&quot; or LLMO:</strong> informal ways of saying the same thing.</li>
         </ul>
-        <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
+        <p className="art-p">
           In practice, they all describe the same work: getting AI assistants to find your business, understand it and recommend it. We call it AEO. If you want to take action, we explain it step by step in <a href={ruta('blogChatgpt', 'en')} className="text-link">how to get your business to show up in ChatGPT</a>.
         </p>
 
-        <h2 style={{ fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' }}>We tested it live</h2>
-        <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
+        <h2 className="art-h2">We tested it live</h2>
+        <p className="art-p">
           We asked Gemini: <em>&quot;What&apos;s the best spa in Medellín?&quot;</em>. The answer wasn&apos;t a generic list — it was 5 real businesses, each with its Google rating (all between 4.4★ and 4.9★), its opening hours, its business category, and 2 or 3 very specific lines about what makes it different: one for its hydrotherapy circuit, another for its deep tissue massages and sound healing, another for its chocolate therapy.
         </p>
-        <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
+        <p className="art-p">
           None of those businesses &quot;paid&quot; to appear there. The AI cited them because their public information was already ready to be cited.
         </p>
 
-        <h2 style={{ fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' }}>What the businesses AI recommends have in common</h2>
-        <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
+        <h2 className="art-h2">What the businesses AI recommends have in common</h2>
+        <p className="art-p">
           Looking at those 5 results, the same pattern always repeats:
         </p>
-        <ul style={{ lineHeight: '1.9', paddingLeft: '1.3rem', marginBottom: '1rem' }}>
+        <ul className="art-lista-mb">
           <li><strong>A complete Google Business Profile</strong> — the right category, up-to-date hours, real reviews and a high, consistent rating.</li>
           <li><strong>Specific content, not generic</strong> — the AI didn&apos;t say &quot;good service and friendly staff&quot; about any of them; it said exactly which treatment each one offers.</li>
           <li><strong>Visible trust signals</strong> — the number and quality of reviews is the first thing the AI uses to decide whom to cite first.</li>
         </ul>
-        <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
+        <p className="art-p">
           That&apos;s exactly what we work on in our <a href={ruta('aeo', 'en')} className="text-link">AI Search Optimization (AEO) service</a>: putting your Google Business Profile and social media in order, creating quotable content about what you really offer, and strengthening the trust signals AI uses to choose.
         </p>
 
-        <div style={{ background: 'var(--ink)', borderRadius: 'var(--radius-card)', padding: '2rem', marginTop: '3rem', textAlign: 'center' }}>
-          <p style={{ color: '#F5F4EF', fontSize: '1.1rem', marginBottom: '1.5rem' }}>
+        <div className="art-cta">
+          <p className="art-cta-texto">
             Want to know whether AI is already recommending you, or your competitors?
           </p>
           <button

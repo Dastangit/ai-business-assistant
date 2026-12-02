@@ -1,4 +1,4 @@
-import BlogIndice from '@/components/paginas/BlogIndice';
+import Pagina from './Pagina';
 import t from '@/contenido/blog.en';
 import { alternates } from '@/lib/i18n';
 import { conImagenHeredada } from '@/lib/metadatos';
@@ -20,5 +20,5 @@ const metadata = {
 export const generateMetadata = conImagenHeredada(metadata);
 
 export default function BlogIndexPageEn() {
-  return <BlogIndice t={t} lang="en" />;
+  return <Pagina />;
 }

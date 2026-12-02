@@ -33,6 +33,15 @@ const t = {
       titulo: 'We test everything on our own website first',
       parrafos: [
         "Before we offer you anything, we try it on dastanxtech.com. If a technique doesn't work on our own website, we won't sell it to you.",
+        'When we review our own website, we publish what we find on the blog, mistakes included: what was wrong and how we fixed it. That way you can see the method working before you hire us.',
+        'Today dastanxtech.com scores 100 in every PageSpeed Insights category, on mobile and desktop, and we keep checking it with Search Console, Semrush and our own AEO auditor. Agustín also holds the SEO Essentials certification from Semrush Academy.',
+      ],
+    },
+    {
+      titulo: 'How we work',
+      parrafos: [
+        'Every project starts with a report: we look at how people find you today on Google, Google Maps and in AI answers, and we explain it in plain language, without jargon.',
+        'Then you decide. Agustín designs and builds the websites and tools, and Isdiel handles strategy and marketing. We work in English and Spanish, always remotely.',
       ],
     },
     {

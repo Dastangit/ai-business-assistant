@@ -10,7 +10,7 @@ const t = {
   },
   etiqueta: 'Servicios',
   titulo: <>Tres servicios pensados para que tu negocio <span className="accent-light">no pierda ni un cliente</span></>,
-  subtitulo: 'Cada decisión, en cada servicio, parte de la misma pregunta: ¿esto ayuda de verdad a este negocio?',
+  subtitulo: 'Cada decisión, en cada servicio, parte de la misma pregunta: ¿esto ayuda de verdad a este negocio? Todos tienen precio cerrado, se hacen en remoto y empiezan con un diagnóstico gratis.',
   tarjetas: [
     { clave: 'disenoWeb', title: 'Diseño web', tagline: 'Renovamos tu web actual con tu marca real, en menos de 48 horas.' },
     { clave: 'auditoria', title: 'Auditoría Completa', tagline: 'Sabemos exactamente dónde tu negocio pierde tiempo y dinero.' },

@@ -10,7 +10,7 @@ const t = {
   },
   etiqueta: 'Services',
   titulo: <>Three services designed so your business <span className="accent-light">never loses a customer</span></>,
-  subtitulo: 'Every decision, in every service, starts with the same question: does this really help this business?',
+  subtitulo: 'Every decision, in every service, starts with the same question: does this really help this business? They all have fixed prices, are done remotely and start with a free report.',
   tarjetas: [
     { clave: 'disenoWeb', title: 'Web Design', tagline: 'We rebuild your current website with your real brand, in under 48 hours.' },
     { clave: 'auditoria', title: 'Digital Business Audit', tagline: 'We pinpoint exactly where your business is losing time and money.' },

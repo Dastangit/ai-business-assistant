@@ -110,7 +110,14 @@ p { text-wrap: pretty; }
   color: inherit; text-decoration: none;
   font-size: 14px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap;
 }
-.brand-mark { width: auto; height: 22px; flex-shrink: 0; display: block; }
+.brand-mark { position: relative; width: 57px; height: 22px; flex-shrink: 0; display: block; }
+.brand-mark-d, .brand-mark-x {
+  position: absolute; inset: 0;
+  -webkit-mask: var(--brand-mask) center / contain no-repeat;
+  mask: var(--brand-mask) center / contain no-repeat;
+}
+.brand-mark-d { --brand-mask: url(/marca/dx-mascara-d.svg); background: currentColor; }
+.brand-mark-x { --brand-mask: url(/marca/dx-mascara-x.svg); background: var(--brand-mark-x, var(--brand)); }
 .site-header--light .brand, .site-footer--light .brand { --brand-mark-x: var(--brand-on-light); }
 
 /* Etiquetas y números en Geist Mono */
@@ -414,6 +421,8 @@ a.credencial { color: inherit; text-decoration: underline; text-underline-offset
 .theme-light .equipo-ficha strong { color: var(--ink); }
 .theme-light .equipo-ficha span, .theme-light .equipo-ficha a.credencial { color: var(--ink-2); }
 .theme-light .equipo-foto { border-color: var(--line-light); }
+/* Fondo mientras carga la foto (en Nuestra historia no se usa el desenfoque de next/image: pesaba 2,7 KB por página) */
+.equipo-foto { background: var(--line-light); }
 /* Historia breve (Quiénes somos): bloque con filete de marca a la izquierda para que se lea como un relato aparte */
 .historia { margin-top: 2rem; padding: 1.5rem 1.5rem 1.5rem 1.4rem; border-left: 3px solid var(--brand); border-radius: 0 var(--radius-card) var(--radius-card) 0; background: var(--surface); }
 .historia-titulo { color: var(--text); font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.75rem; }
@@ -440,7 +449,7 @@ a.credencial { color: inherit; text-decoration: underline; text-underline-offset
   border-radius: var(--radius-card); padding: 2.5rem;
   display: flex; flex-direction: column; justify-content: center; gap: 1rem;
 }
-.servicio-hero-card h3, .servicio-hero-card-titulo { font-size: 1.5rem; font-weight: 600; text-wrap: balance; }
+.servicio-hero-card h2, .servicio-hero-card h3, .servicio-hero-card-titulo { font-size: 1.5rem; font-weight: 600; text-wrap: balance; }
 .servicio-hero-card .dot-list { color: var(--ink-2); }
 .servicio-hero-card .dot-list li::before { background: var(--brand-on-light); }
 
@@ -1181,3 +1190,45 @@ html, body { overflow-x: clip; width: 100%; }
 .aviso-aeo-titulo { font-weight: 600; color: var(--ink); margin-bottom: 0.35rem; }
 .aviso-aeo-texto { color: var(--ink-2); line-height: 1.6; margin-bottom: 1rem; }
 .aviso-aeo-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+
+/* Artículos del blog: antes eran estilos en línea repetidos en cada página (Semrush: proporción texto/HTML baja) */
+.art-p { line-height: 1.8; margin-bottom: 1rem; }
+.art { max-width: 720px; margin: 0 auto; padding: 4rem 5% 2rem; }
+.art-mb { margin-bottom: 1rem; }
+.art-h1 { font-size: clamp(2rem, 5vw, 2.4rem); font-weight: 700; color: var(--ink); line-height: 1.15; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+.art-entrada { font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem; }
+.art-h2 { font-size: 1.5rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; margin-top: 2.5rem; margin-bottom: 1rem; }
+.art-cta { background: var(--ink); border-radius: var(--radius-card); padding: 2rem; margin-top: 3rem; text-align: center; }
+.art-cta-texto { color: #F5F4EF; font-size: 1.1rem; margin-bottom: 1.5rem; }
+.art-cta-claro { background: #FAF9FC; border: 1px solid var(--line-light); border-radius: var(--radius-card); padding: 2rem; margin-top: 3rem; text-align: center; }
+.art-cta-claro-texto { color: var(--ink); font-size: 1.1rem; margin-bottom: 1.5rem; }
+.art-lista { line-height: 1.9; padding-left: 1.3rem; }
+.art-lista-mb { line-height: 1.9; padding-left: 1.3rem; margin-bottom: 1rem; }
+.art-cta-texto-corto { color: #F5F4EF; font-size: 1.1rem; margin-bottom: 1rem; }
+.art-volver { display: inline-block; color: #2DD4BF; font-weight: bold; text-decoration: none; margin-bottom: 1.5rem; }
+.art-faq { display: flex; flex-direction: column; gap: 1.5rem; }
+.art-faq-p { font-size: 1.1rem; margin-bottom: 0.6rem; color: var(--ink); }
+.art-faq-r { color: var(--ink-2); line-height: 1.6; margin: 0; }
+
+/* Nuestra historia */
+.historia-h2 { font-size: 1.4rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; margin: 2.2rem 0 0.8rem; }
+.historia-p { line-height: 1.8; margin-bottom: 1rem; font-size: 1.1rem; }
+.historia-mt-25 { margin-top: 2.5rem; }
+.historia-mt-2 { margin-top: 2rem; }
+
+/* Índice del blog */
+.blog-indice-cabecera { padding: 5rem 5% 2rem; text-align: center; }
+.blog-indice-h1 { font-size: clamp(2rem, 5vw, 2.6rem); font-weight: 700; color: var(--ink); letter-spacing: -0.025em; }
+.blog-indice-intro { color: var(--ink-2); max-width: 550px; margin: 1rem auto 0; }
+.blog-indice-lista { padding: 2rem 5% 6rem; max-width: 700px; margin: 0 auto; }
+.blog-indice-entrada { display: block; padding: 2rem 0; border-top: 1px solid var(--line-light); text-decoration: none; color: inherit; }
+.blog-indice-fecha { margin-bottom: 0.5rem; }
+.blog-indice-h2 { font-size: 1.4rem; font-weight: 600; margin-bottom: 0.6rem; color: var(--ink); letter-spacing: -0.01em; }
+.blog-indice-resumen { color: var(--ink-2); line-height: 1.5; margin: 0; }
+
+/* Constantes de estilo de los artículos y las páginas legales, pasadas a clases */
+.art-h3 { font-size: 1.15rem; font-weight: 600; color: var(--ink); margin-top: 1.75rem; margin-bottom: 0.5rem; }
+.art-h3x { font-size: 1.15rem; font-weight: 600; color: var(--ink); margin-top: 1.5rem; margin-bottom: 0.6rem; }
+.art-fuente { font-size: 0.9rem; color: var(--ink-2); line-height: 1.6; margin-bottom: 1rem; }
+.privacidad-h2 { font-size: 1.4rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; margin-top: 2.5rem; margin-bottom: 1rem; }
+.privacidad-lista { line-height: 1.8; margin-bottom: 1rem; padding-left: 1.25rem; }

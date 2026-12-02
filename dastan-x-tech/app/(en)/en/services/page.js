@@ -1,4 +1,4 @@
-import Servicios from '@/components/paginas/Servicios';
+import Pagina from './Pagina';
 import t from '@/contenido/servicios.en';
 import { alternates } from '@/lib/i18n';
 import { conImagenHeredada } from '@/lib/metadatos';
@@ -20,5 +20,5 @@ export const generateMetadata = conImagenHeredada(metadata);
 
 // /en/services: same layout as /servicios (components/paginas/Servicios.jsx), copy in contenido/servicios.en.js
 export default function ServicesPage() {
-  return <Servicios t={t} lang="en" />;
+  return <Pagina />;
 }

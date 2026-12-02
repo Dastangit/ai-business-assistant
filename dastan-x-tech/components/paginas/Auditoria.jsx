@@ -52,7 +52,7 @@ export default function Auditoria({ t, lang }) {
 
         {/* TARJETA DEL HERO */}
         <div className="servicio-hero-visual servicio-hero-card">
-          <h3>{t.hero.tarjetaTitulo}</h3>
+          <h2>{t.hero.tarjetaTitulo}</h2>
           <ul className="dot-list">
             {t.hero.tarjetaItems.map((item) => <li key={item}>{item}</li>)}
           </ul>
@@ -156,7 +156,7 @@ export default function Auditoria({ t, lang }) {
           <button type="button" className="btn btn-outline-light" onClick={() => abrirChat({ diagnostico: true })}>
             {t.cierre.botonDiagnostico}
           </button>
-          <a href={`https://wa.me/16055003653?text=${encodeURIComponent(t.cierre.whatsappTexto)}`} target="_blank" rel="noopener noreferrer" className="text-link">
+          <a href={`https://api.whatsapp.com/send?phone=16055003653&text=${encodeURIComponent(t.cierre.whatsappTexto)}`} target="_blank" rel="noopener noreferrer" className="text-link">
             {t.cierre.whatsappEnlace}
           </a>
         </div>

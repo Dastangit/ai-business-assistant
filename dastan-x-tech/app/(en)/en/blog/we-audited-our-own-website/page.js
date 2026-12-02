@@ -3,6 +3,7 @@ import React from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { REVISIONES } from '@/lib/revisiones';
+import { ruta } from '@/lib/i18n';
 
 // English version of /blog/auditamos-nuestra-propia-web. If the Spanish article changes, change this one too.
 // It's a dated case study: it describes the site as it was on September 22, 2026.
@@ -34,11 +35,11 @@ export default function BlogPost() {
       <SiteHeader tone="light" lang="en" />
       <main id="contenido">
 
-      <article style={{ maxWidth: '720px', margin: '0 auto', padding: '4rem 5% 2rem' }}>
-        <p className="label-mono" style={{ marginBottom: '1rem' }}>
+      <article className="art">
+        <p className="label-mono art-mb">
           Internal case study · September 22, 2026
         </p>
-        <h1 style={{ fontSize: 'clamp(2rem, 5vw, 2.4rem)', fontWeight: '700', color: 'var(--ink)', lineHeight: '1.15', marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>
+        <h1 className="art-h1">
           We audited our own website with our Digital Business Audit
         </h1>
         <div className="byline">
@@ -49,19 +50,19 @@ export default function BlogPost() {
           </p>
         </div>
 
-        <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
+        <p className="art-entrada">
           We sell a Digital Business Audit that reviews where a business is losing time and customers, with real evidence, not guesswork. It seemed fair to hold ourselves to the same standard before asking anyone else to. This is what we found on <strong>dastanxtech.com</strong>, without dressing anything up.
         </p>
 
-        <h2 style={h2}>What was already good</h2>
-        <ul style={{ lineHeight: '1.9', paddingLeft: '1.3rem' }}>
+        <h2 className="art-h2">What was already good</h2>
+        <ul className="art-lista">
           <li>Complete metadata (title, description, Open Graph, Twitter Card, canonical) on every page.</li>
           <li><code>sitemap.xml</code> and <code>robots.txt</code> set up correctly, HTTPS active, responsive design.</li>
           <li>Google Search Console property verified.</li>
         </ul>
 
-        <h2 style={h2}>What we found wrong</h2>
-        <ul style={{ lineHeight: '1.9', paddingLeft: '1.3rem' }}>
+        <h2 className="art-h2">What we found wrong</h2>
+        <ul className="art-lista">
           <li>Zero external presence: no mention of the brand in any directory, indexed social network or third-party site.</li>
           <li>No Google Business Profile.</li>
           <li>Not a single review or testimonial published anywhere.</li>
@@ -70,25 +71,35 @@ export default function BlogPost() {
           <li>Being new, the site didn&apos;t show up in Google&apos;s index yet.</li>
         </ul>
 
-        <h2 style={h2}>What we&apos;ve already fixed</h2>
-        <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
+        <h2 className="art-h2">What we&apos;ve already fixed</h2>
+        <p className="art-p">
           We added FAQs and <code>FAQPage</code> schema to the three service pages, added site-wide <code>Organization</code> structured data, translated the stray English text, and linked the founder&apos;s LinkedIn profile in the structured data as a first external signal.
         </p>
 
-        <h2 style={h2}>What&apos;s still pending</h2>
-        <p style={{ lineHeight: '1.8', marginBottom: '1rem' }}>
+        <h2 className="art-h2">What&apos;s still pending</h2>
+        <p className="art-p">
           Getting our first real customer reviews, adding more directories and external mentions, and keeping on publishing content like this. Google indexing hadn&apos;t arrived yet — that&apos;s expected for a domain only a few weeks old, and we&apos;re monitoring it.
         </p>
 
-        <div style={{ background: 'var(--ink)', borderRadius: 'var(--radius-card)', padding: '2rem', marginTop: '3rem', textAlign: 'center' }}>
-          <p style={{ color: '#F5F4EF', fontSize: '1.1rem', marginBottom: '1.5rem' }}>
+        <h2 className="art-h2">What happened next (December 2026 update)</h2>
+        <p className="art-p">
+          We followed the plan from this audit. We set up profiles on directories such as Clutch, GoodFirms, TechBehemoths, Sortlist and Trustpilot, and Google now indexes our pages. We also ran the review twice more: with our <a href={ruta('blogDiagnosticoSeo', 'en')} className="text-link">SEO report</a> and with <a href={ruta('blogAuditorAeo', 'en')} className="text-link">our AEO auditor</a>, where we went from 94 to 97 out of 100.
+        </p>
+        <p className="art-p">
+          What is still missing is reviews: they will come with our first clients. We share that here like everything else, because an honest audit also shows what is not solved yet.
+        </p>
+        <p className="art-p">
+          If you want to do the same with your website, start with the basics on this list: a complete Google Business Profile, profiles on the directories in your industry and FAQs on your service pages. They are small changes that help Google and AI understand what you do.
+        </p>
+
+        <div className="art-cta">
+          <p className="art-cta-texto">
             Want to know what we&apos;d find in your business?
           </p>
           <button
             onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { diagnostico: true } }))}
             type="button"
-            className="btn btn-primary"
-          >
+            className="btn btn-primary">
             Get my free SEO report
           </button>
         </div>
