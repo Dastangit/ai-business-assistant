@@ -86,6 +86,9 @@ const organizationJsonLd = {
     'https://www.linkedin.com/in/dastantech',
     'https://www.youtube.com/@Dastanxtech',
     'https://www.trustpilot.com/review/dastanxtech.com',
+    'https://clutch.co/profile/dastan-x-tech',
+    'https://www.goodfirms.co/company/dastan-x-tech',
+    'https://techbehemoths.com/company/dastan-x-tech',
   ],
   contactPoint: {
     '@type': 'ContactPoint',

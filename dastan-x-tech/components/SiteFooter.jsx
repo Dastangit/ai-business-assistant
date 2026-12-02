@@ -57,12 +57,12 @@ const TEXTOS = {
   es: {
     lema: 'Consultoría digital de alto nivel para negocios privados y pymes. En remoto, para Colombia, México, Estados Unidos y el resto del mundo.',
     servicios: 'Servicios', auditoriaGratis: 'Auditoría web gratis', secciones: 'Secciones', privacidad: 'Aviso legal y de privacidad', condiciones: 'Condiciones de compra',
-    perfil: 'Perfil en TechBehemoths',
+    perfiles: 'Opiniones y perfiles',
   },
   en: {
     lema: 'High-level digital consulting for small businesses. Fully remote, serving the United States, Mexico, Colombia and the rest of the world.',
     servicios: 'Services', auditoriaGratis: 'Free website audit', secciones: 'Sections', privacidad: 'Legal and privacy notice', condiciones: 'Terms of purchase',
-    perfil: 'TechBehemoths profile',
+    perfiles: 'Reviews and profiles',
   },
 };
 
@@ -97,8 +97,11 @@ export default function SiteFooter({ tone = 'light', lang = 'es' }) {
         </ul>
       </div>
       <p className="site-footer-legal">© 2026 DASTAN X-TECH · <a href={ruta('privacidad', lang)}>{t.privacidad}</a> · <a href={ruta('condiciones', lang)}>{t.condiciones}</a>
-        {/* Enlace de verificación de TechBehemoths: debe ser follow (sin nofollow) */}
-        {' · '}<a href="https://techbehemoths.com/company/dastan-x-tech" target="_blank" rel="noopener" data-techbehemoths-verification>{t.perfil}</a></p>
+        {/* Perfiles de reseñas. El de TechBehemoths es su enlace de verificación: debe ser follow (sin nofollow) */}
+        <br />{t.perfiles}: <a href="https://clutch.co/profile/dastan-x-tech" target="_blank" rel="noopener">Clutch</a>
+        {' · '}<a href="https://www.trustpilot.com/review/dastanxtech.com" target="_blank" rel="noopener">Trustpilot</a>
+        {' · '}<a href="https://www.goodfirms.co/company/dastan-x-tech" target="_blank" rel="noopener">GoodFirms</a>
+        {' · '}<a href="https://techbehemoths.com/company/dastan-x-tech" target="_blank" rel="noopener" data-techbehemoths-verification>TechBehemoths</a></p>
     </footer>
   );
 }

@@ -5,7 +5,7 @@ import { conImagenHeredada } from '@/lib/metadatos';
 // Semrush (Nov 22, 2026): «how to appear in ai search results», US 320/month, KD 19.
 // Angle: what each AI search engine reads and how to check it; the common steps live in blogChatgpt.
 const metadata = {
-  title: 'How to appear in AI search results (2026 guide) | DASTAN X-TECH',
+  title: 'How to appear in AI search results and AI answers',
   description: 'Where Google AI Overviews, ChatGPT, Perplexity, Copilot and Gemini get their answers, how to check whether your business appears in each one and what to set up.',
   alternates: alternates('blogResultadosIa', 'en'),
   openGraph: {
