@@ -4,7 +4,8 @@ import { conImagenHeredada } from '@/lib/metadatos';
 
 // Metadatos propios: sin este archivo el artículo heredaba el título y la descripción del home
 const metadata = {
-  title: 'Qué es AEO (y GEO): el SEO para IA, con un ejemplo real',
+  // Distinto del H1 (Semrush avisa si título y H1 son iguales); menos de 60 caracteres
+  title: 'Qué es AEO y GEO: guía del SEO para IA con ejemplo',
   description: 'Qué es el AEO, en qué se diferencia del GEO y del SEO y qué tienen en común los negocios que la IA recomienda, con un ejemplo real de Gemini.',
   alternates: alternates('blogAeo', 'es'),
   openGraph: {

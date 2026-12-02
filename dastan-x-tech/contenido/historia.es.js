@@ -33,6 +33,15 @@ const t = {
       titulo: 'Probamos todo primero en nuestra web',
       parrafos: [
         'Antes de ofrecerte algo, lo probamos en dastanxtech.com. Si una técnica no funciona en nuestra propia web, no te la vendemos.',
+        'Cuando revisamos nuestra propia web, publicamos en el blog lo que encontramos, errores incluidos: qué fallaba y cómo lo corregimos. Así puedes ver el método funcionando antes de contratarnos.',
+        'Hoy dastanxtech.com saca 100 en todas las puntuaciones de PageSpeed Insights, en móvil y en escritorio, y la seguimos revisando con Search Console, Semrush y nuestro propio auditor AEO. Agustín tiene además la certificación SEO Essentials de Semrush Academy.',
+      ],
+    },
+    {
+      titulo: 'Cómo trabajamos',
+      parrafos: [
+        'Cada proyecto empieza con un diagnóstico: miramos cómo te encuentra hoy la gente en Google, en Google Maps y en las respuestas de la IA, y te lo explicamos en un informe claro, sin tecnicismos.',
+        'Después decides tú. Agustín diseña y construye las webs y las herramientas, e Isdiel se encarga de la estrategia y el marketing. Trabajamos en español y en inglés, siempre en remoto.',
       ],
     },
     {

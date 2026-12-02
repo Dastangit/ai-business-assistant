@@ -34,11 +34,11 @@ export default function BlogPost() {
       <SiteHeader tone="light" lang="en" />
       <main id="contenido">
 
-      <article style={{ maxWidth: '720px', margin: '0 auto', padding: '4rem 5% 2rem' }}>
-        <p className="label-mono" style={{ marginBottom: '1rem' }}>
+      <article className="art">
+        <p className="label-mono art-mb">
           Practical guide · September 23, 2026
         </p>
-        <h1 style={{ fontSize: 'clamp(2rem, 5vw, 2.4rem)', fontWeight: '700', color: 'var(--ink)', lineHeight: '1.15', marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>
+        <h1 className="art-h1">
           5 signs your website is losing you customers
         </h1>
         <div className="byline">
@@ -49,53 +49,60 @@ export default function BlogPost() {
           </p>
         </div>
 
-        <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
+        <p className="art-entrada">
           Before we propose a Digital Business Audit, the first thing we review is the website. These five signs are the ones we see most often. We find them again and again on local business websites, and every one of them can be fixed.
         </p>
 
-        <h2 style={h2}>1. There&apos;s no clickable phone number or WhatsApp anywhere</h2>
-        <p style={p}>
+        <h2 className="art-h2">1. There&apos;s no clickable phone number or WhatsApp anywhere</h2>
+        <p className="art-p">
           If the only way to get in touch is a 6-field form, you&apos;ve already lost anyone who needs something sorted today or tomorrow. A form is a lot of friction for a decision made in seconds. The fix is simple: phone and WhatsApp visible and clickable from the first screen, and again at the end of the page.
         </p>
 
-        <h2 style={h2}>2. Completely empty scroll sections</h2>
-        <p style={p}>
+        <h2 className="art-h2">2. Completely empty scroll sections</h2>
+        <p className="art-p">
           Whole blank screens between one section and the next make visitors think the page has ended or is broken, and they leave before reaching the real information. The page should always move on to new content, never to an empty gap.
         </p>
 
-        <h2 style={h2}>3. Repeated banners that look like spam</h2>
-        <p style={p}>
+        <h2 className="art-h2">3. Repeated banners that look like spam</h2>
+        <p className="art-p">
           The same promo notice repeated several times in a row (and sometimes cut off on mobile) reads like advertising spam and undermines professionalism right when the first impression is being formed. A clean header, with the business name and a direct way to get in touch, says much more.
         </p>
 
-        <h2 style={h2}>4. No address, opening hours or way to find you</h2>
-        <p style={p}>
+        <h2 className="art-h2">4. No address, opening hours or way to find you</h2>
+        <p className="art-p">
           If your business depends on people showing up in person, not showing your address and hours in a fixed place (footer or contact bar) is a direct hit to bookings. That information has to be always visible and clickable, not hidden or missing.
         </p>
 
-        <h2 style={h2}>5. Services aren&apos;t listed anywhere</h2>
-        <p style={p}>
+        <h2 className="art-h2">5. Services aren&apos;t listed anywhere</h2>
+        <p className="art-p">
           Showing photos without explaining which specific treatments or products you offer leaves visitors not knowing what they can book or which one suits them, so they don&apos;t decide and they leave. Each service needs its own space, with a clear name and context, before the contact button.
         </p>
 
-        <div style={{ background: 'var(--ink)', borderRadius: 'var(--radius-card)', padding: '2rem', marginTop: '3rem', textAlign: 'center' }}>
-          <p style={{ color: '#F5F4EF', fontSize: '1.1rem', marginBottom: '1rem' }}>
+        <h2 className="art-h2">How to check your website in ten minutes</h2>
+        <p className="art-p">
+          Open your website on your phone, the way a customer would, and ask yourself five questions: can I call or message on WhatsApp without scrolling? Can I find the address and opening hours in under ten seconds? Do I know which services you offer and which one suits me? Is any part of the page blank? Does any banner repeat? Then ask someone who does not know your business to do the same and watch where they get stuck: that is your first fix.
+        </p>
+        <h2 className="art-h2">It matters on Google and in AI too</h2>
+        <p className="art-p">
+          These signs do not only drive people away. Google and AI assistants read the same pages: if your phone number, address or services are not written on the website, they cannot show them when someone asks about a business like yours.
+        </p>
+
+        <div className="art-cta">
+          <p className="art-cta-texto-corto">
             Here&apos;s what it looks like fixed in practice: our own website, rebuilt in eight styles with none of these signs (the showcase is in Spanish).
           </p>
           <a
             href="/muestrario/index.html"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ display: 'inline-block', color: '#2DD4BF', fontWeight: 'bold', textDecoration: 'none', marginBottom: '1.5rem' }}
-          >
+            className="art-volver">
             See the 8 styles ↗
           </a>
           <br />
           <button
             onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: 'I read the post about the 5 signs and I want to know how my website is doing' }))}
             type="button"
-            className="btn btn-primary"
-          >
+            className="btn btn-primary">
             Check how my website is doing
           </button>
         </div>

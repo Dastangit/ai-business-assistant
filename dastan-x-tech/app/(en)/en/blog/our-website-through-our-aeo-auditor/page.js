@@ -23,7 +23,6 @@ const articleJsonLd = {
 };
 
 const h2 = { fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' };
-const parrafo = { lineHeight: '1.8', marginBottom: '1rem' };
 const lista = { lineHeight: '1.9', paddingLeft: '1.3rem', marginBottom: '1rem' };
 
 export default function BlogPost() {
@@ -38,11 +37,11 @@ export default function BlogPost() {
       <SiteHeader tone="light" lang="en" />
       <main id="contenido">
 
-      <article style={{ maxWidth: '720px', margin: '0 auto', padding: '4rem 5% 2rem' }}>
-        <p className="label-mono" style={{ marginBottom: '1rem' }}>
+      <article className="art">
+        <p className="label-mono art-mb">
           Internal case study · October 3, 2026
         </p>
-        <h1 style={{ fontSize: 'clamp(2rem, 5vw, 2.4rem)', fontWeight: '700', color: 'var(--ink)', lineHeight: '1.15', marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>
+        <h1 className="art-h1">
           We perfected our website with our AEO auditor
         </h1>
         <div className="byline">
@@ -53,15 +52,15 @@ export default function BlogPost() {
           </p>
         </div>
 
-        <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
+        <p className="art-entrada">
           For our AI Search Optimization service we built our own auditor: a tool that measures whether ChatGPT, Perplexity, Claude and Gemini can read, understand and cite a website. Before using it with any client, we ran it on <strong>dastanxtech.com</strong>. Here’s what it found, what we fixed and the result.
         </p>
 
-        <h2 style={h2}>What the auditor measures</h2>
-        <p style={parrafo}>
+        <h2 className="art-h2">What the auditor measures</h2>
+        <p className="art-p">
           Google runs a page’s JavaScript; most AI assistants don’t. So the auditor reads every page twice, the way a person sees it and the way an AI assistant sees it, and compares them. Then it answers the 8 questions an AI asks before recommending a business:
         </p>
-        <ul style={lista}>
+        <ul className="art-lista-mb">
           <li>Can it get into the site, or does robots.txt shut the door?</li>
           <li>Can it read the content without running JavaScript?</li>
           <li>Does it understand what the business is and what it sells (structured data)?</li>
@@ -71,17 +70,17 @@ export default function BlogPost() {
           <li>Are the SEO basics in order (titles, sitemap, language)?</li>
           <li>Does the site respond quickly and without errors?</li>
         </ul>
-        <p style={parrafo}>
+        <p className="art-p">
           Every finding comes with proof: the exact page and the snippet that fails. And before showing anyone a report, we check every finding by hand against the real website.
         </p>
 
-        <h2 style={h2}>What was already right</h2>
-        <p style={parrafo}>
+        <h2 className="art-h2">What was already right</h2>
+        <p className="art-p">
           The first audit, on October 1, scored <strong>94 out of 100</strong>. The hardest part was already solved: no AI assistant was locked out, every page arrived complete without depending on JavaScript, and the structured data already said who we are and what we offer. That’s exactly where many sites built with visual builders fail.
         </p>
 
-        <h2 style={h2}>What it found</h2>
-        <ul style={lista}>
+        <h2 className="art-h2">What it found</h2>
+        <ul className="art-lista-mb">
           <li>There was no legal notice or privacy policy: nothing said which company is behind the site.</li>
           <li>Articles said when they were published, but not when they were last reviewed.</li>
           <li>The sitemap gave every page the same date, so it couldn’t tell what had actually changed.</li>
@@ -89,8 +88,8 @@ export default function BlogPost() {
           <li>There were no client reviews or testimonials.</li>
         </ul>
 
-        <h2 style={h2}>What we fixed</h2>
-        <ul style={lista}>
+        <h2 className="art-h2">What we fixed</h2>
+        <ul className="art-lista-mb">
           <li>We published the <a href={ruta('privacidad', 'en')} className="text-link">privacy page</a>, saying who is responsible and how we handle the data that comes in through the chat.</li>
           <li>Every page now keeps the real date of its last review, used by both the sitemap and the articles’ structured data.</li>
           <li>We shortened the title that was getting cut off.</li>
@@ -98,26 +97,25 @@ export default function BlogPost() {
           <li>Then we went one step further: the homepage tells AI agents where the site’s description is (Link headers), and any page can be requested in Markdown, the plain-text format agents prefer.</li>
         </ul>
 
-        <h2 style={h2}>The result</h2>
-        <p style={parrafo}>
+        <h2 className="art-h2">The result</h2>
+        <p className="art-p">
           Today’s audit scores <strong>97 out of 100</strong>. Of the five findings, one remains: reviews. That’s normal for a business that’s just starting, and it isn’t fixed with code but with happy clients.
         </p>
-        <p style={parrafo}>
+        <p className="art-p">
           The full report is exactly what a client receives, with the score, the 8 questions, the before and after, and the proof for every finding (in Spanish):
         </p>
-        <p style={parrafo}>
+        <p className="art-p">
           <a href="/ejemplo-informe-aeo" className="text-link" target="_blank" rel="noopener">See the full dastanxtech.com report →</a>
         </p>
 
-        <div style={{ background: '#FAF9FC', border: '1px solid var(--line-light)', borderRadius: 'var(--radius-card)', padding: '2rem', marginTop: '3rem', textAlign: 'center' }}>
-          <p style={{ color: 'var(--ink)', fontSize: '1.1rem', marginBottom: '1.5rem' }}>
+        <div className="art-cta-claro">
+          <p className="art-cta-claro-texto">
             Want to know what AI sees when it reads your website?
           </p>
           <button
             onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { pregunta: "I'd like information about AI Search Optimization (AEO)", respuesta: respuestaAeo('en') } }))}
             type="button"
-            className="btn btn-suave"
-          >
+            className="btn btn-suave">
             Ask about AI Search Optimization
           </button>
         </div>

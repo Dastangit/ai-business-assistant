@@ -8,8 +8,7 @@ import fotoIsdiel from '@/public/equipo/isdiel-martinez-dastanxtech.webp';
 
 // Nuestra historia (/nuestra-historia, /en/our-story): el diseño vive aquí y el texto en contenido/historia.<lang>.js.
 // Mismo formato de lectura que las páginas legales; las fotos y los nombres salen de la portada (t.equipo de inicio)
-const p = { lineHeight: '1.8', marginBottom: '1rem', fontSize: '1.1rem' };
-const h2 = { fontSize: '1.4rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', margin: '2.2rem 0 0.8rem' };
+// Estilos en globals.css (.historia-h2, .historia-p y las .art-* de los artículos)
 
 export default function Historia({ t, equipo, lang }) {
   const fotos = [fotoDastan, fotoIsdiel];
@@ -18,22 +17,22 @@ export default function Historia({ t, equipo, lang }) {
       <SiteHeader tone="light" lang={lang} />
       <main id="contenido">
 
-      <article style={{ maxWidth: '720px', margin: '0 auto', padding: '4rem 5% 2rem' }}>
-        <p className="label-mono" style={{ marginBottom: '1rem' }}>{t.etiqueta}</p>
-        <h1 style={{ fontSize: 'clamp(2rem, 5vw, 2.4rem)', fontWeight: '700', color: 'var(--ink)', lineHeight: '1.15', marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>
+      <article className="art">
+        <p className="label-mono art-mb">{t.etiqueta}</p>
+        <h1 className="art-h1">
           {t.titulo}
         </h1>
         {t.secciones.map((seccion, i) => (
           <section key={i}>
-            {seccion.titulo && <h2 style={h2}>{seccion.titulo}</h2>}
-            {seccion.parrafos.map((parrafo, j) => <p key={j} style={p}>{parrafo}</p>)}
+            {seccion.titulo && <h2 className="historia-h2">{seccion.titulo}</h2>}
+            {seccion.parrafos.map((parrafo, j) => <p key={j} className="historia-p">{parrafo}</p>)}
           </section>
         ))}
 
         <div className="equipo equipo--par">
           {equipo.map((persona, i) => (
             <figure key={persona.nombre} className="equipo-ficha">
-              <Image src={fotos[i]} alt={persona.alt} placeholder="blur" sizes="(max-width: 640px) 65vw, 360px" quality={90} className="equipo-foto" />
+              <Image src={fotos[i]} alt={persona.alt} sizes="(max-width: 640px) 65vw, 360px" quality={90} className="equipo-foto" />
               <figcaption>
                 <strong>{persona.nombre}</strong>
                 <span>{persona.rol}</span>
@@ -45,11 +44,11 @@ export default function Historia({ t, equipo, lang }) {
           ))}
         </div>
 
-        <p style={{ marginTop: '2.5rem' }}>
+        <p className="historia-mt-25">
           <Link href={ruta('auditoriaGratis', lang)} className="btn btn-suave">{t.cta.texto}</Link>
         </p>
 
-        <p style={{ marginTop: '2rem' }}>
+        <p className="historia-mt-2">
           <Link href={ruta('inicio', lang)} className="text-link">{t.volver}</Link>
         </p>
       </article>

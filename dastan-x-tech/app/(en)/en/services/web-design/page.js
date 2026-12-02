@@ -1,4 +1,4 @@
-import DisenoWeb from '@/components/paginas/DisenoWeb';
+import Pagina from './Pagina';
 import MigasJsonLd from '@/components/MigasJsonLd';
 import t from '@/contenido/diseno-web.en';
 import { alternates } from '@/lib/i18n';
@@ -48,7 +48,7 @@ export default function WebDesignPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
       <MigasJsonLd lang="en" seccion="servicios" ruta={metadata.alternates.canonical} titulo={serviceJsonLd.name} />
-      <DisenoWeb t={t} lang="en" />
+      <Pagina />
     </>
   );
 }

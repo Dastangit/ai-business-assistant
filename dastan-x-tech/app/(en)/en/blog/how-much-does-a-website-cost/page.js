@@ -48,7 +48,6 @@ const jsonLd = [
 ];
 
 const h2 = { fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' };
-const parrafo = { lineHeight: '1.8', marginBottom: '1rem' };
 const lista = { lineHeight: '1.9', paddingLeft: '1.3rem', marginBottom: '1rem' };
 const fuente = { fontSize: '0.9rem', color: 'var(--ink-2)', lineHeight: '1.6', marginBottom: '1rem' };
 
@@ -64,11 +63,11 @@ export default function BlogPost() {
       <SiteHeader tone="light" lang="en" />
       <main id="contenido">
 
-      <article style={{ maxWidth: '720px', margin: '0 auto', padding: '4rem 5% 2rem' }}>
-        <p className="label-mono" style={{ marginBottom: '1rem' }}>
+      <article className="art">
+        <p className="label-mono art-mb">
           Pricing guide · updated November 28, 2026
         </p>
-        <h1 style={{ fontSize: 'clamp(2rem, 5vw, 2.4rem)', fontWeight: '700', color: 'var(--ink)', lineHeight: '1.15', marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>
+        <h1 className="art-h1">
           How much does a website cost in 2026?
         </h1>
         <div className="byline">
@@ -79,22 +78,22 @@ export default function BlogPost() {
           </p>
         </div>
 
-        <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
+        <p className="art-entrada">
           A small business website can cost anything from a few hundred to several thousand dollars: it depends on who builds it and what it needs. At DASTAN X-TECH, building or redesigning a small business website costs <strong>100 USD</strong>, fixed price, and it’s ready in <strong>under 48 hours</strong> once we have your brand and your content. Below is what the US market charges, so you can compare.
         </p>
 
         <AvisoServicio servicio="web" lang="en" />
 
-        <h2 style={h2}>What makes a website cost more or less</h2>
-        <ul style={lista}>
+        <h2 className="art-h2">What makes a website cost more or less</h2>
+        <ul className="art-lista-mb">
           <li><strong>Who builds it:</strong> doing it yourself with a website builder is cheap in money but expensive in hours; a freelancer charges by project or by the hour; an agency adds strategy, copywriting and project management, and its price shows it.</li>
           <li><strong>What kind of website it is:</strong> a one-page or brochure site costs far less than an online store, a site with bookings and payments, or a custom platform.</li>
           <li><strong>How many pages and how much copy:</strong> every service, every language and every text that has to be written adds hours.</li>
           <li><strong>What you pay afterwards:</strong> domain, hosting and maintenance. Some charge little for the design and make it back with a monthly fee.</li>
         </ul>
 
-        <h2 style={h2}>How much a website costs in the US</h2>
-        <p style={parrafo}>
+        <h2 className="art-h2">How much a website costs in the US</h2>
+        <p className="art-p">
           Typical 2026 ranges for a small business website, according to the guides below:
         </p>
         <div className="tabla-scroll">
@@ -109,15 +108,15 @@ export default function BlogPost() {
             </tbody>
           </table>
         </div>
-        <p style={parrafo}>
+        <p className="art-p">
           On top of that you pay a domain (around <strong>12 to 25 USD a year</strong>) and hosting (around <strong>40 to 150 USD a year</strong> for shared hosting).
         </p>
-        <p style={fuente}>
-          Sources: <a href="https://websitesetup.org/website-cost/" className="text-link" rel="noopener" target="_blank">WebsiteSetup, small business website costs</a> and <a href="https://www.webfx.com/web-design/pricing/website-costs/" className="text-link" rel="noopener" target="_blank">WebFX, how much does a website cost</a> (checked in November 2026). Both are vendors in the industry, so treat the ranges as a guide.
+        <p className="art-fuente">
+          Sources: <a href="https://websitesetup.org/how-much-does-a-website-cost/" className="text-link" rel="noopener" target="_blank">WebsiteSetup, small business website costs</a> and <a href="https://www.webfx.com/web-design/pricing/website-costs/" className="text-link" rel="noopener" target="_blank">WebFX, how much does a website cost</a> (checked in November 2026). Both are vendors in the industry, so treat the ranges as a guide.
         </p>
 
-        <h2 style={h2}>Our prices, in one table</h2>
-        <p style={parrafo}>
+        <h2 className="art-h2">Our prices, in one table</h2>
+        <p className="art-p">
           Fixed prices in US dollars, as of November 2026:
         </p>
         <div className="tabla-scroll">
@@ -134,60 +133,59 @@ export default function BlogPost() {
           </table>
         </div>
 
-        <h2 style={h2}>A fixed price, no surprises</h2>
-        <p style={parrafo}>
+        <h2 className="art-h2">A fixed price, no surprises</h2>
+        <p className="art-p">
           The 100 USD is the price of the website, not a starting price: <strong>it doesn’t go up halfway through</strong>. If your business needs something that isn’t included, like an online store or paid bookings, we tell you and quote it separately before we start, so you decide.
         </p>
-        <p style={parrafo}>
+        <p className="art-p">
           The 48-hour clock starts once we have your logo, copy, services and prices, so having them ready is the fastest way to get your website.
         </p>
 
-        <h2 style={h2}>What you get for that price</h2>
-        <ul style={lista}>
+        <h2 className="art-h2">What you get for that price</h2>
+        <ul className="art-lista-mb">
           <li><strong>An honest review before we touch anything:</strong> if you already have a website, we analyze it first and tell you what’s broken and why it’s costing you customers.</li>
           <li><strong>Your real brand:</strong> your logo, colors, copy, prices and reviews. We never make up content that isn’t yours.</li>
           <li><strong>WhatsApp and phone one tap away</strong>, visible from the first second and on mobile.</li>
           <li><strong>A structure Google and AI understand:</strong> what you offer, where and at what price, the foundation for being found and recommended.</li>
         </ul>
 
-        <h2 style={h2}>What to ask before you hire anyone</h2>
-        <p style={parrafo}>
+        <h2 className="art-h2">What to ask before you hire anyone</h2>
+        <p className="art-p">
           Whoever builds your website, these questions prevent most surprises:
         </p>
-        <ul style={lista}>
+        <ul className="art-lista-mb">
           <li><strong>Is the price fixed, or is it a “starting at” price?</strong> A starting price tends to go up halfway through.</li>
           <li><strong>Are the domain and hosting included, how much are they a year, and whose name are they in?</strong> The domain should be yours.</li>
           <li><strong>Is there a mandatory monthly fee?</strong> And if you stop paying it, what happens to the website?</li>
           <li><strong>How many rounds of changes does the price include, and when will it be delivered?</strong></li>
         </ul>
 
-        <h2 style={h2}>A new website or just fix the one you have?</h2>
-        <p style={parrafo}>
+        <h2 className="art-h2">A new website or just fix the one you have?</h2>
+        <p className="art-p">
           If you already have a website, it depends on what the report says. If it already explains what you do well and only has specific issues (a poor title, a slow page, a hidden WhatsApp button), the 49 USD 48-Hour Fix is usually enough. If it doesn’t work well on mobile, doesn’t explain your services or nobody can tell how to reach you, a redesign is the better deal.
         </p>
-        <p style={parrafo}>
+        <p className="art-p">
           Not sure which one you need? Start with the <a href={ruta('blog5Senales', 'en')} className="text-link">5 signs your website is losing you customers</a>, or see the <a href={ruta('disenoWeb', 'en')} className="text-link">Web Design service</a> with our own website in eight styles.
         </p>
 
-        <h2 style={h2}>Frequently asked questions</h2>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        <h2 className="art-h2">Frequently asked questions</h2>
+        <div className="art-faq">
           {faq.map((item) => (
             <div key={item.q} className="faq-item">
-              <h3 style={{ fontSize: '1.1rem', marginBottom: '0.6rem', color: 'var(--ink)' }}>{item.q}</h3>
-              <p style={{ color: 'var(--ink-2)', lineHeight: '1.6', margin: 0 }}>{item.a}</p>
+              <h3 className="art-faq-p">{item.q}</h3>
+              <p className="art-faq-r">{item.a}</p>
             </div>
           ))}
         </div>
 
-        <div style={{ background: '#FAF9FC', border: '1px solid var(--line-light)', borderRadius: 'var(--radius-card)', padding: '2rem', marginTop: '3rem', textAlign: 'center' }}>
-          <p style={{ color: 'var(--ink)', fontSize: '1.1rem', marginBottom: '1.5rem' }}>
+        <div className="art-cta-claro">
+          <p className="art-cta-claro-texto">
             Want your website for 100 USD, ready in under 48 hours?
           </p>
           <button
             onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { pregunta: 'I want a website for my business', respuesta: respuestaWeb('en') } }))}
             type="button"
-            className="btn btn-suave"
-          >
+            className="btn btn-suave">
             I want my website
           </button>
         </div>

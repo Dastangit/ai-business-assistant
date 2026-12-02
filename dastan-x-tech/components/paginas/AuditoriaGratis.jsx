@@ -142,7 +142,7 @@ export default function AuditoriaGratis({ t, lang }) {
           <button type="button" className="btn btn-suave" onClick={pedirDiagnostico}>
             {t.cierre.boton}
           </button>
-          <a href={`https://wa.me/16055003653?text=${encodeURIComponent(t.cierre.whatsappTexto)}`} target="_blank" rel="noopener noreferrer" className="text-link">
+          <a href={`https://api.whatsapp.com/send?phone=16055003653&text=${encodeURIComponent(t.cierre.whatsappTexto)}`} target="_blank" rel="noopener noreferrer" className="text-link">
             {t.cierre.whatsappEnlace}
           </a>
         </div>

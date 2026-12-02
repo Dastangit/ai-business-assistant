@@ -12,7 +12,7 @@ import { ruta } from '@/lib/i18n';
 // No hay enlaces de pago: cada botón abre WhatsApp con el servicio, el precio y el cupón ya escritos,
 // y por WhatsApp se mandan los datos de pago (SPEI en México, solicitud de PayPal en USD fuera)
 const WHATSAPP = '16055003653';
-const enlaceWhatsapp = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+const enlaceWhatsapp = (texto) => `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(texto)}`;
 
 // Precios por servicio: deben coincidir con PRECIOS de app/api/chat/route.js y con las FAQ de /servicios.
 // Cada servicio se contrata por separado (la auditoría es la de más valor) y el pack junta los tres con descuento.
@@ -126,7 +126,7 @@ export default function Vip({ t, lang }) {
 
         {/* Botón CTA Principal hacia WhatsApp */}
         <a
-          href={`https://wa.me/16055003653?text=${encodeURIComponent(t.hero.whatsappDiagnostico)}`}
+          href={`https://api.whatsapp.com/send?phone=16055003653&text=${encodeURIComponent(t.hero.whatsappDiagnostico)}`}
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-primary"
@@ -323,7 +323,7 @@ export default function Vip({ t, lang }) {
                   </div>
                   <p className="vip-card-text" style={{ flex: 1 }}>{c.texto}</p>
                   <a
-                    href={`https://wa.me/16055003653?text=${encodeURIComponent(c.mensaje)}`}
+                    href={`https://api.whatsapp.com/send?phone=16055003653&text=${encodeURIComponent(c.mensaje)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-secondary btn-sm btn-block"

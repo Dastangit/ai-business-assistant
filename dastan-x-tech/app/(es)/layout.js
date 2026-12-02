@@ -6,6 +6,7 @@ import MedirContactos from "@/components/MedirContactos";
 import AvisoIdioma from "@/components/AvisoIdioma";
 import RestaurarScroll from "@/components/RestaurarScroll";
 import { alternates } from "@/lib/i18n";
+import JsonLdSitio from './JsonLdSitio';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,87 +44,13 @@ export const metadata = {
   },
 };
 
-const organizationJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'DASTAN X-TECH',
-  url: 'https://dastanxtech.com',
-  '@id': 'https://dastanxtech.com/#organization',
-  logo: 'https://dastanxtech.com/icon.png',
-  image: 'https://dastanxtech.com/opengraph-image',
-  description: 'Consultoría digital de alto nivel para negocios privados y pymes, en remoto. Diagnóstico SEO gratis, Auditoría Completa de Negocio, diseño web y posicionamiento AEO para que Google y los asistentes de IA recomienden el negocio.',
-  areaServed: [
-    { '@type': 'Country', name: 'Colombia' },
-    { '@type': 'Country', name: 'México' },
-    { '@type': 'Country', name: 'Estados Unidos' },
-    { '@type': 'Country', name: 'España' },
-  ],
-  knowsLanguage: ['es', 'en'],
-  knowsAbout: ['Auditoría de negocio', 'Diseño web', 'Posicionamiento AEO', 'Consultoría digital'],
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Puebla',
-    addressRegion: 'Puebla',
-    addressCountry: 'MX',
-  },
-  email: 'dastanxtech.services@gmail.com',
-  telephone: '+1-605-500-3653',
-  founder: {
-    '@type': 'Person',
-    name: 'Agustín Tamayo',
-    alternateName: 'Dastan Tamayo',
-    // Certificado de Semrush Academy (examen aprobado el 29-nov-2026, caduca el 30-nov-2027; id 9efab89dbb)
-    hasCredential: {
-      '@type': 'EducationalOccupationalCredential',
-      name: 'SEO Essentials with Semrush',
-      credentialCategory: 'certificate',
-      identifier: '9efab89dbb',
-      url: 'https://static.semrush.com/academy/certificates/9efab89dbb/agustin-tamayo_25.pdf',
-      recognizedBy: { '@type': 'Organization', name: 'Semrush Academy', url: 'https://www.semrush.com/academy/' },
-    },
-  },
-  sameAs: [
-    'https://www.instagram.com/dastan.xtech/',
-    'https://www.linkedin.com/in/dastantech',
-    'https://www.youtube.com/@Dastanxtech',
-    'https://www.trustpilot.com/review/dastanxtech.com',
-    'https://clutch.co/profile/dastan-x-tech',
-    'https://www.goodfirms.co/company/dastan-x-tech',
-    'https://techbehemoths.com/company/dastan-x-tech',
-  ],
-  contactPoint: {
-    '@type': 'ContactPoint',
-    contactType: 'customer service',
-    telephone: '+1-605-500-3653',
-    email: 'dastanxtech.services@gmail.com',
-    availableLanguage: ['es', 'en'],
-  },
-};
-
-const websiteJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': 'https://dastanxtech.com/#website',
-  name: 'DASTAN X-TECH',
-  url: 'https://dastanxtech.com',
-  inLanguage: 'es',
-  publisher: { '@id': 'https://dastanxtech.com/#organization' },
-};
-
 export default function RootLayout({ children }) {
   return (
     <html lang="es" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         {/* El navegador interno de Facebook/Instagram agranda el texto: marcamos <html> para compensarlo en CSS */}
         <script dangerouslySetInnerHTML={{ __html: "if(/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent))document.documentElement.classList.add('fb-iab')" }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-        />
+        <JsonLdSitio />
       </head>
       <body>
         <AvisoIdioma />

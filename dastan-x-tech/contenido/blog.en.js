@@ -6,7 +6,7 @@ const t = {
     description: 'Guides and real case studies on SEO, AEO and web design for small businesses: how to show up on Google and ChatGPT and stop losing customers.',
   },
   titulo: 'SEO, AEO and Web Design Blog for Small Businesses',
-  subtitulo: 'Honest notes on SEO, AEO, web design and business audits.',
+  subtitulo: 'Honest notes on SEO, AEO, web design and business audits. Many start from what we tried first on our own website, with the real numbers, and all of them aim to give you something practical to apply to your business.',
   posts: [
     {
       clave: 'blogGoogleMaps',

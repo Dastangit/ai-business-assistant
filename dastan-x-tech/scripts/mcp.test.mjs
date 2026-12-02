@@ -31,7 +31,7 @@ test('herramientas: lista, info, contacto y páginas', async () => {
   const lista = await llamar('tools/list');
   assert.deepEqual(lista.result.tools.map((t) => t.name), ['get_business_info', 'get_contact', 'read_page']);
   assert.match((await llamar('tools/call', { name: 'get_business_info' })).result.content[0].text, /DASTAN X-TECH/);
-  assert.match((await llamar('tools/call', { name: 'get_contact' })).result.content[0].text, /wa\.me/);
+  assert.match((await llamar('tools/call', { name: 'get_contact' })).result.content[0].text, /api\.whatsapp\.com\/send\?phone=16055003653/);
   const pagina = await llamar('tools/call', { name: 'read_page', arguments: { path: '/servicios' } });
   assert.match(pagina.result.content[0].text, /^# Hola/);
   assert.equal(pedidas.at(-1), 'https://dastanxtech.com/servicios');

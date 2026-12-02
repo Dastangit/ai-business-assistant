@@ -1,3 +1,6 @@
+'use client';
+// Componente cliente a propósito: así su marcado no se repite en la carga RSC de cada página
+// (Semrush: proporción texto/HTML baja). No hace nada en el navegador que no hiciera antes.
 import Brand from './Brand';
 import { ruta } from '@/lib/i18n';
 
@@ -46,7 +49,7 @@ const icons = {
 };
 
 const contactLinks = [
-  { href: 'https://wa.me/16055003653', label: 'WhatsApp +1 605-500-3653', icon: icons.chat, external: true },
+  { href: 'https://api.whatsapp.com/send?phone=16055003653', label: 'WhatsApp +1 605-500-3653', icon: icons.chat, external: true },
   { href: 'mailto:dastanxtech.services@gmail.com', label: 'dastanxtech.services@gmail.com', icon: icons.mail },
   { href: 'https://www.instagram.com/dastan.xtech/', label: 'Instagram', icon: icons.camera, external: true },
   { href: 'https://www.linkedin.com/in/dastantech', label: 'LinkedIn', icon: icons.briefcase, external: true },

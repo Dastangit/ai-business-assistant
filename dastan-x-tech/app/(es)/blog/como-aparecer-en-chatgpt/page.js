@@ -68,11 +68,11 @@ export default function BlogPost() {
       <SiteHeader tone="light" />
       <main id="contenido">
 
-      <article style={{ maxWidth: '720px', margin: '0 auto', padding: '4rem 5% 2rem' }}>
-        <p className="label-mono" style={{ marginBottom: '1rem' }}>
+      <article className="art">
+        <p className="label-mono art-mb">
           Guía práctica · 18 de noviembre de 2026
         </p>
-        <h1 style={{ fontSize: 'clamp(2rem, 5vw, 2.4rem)', fontWeight: '700', color: 'var(--ink)', lineHeight: '1.15', marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>
+        <h1 className="art-h1">
           Cómo hacer que tu negocio aparezca en ChatGPT
         </h1>
         <div className="byline">
@@ -83,83 +83,83 @@ export default function BlogPost() {
           </p>
         </div>
 
-        <p style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
+        <p className="art-entrada">
           Para que ChatGPT recomiende tu negocio, tiene que poder <strong>encontrarlo, leerlo y fiarse de él</strong>. La respuesta no se compra: la IA nombra a los negocios cuya información pública es clara, coherente y está respaldada por otros sitios. Estos son los 7 pasos que seguimos, y sirven igual para Gemini, Perplexity y Claude.
         </p>
 
         <AvisoServicio servicio="aeo" lang="es" />
 
-        <h2 style={h2}>Primero: comprueba si ChatGPT ya te nombra</h2>
-        <p style={parrafo}>
+        <h2 className="art-h2">Primero: comprueba si ChatGPT ya te nombra</h2>
+        <p className="art-p">
           Antes de cambiar nada, pregunta lo que preguntaría un cliente. No escribas el nombre de tu negocio: escribe la necesidad y la ciudad.
         </p>
-        <ul style={lista}>
+        <ul className="art-lista-mb">
           <li>«¿Cuál es el mejor dentista en Puebla?»</li>
           <li>«Recomiéndame un spa para una pareja en Medellín.»</li>
           <li>«¿Quién hace páginas web para restaurantes en Madrid?»</li>
         </ul>
-        <p style={parrafo}>
+        <p className="art-p">
           Hazlo en ChatGPT, Gemini y Perplexity, y apunta qué negocios salen y qué dice de cada uno. Si no apareces, ya tienes tu punto de partida; si aparece tu competencia, fíjate en qué destaca la IA de ella: eso es lo que encontró en su información pública.
         </p>
 
-        <h2 style={h2}>Los 7 pasos para aparecer en las búsquedas de ChatGPT</h2>
+        <h2 className="art-h2">Los 7 pasos para aparecer en las búsquedas de ChatGPT</h2>
 
-        <h3 style={h3}>1. Deja entrar a los robots de la IA</h3>
-        <p style={parrafo}>
+        <h3 className="art-h3">1. Deja entrar a los robots de la IA</h3>
+        <p className="art-p">
           Cada asistente usa su propio robot para leer webs: OpenAI tiene OAI-SearchBot para las búsquedas de ChatGPT, Perplexity tiene PerplexityBot y Google usa Googlebot. Si el archivo robots.txt de tu web los bloquea —a veces lo hace una plantilla o un plugin de seguridad sin que lo sepas—, para ellos tu web no existe.
         </p>
 
-        <h3 style={h3}>2. Que tu contenido se pueda leer sin JavaScript</h3>
-        <p style={parrafo}>
+        <h3 className="art-h3">2. Que tu contenido se pueda leer sin JavaScript</h3>
+        <p className="art-p">
           Google ejecuta el JavaScript de una página; la mayoría de los robots de IA, no. Si tus servicios o tus precios solo aparecen después de cargar el JavaScript, o están dentro de una imagen, la IA ve una página casi vacía.
         </p>
 
-        <h3 style={h3}>3. Date de alta en Google y en Bing</h3>
-        <p style={parrafo}>
+        <h3 className="art-h3">3. Date de alta en Google y en Bing</h3>
+        <p className="art-p">
           Los asistentes también se apoyan en los buscadores. Gemini usa lo que sabe Google, y en ChatGPT conviene estar bien indexado también en Bing. Registra tu web en Google Search Console y en Bing Webmaster Tools, y completa tu ficha de Google (Google Business Profile): categoría, horario, zona, fotos y servicios.
         </p>
-        <p style={parrafo}>
+        <p className="art-p">
           Desde noviembre de 2026, OpenAI también deja reclamar el negocio dentro de ChatGPT con su Business Hub (en beta): verificas que eres el dueño y mantienes tus datos al día. Por ahora, los negocios locales solo pueden reclamar fichas que ya existen en Estados Unidos; los negocios en línea pueden pedir que se añadan.
         </p>
 
-        <h3 style={h3}>4. Escribe respuestas, no eslóganes</h3>
-        <p style={parrafo}>
+        <h3 className="art-h3">4. Escribe respuestas, no eslóganes</h3>
+        <p className="art-p">
           La IA cita frases concretas. «Ofrecemos el mejor servicio» no le sirve; «Limpieza dental en Puebla, 45 minutos, 600 MXN, con cita el mismo día» sí. Pon en tu web, en texto, qué haces, para quién, dónde, a qué precio y en qué horario, y añade una sección de preguntas frecuentes con las dudas reales de tus clientes.
         </p>
 
-        <h3 style={h3}>5. Los mismos datos en todas partes</h3>
-        <p style={parrafo}>
+        <h3 className="art-h3">5. Los mismos datos en todas partes</h3>
+        <p className="art-p">
           Nombre, dirección, teléfono y horario tienen que coincidir en tu web, tu ficha de Google, Instagram, Facebook y los directorios. Si la IA encuentra dos teléfonos o dos horarios distintos, duda, y cuando duda prefiere nombrar a otro.
         </p>
 
-        <h3 style={h3}>6. Reseñas y menciones en otros sitios</h3>
-        <p style={parrafo}>
+        <h3 className="art-h3">6. Reseñas y menciones en otros sitios</h3>
+        <p className="art-p">
           La IA recomienda lo que puede contrastar. Las reseñas en Google, las menciones en directorios de tu sector, en la prensa local o en webs de otros negocios le confirman que existes y que tus clientes están contentos. Es el paso más lento y el que más pesa.
         </p>
 
-        <h3 style={h3}>7. Explícale a la máquina qué eres</h3>
-        <p style={parrafo}>
+        <h3 className="art-h3">7. Explícale a la máquina qué eres</h3>
+        <p className="art-p">
           Los datos estructurados (schema.org) le dicen a los buscadores y a la IA, en un formato que leen sin interpretar, qué tipo de negocio eres, qué servicios ofreces, dónde estás y qué opinan tus clientes. No se ven en la página, pero evitan malentendidos.
         </p>
 
-        <h2 style={h2}>Lo que no funciona</h2>
-        <ul style={lista}>
+        <h2 className="art-h2">Lo que no funciona</h2>
+        <ul className="art-lista-mb">
           <li><strong>Repetir palabras clave</strong> por toda la web: la IA busca respuestas claras, no repeticiones.</li>
           <li><strong>Reseñas falsas o compradas:</strong> Google las retira y pueden costarte la ficha.</li>
           <li><strong>Páginas escritas solo para la IA,</strong> distintas de lo que ven tus clientes: si los datos no coinciden, pierdes confianza en vez de ganarla.</li>
           <li><strong>Esperar resultados de un día para otro:</strong> los buscadores tardan en volver a leer tu web, y las reseñas se acumulan con el tiempo.</li>
         </ul>
 
-        <h2 style={h2}>Nuestro caso</h2>
-        <p style={parrafo}>
+        <h2 className="art-h2">Nuestro caso</h2>
+        <p className="art-p">
           Aplicamos estos pasos a dastanxtech.com antes de hacerlo con ningún cliente: hoy está en el nivel 5 (el más alto) de Is It Agent Ready, la prueba gratuita de Cloudflare para agentes de IA, y en 97 sobre 100 en nuestro auditor AEO. Lo contamos con detalle en <a href={ruta('blogConsultorAeo', 'es')} className="text-link">qué hace un consultor AEO</a>. Y si quieres el concepto desde el principio, está en <a href={ruta('blogAeo', 'es')} className="text-link">qué es AEO</a>.
         </p>
 
-        <h2 style={h2}>Preguntas frecuentes</h2>
+        <h2 className="art-h2">Preguntas frecuentes</h2>
         {FAQ.map(({ q, a }) => (
           <div key={q}>
-            <h3 style={h3}>{q}</h3>
-            <p style={parrafo}>{a}</p>
+            <h3 className="art-h3">{q}</h3>
+            <p className="art-p">{a}</p>
           </div>
         ))}
 
@@ -167,15 +167,14 @@ export default function BlogPost() {
           Si prefieres que lo hagamos nosotros, nuestro <a href={ruta('aeo', 'es')} className="text-link">Posicionamiento AEO</a> cuesta <strong>150 USD</strong>, precio cerrado, y cubre estos 7 pasos.
         </p>
 
-        <div style={{ background: 'var(--ink)', borderRadius: 'var(--radius-card)', padding: '2rem', marginTop: '3rem', textAlign: 'center' }}>
-          <p style={{ color: '#F5F4EF', fontSize: '1.1rem', marginBottom: '1.5rem' }}>
+        <div className="art-cta">
+          <p className="art-cta-texto">
             ¿Quieres saber qué le falta a tu negocio para que ChatGPT lo recomiende?
           </p>
           <button
             onClick={() => window.dispatchEvent(new CustomEvent('abrir-chat', { detail: { pregunta: 'Leí la guía de cómo aparecer en ChatGPT y quiero que la IA recomiende mi negocio', respuesta: respuestaAeo('es', { comprobar: true }) } }))}
             type="button"
-            className="btn btn-primary"
-          >
+            className="btn btn-primary">
             Quiero aparecer en ChatGPT
           </button>
         </div>
