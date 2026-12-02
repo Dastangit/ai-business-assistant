@@ -37,7 +37,9 @@ export default function Historia({ t, equipo, lang }) {
               <figcaption>
                 <strong>{persona.nombre}</strong>
                 <span>{persona.rol}</span>
-                {persona.credencial && <span className="credencial">{persona.credencial}</span>}
+                {persona.credencial && (persona.credencialUrl
+                    ? <a className="credencial" href={persona.credencialUrl} target="_blank" rel="noopener">{persona.credencial}</a>
+                    : <span className="credencial">{persona.credencial}</span>)}
               </figcaption>
             </figure>
           ))}

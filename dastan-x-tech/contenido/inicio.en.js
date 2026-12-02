@@ -40,7 +40,7 @@ const t = {
   },
   // Same order as the photos in components/paginas/Inicio.jsx: Dastan, Isdiel
   equipo: [
-    { nombre: 'Agustín Tamayo (Dastan)', rol: 'Founder of DASTAN X-TECH', credencial: 'SEO Essentials certificate · Semrush Academy', alt: 'Agustín Tamayo (Dastan), founder of DASTAN X-TECH' },
+    { nombre: 'Agustín Tamayo (Dastan)', rol: 'Founder of DASTAN X-TECH', credencial: 'SEO Essentials certificate · Semrush Academy', credencialUrl: 'https://static.semrush.com/academy/certificates/9efab89dbb/agustin-tamayo_25.pdf', alt: 'Agustín Tamayo (Dastan), founder of DASTAN X-TECH' },
     { nombre: 'Isdiel Martínez', rol: 'Digital consultant and strategist', alt: 'Isdiel Martínez, digital consultant and strategist at DASTAN X-TECH' },
   ],
   // Prices (fixed) must match PRECIOS in app/api/chat/route.js.
