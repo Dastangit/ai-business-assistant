@@ -99,12 +99,16 @@ export default function SiteFooter({ tone = 'light', lang = 'es' }) {
           ))}
         </ul>
       </div>
-      <p className="site-footer-legal">© 2026 DASTAN X-TECH · <a href={ruta('privacidad', lang)}>{t.privacidad}</a> · <a href={ruta('condiciones', lang)}>{t.condiciones}</a>
+      {/* Filas con huecos en vez de puntos: al partirse en el móvil, ningún renglón empieza por un «·» suelto */}
+      <div className="site-footer-legal">
+        <p><span>© 2026 DASTAN X-TECH</span><a href={ruta('privacidad', lang)}>{t.privacidad}</a><a href={ruta('condiciones', lang)}>{t.condiciones}</a></p>
         {/* Perfiles de reseñas. El de TechBehemoths es su enlace de verificación: debe ser follow (sin nofollow) */}
-        <br />{t.perfiles}: <a href="https://clutch.co/profile/dastan-x-tech" target="_blank" rel="noopener">Clutch</a>
-        {' · '}<a href="https://www.trustpilot.com/review/dastanxtech.com" target="_blank" rel="noopener">Trustpilot</a>
-        {' · '}<a href="https://www.goodfirms.co/company/dastan-x-tech" target="_blank" rel="noopener">GoodFirms</a>
-        {' · '}<a href="https://techbehemoths.com/company/dastan-x-tech" target="_blank" rel="noopener" data-techbehemoths-verification>TechBehemoths</a></p>
+        <p><span>{t.perfiles}:</span>
+          <a href="https://clutch.co/profile/dastan-x-tech" target="_blank" rel="noopener">Clutch</a>
+          <a href="https://www.trustpilot.com/review/dastanxtech.com" target="_blank" rel="noopener">Trustpilot</a>
+          <a href="https://www.goodfirms.co/company/dastan-x-tech" target="_blank" rel="noopener">GoodFirms</a>
+          <a href="https://techbehemoths.com/company/dastan-x-tech" target="_blank" rel="noopener" data-techbehemoths-verification>TechBehemoths</a></p>
+      </div>
     </footer>
   );
 }

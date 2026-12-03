@@ -246,7 +246,7 @@ export default function Inicio({ t, lang }) {
           <div>
             <span className="label-mono ed-revela">{t.quienes.etiqueta}</span>
             <h2 id="ed-quienes" className="ed-h2 ed-revela">{tituloEnPalabras(t.quienes.titulo)}</h2>
-            <p className="ed-texto ed-revela">{t.quienes.texto}</p>
+            {t.quienes.texto.map((parrafo, i) => <p key={i} className="ed-texto ed-revela">{parrafo}</p>)}
             <Link href={ruta('historia', lang)} className="ed-enlace ed-revela">{t.quienes.enlace}</Link>
           </div>
           <div className="ed-equipo">
