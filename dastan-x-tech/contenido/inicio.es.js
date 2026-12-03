@@ -10,8 +10,8 @@ const t = {
   },
   etiqueta: 'Consultoría digital, IA y automatizaciones',
   // El titular se parte en dos: la segunda parte va en el violeta de la marca
-  titulo: 'Descubre por qué tu negocio ',
-  tituloDestacado: 'no consigue más clientes por internet.',
+  titulo: 'Descubre por qué tu negocio no consigue ',
+  tituloDestacado: 'más clientes por internet.',
   subtitulo: 'Tu nota de 0 a 100 y las 5 correcciones más urgentes de tu web.',
   botonDiagnostico: 'Pide tu diagnóstico SEO gratis',
   puntos: ['Cada fallo, con su prueba', 'Sin pedirte contraseñas', '100 % en remoto'],
@@ -36,12 +36,13 @@ const t = {
   quienes: {
     etiqueta: 'Equipo',
     titulo: 'Quiénes *somos*',
-    texto: <>Somos <strong>Agustín Tamayo (Dastan)</strong>, fundador de DASTAN X-TECH, e <strong>Isdiel Martínez</strong>, consultor y estratega digital. Trabajamos con negocios privados y pymes de cualquier sector —clínicas, spas, salones, servicios a domicilio, comercios, despachos— que hacen un buen trabajo pero no lo reflejan en internet: la web no convence, el WhatsApp no se ve o se contesta tarde, y cuando alguien le pregunta a una IA, recomienda a la competencia. Trabajamos 100 % en remoto con negocios de México, Colombia, Estados Unidos, España y el resto del mundo.</>,
+    // Dos párrafos: en el móvil, uno solo era un bloque de 13 renglones
+    texto: [<>Somos <strong>Agustín Tamayo (Dastan)</strong>, fundador de DASTAN X-TECH, e <strong>Isdiel Martínez</strong>, consultor y estratega digital.</>, <>Trabajamos con negocios privados y pymes de cualquier sector —clínicas, spas, salones, servicios a domicilio, comercios, despachos— que hacen un buen trabajo pero no lo reflejan en internet: la web no convence, el WhatsApp no se ve o se contesta tarde, y cuando alguien le pregunta a una IA, recomienda a la competencia. Trabajamos 100 % en remoto con negocios de México, Colombia, Estados Unidos, España y el resto del mundo.</>],
     enlace: 'Nuestra historia →',
   },
   // Mismo orden que las fotos de components/paginas/Inicio.jsx: Dastan, Isdiel
   equipo: [
-    { nombre: 'Agustín Tamayo (Dastan)', rol: 'Fundador de DASTAN X-TECH', credencial: 'Certificado SEO Essentials · Semrush Academy', credencialUrl: 'https://static.semrush.com/academy/certificates/9efab89dbb/agustin-tamayo_25.pdf', alt: 'Agustín Tamayo (Dastan), fundador de DASTAN X-TECH' },
+    { nombre: 'Agustín Tamayo (Dastan)', rol: 'Fundador de DASTAN X-\u2060TECH', credencial: 'Certificado SEO Essentials · Semrush Academy', credencialUrl: 'https://static.semrush.com/academy/certificates/9efab89dbb/agustin-tamayo_25.pdf', alt: 'Agustín Tamayo (Dastan), fundador de DASTAN X-TECH' },
     { nombre: 'Isdiel Martínez', rol: 'Consultor y estratega digital', alt: 'Isdiel Martínez, consultor y estratega digital de DASTAN X-TECH' },
   ],
   // Los precios (cerrados) deben coincidir con PRECIOS de app/api/chat/route.js.
