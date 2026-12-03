@@ -9,6 +9,12 @@ const t = {
   subtitulo: 'Notas honestas sobre SEO, AEO, diseño web y auditoría de negocio. Muchas parten de lo que probamos primero en nuestra propia web, con los números reales, y todas buscan algo práctico que puedas aplicar en tu negocio.',
   posts: [
     {
+      href: '/blog/crm-para-whatsapp',
+      title: 'CRM para WhatsApp: guía para no perder clientes',
+      excerpt: 'Cuándo basta con WhatsApp Business, cuándo conviene un CRM, qué preguntar antes de contratar y cómo ponerlo en marcha.',
+      date: '3 de diciembre de 2026',
+    },
+    {
       clave: 'blogGoogleMaps',
       title: 'Cómo aparecer en Google Maps: guía para negocios locales',
       excerpt: 'Los 6 pasos para que tu negocio aparezca en Google Maps, gratis: crear y verificar tu ficha de Google, qué datos completar, cómo conseguir reseñas y qué evitar.',

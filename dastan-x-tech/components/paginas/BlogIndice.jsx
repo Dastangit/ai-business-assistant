@@ -19,8 +19,9 @@ export default function BlogIndice({ t, lang }) {
       <section className="blog-indice-lista">
         {t.posts.map((post) => (
           <a
-            key={post.clave}
-            href={ruta(post.clave, lang)}
+            key={post.clave || post.href}
+            // href: artículos sin pareja en el otro idioma (no están en RUTAS)
+            href={post.href || ruta(post.clave, lang)}
             className="blog-indice-entrada"
           >
             <p className="label-mono blog-indice-fecha">{post.date}</p>

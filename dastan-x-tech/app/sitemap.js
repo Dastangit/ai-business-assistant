@@ -20,9 +20,10 @@ export default function sitemap() {
       alternates: { languages: { es: absoluta(r.es), en: absoluta(r.en), 'x-default': absoluta(r.es) } },
     })));
   // Páginas sueltas, solo en español y sin pareja en inglés (sin hreflang):
-  // el informe AEO real de nuestra web (public/ejemplo-informe-aeo.html)
+  // la guía de CRM para WhatsApp (mercado México) y el informe AEO real de nuestra web (public/ejemplo-informe-aeo.html)
   return [
     ...paginas,
+    { url: `${baseUrl}/blog/crm-para-whatsapp`, lastModified: new Date(REVISIONES['/blog/crm-para-whatsapp']), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/ejemplo-informe-aeo`, lastModified: new Date(REVISIONES['/ejemplo-informe-aeo']), changeFrequency: 'yearly', priority: 0.4 },
   ];
 }
