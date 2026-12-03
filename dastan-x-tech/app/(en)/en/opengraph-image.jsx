@@ -41,7 +41,7 @@ export default async function Image() {
             DIGITAL CONSULTING, HIGH-LEVEL TECHNOLOGY AND AUTOMATION FOR SMALL BUSINESSES
           </div>
           <div style={{ display: 'flex', fontSize: '62px', color: '#F5F4EF', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-2px', maxWidth: '1040px' }}>
-            Find out, with evidence, why your business is losing customers online.
+            Find out why your business isn’t getting more customers online.
           </div>
         </div>
 

@@ -26,11 +26,11 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL('https://dastanxtech.com'),
-  title: 'DASTAN X-TECH | Digital Consulting for Small Businesses',
-  description: 'We show you, with evidence, why your business is losing customers online. Free SEO report, web design and AI search optimization for Google and AI.',
+  title: 'DASTAN X-TECH | Digital & AI Consulting for Small Business',
+  description: 'Find out why your business isn’t getting more customers online. Free SEO report, web design, Google and AI search optimization, and AI automation.',
   alternates: alternates('inicio', 'en'),
   openGraph: {
-    title: 'DASTAN X-TECH | Digital Consulting for Small Businesses',
+    title: 'DASTAN X-TECH | Digital & AI Consulting for Small Business',
     description: 'Free SEO report for your website: your score from 0 to 100 and the 5 most urgent fixes. Digital business audit, web design and AI search optimization for small businesses.',
     url: 'https://dastanxtech.com/en',
     siteName: 'DASTAN X-TECH',

@@ -24,18 +24,21 @@ const t = {
     boton: 'Consultar la web de mi clínica',
     tarjetaTitulo: 'Qué recibes',
     tarjetaItems: ['Diagnóstico de tu web actual', 'Tratamientos, equipo y reseñas en una web rápida', 'Lista para Google, Maps y la IA'],
-    verCaso: 'Ver los 8 estilos ↓',
+    verCaso: 'Ver la web de ejemplo ↓',
   },
   caso: {
-    etiqueta: 'Muestrario',
-    titulo: <>Una web, <span className="accent-light">ocho estilos</span></>,
-    intro: 'Rehicimos nuestra propia web, dastanxtech.com, en ocho estilos distintos. Elige el que va con tu clínica y lo convertimos en tu web, con tus colores, tus fotos y tus tratamientos.',
+    etiqueta: 'Ejemplo del sector',
+    titulo: <>Así se vería <span className="accent-light">tu clínica</span></>,
+    intro: 'Una web de ejemplo pensada para una clínica dental. Elige lo que te guste y la adaptamos con tus colores, tus fotos y tus textos.',
     items: [
       'Con tu marca, tus tratamientos y tus textos reales: no inventamos nada.',
       'Teléfono y WhatsApp a un toque desde el primer segundo.',
-      'Pruébalos también en el móvil: es donde la mayoría de pacientes verá tu web.',
+      'Ábrela también en el móvil: es donde la mayoría la va a ver.',
     ],
-    boton: 'Ver muestrario ↗',
+    boton: 'Ver la web de ejemplo ↗',
+    // Pendiente: enlace a la web de ejemplo del sector. Mientras esté vacío, la sección no se muestra
+    url: '',
+    propia: 'Nuestra propia web también es un ejemplo: el diseño que estás viendo es el de dastanxtech.com, hecho por nosotros.',
   },
   ventajas: {
     titulo: <>Lo que necesita la web de una <span className="accent-light">clínica dental</span></>,

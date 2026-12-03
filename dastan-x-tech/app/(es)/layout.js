@@ -24,20 +24,20 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL('https://dastanxtech.com'),
-  title: 'DASTAN X-TECH | Consultoría digital para negocios y pymes',
-  description: 'Te decimos, con pruebas, por qué tu negocio pierde clientes por internet. Diagnóstico SEO gratis, diseño web y posicionamiento para Google y la IA.',
+  title: 'DASTAN X-TECH | Consultoría digital e IA para pymes',
+  description: 'Descubre por qué tu negocio no consigue más clientes por internet. Diagnóstico SEO gratis, diseño web, posicionamiento en Google y la IA, y automatizaciones.',
   alternates: alternates('inicio', 'es'),
   // Verificación del dominio en Trustpilot (perfil de reseñas). Es pública: no es una clave secreta
   other: {
     'trustpilot-one-time-domain-verification-id': 'b2716753-f0f4-4a03-a2f7-16cba20f6ad7',
   },
   openGraph: {
-    title: 'DASTAN X-TECH | Consultoría digital para negocios y pymes',
+    title: 'DASTAN X-TECH | Consultoría digital e IA para pymes',
     description: 'Diagnóstico SEO gratis de tu web: tu puntuación de 0 a 100 y las 5 correcciones más urgentes. Auditoría de negocio, diseño web y posicionamiento AEO para negocios privados y pymes.',
     url: 'https://dastanxtech.com',
     // La imagen vive en app/opengraph-image.jsx (fuera del route group, para conservar la URL /opengraph-image)
     // ?v=: LinkedIn y WhatsApp guardan la imagen por su URL; súbelo cada vez que cambie el diseño de la imagen
-    images: [{ url: '/opengraph-image?v=4', type: 'image/png', width: 1200, height: 630, alt: 'DASTAN X-TECH | Consultoría digital de alto nivel, diseño web y posicionamiento para pymes' }],
+    images: [{ url: '/opengraph-image?v=5', type: 'image/png', width: 1200, height: 630, alt: 'DASTAN X-TECH | Consultoría digital de alto nivel, diseño web y posicionamiento para pymes' }],
     siteName: 'DASTAN X-TECH',
     locale: 'es_MX',
     type: 'website',

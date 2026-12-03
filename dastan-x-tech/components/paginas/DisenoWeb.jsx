@@ -56,12 +56,14 @@ export default function DisenoWeb({ t, lang }) {
           <ul className="dot-list">
             {t.hero.tarjetaItems.map((item) => <li key={item}>{item}</li>)}
           </ul>
-          <a href="#muestrario" className="text-link">{t.hero.verCaso}</a>
+          {t.caso.url && <a href="#ejemplo" className="text-link">{t.hero.verCaso}</a>}
         </div>
       </header>
 
-      {/* MUESTRARIO: NUESTRA PROPIA WEB EN OCHO ESTILOS (public/muestrario, fuera de Google con noindex) */}
-      <section id="muestrario" style={{ padding: '5rem 5%', scrollMarginTop: '1rem' }}>
+      {/* EJEMPLO REAL: una web de ejemplo (en Netlify, con noindex) y nuestra propia web, sin enlace.
+          Sin caso.url (páginas de sector cuyo ejemplo aún no está) la sección no se muestra */}
+      {t.caso.url && (
+      <section id="ejemplo" style={{ padding: '5rem 5%', scrollMarginTop: '1rem' }}>
         <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1rem', justifyContent: 'center' }}>
             <span style={{ background: 'var(--brand-on-light)', width: '32px', height: '3px', display: 'block' }}></span>
@@ -79,12 +81,16 @@ export default function DisenoWeb({ t, lang }) {
           </ul>
 
           <div style={{ textAlign: 'center' }}>
-            <a href="/muestrario/index.html" target="_blank" rel="noopener" className="btn btn-outline-light">
+            <a href={t.caso.url} target="_blank" rel="noopener" className="btn btn-outline-light">
               {t.caso.boton}
             </a>
           </div>
+          <p style={{ textAlign: 'center', color: 'var(--ink-2)', maxWidth: '650px', margin: '2rem auto 0', lineHeight: '1.6' }}>
+            {t.caso.propia}
+          </p>
         </div>
       </section>
+      )}
 
       {/* SECCIÓN DE CARACTERÍSTICAS */}
       <section style={{ padding: '6rem 5%' }}>

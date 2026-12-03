@@ -10,8 +10,8 @@ const t = {
   },
   etiqueta: 'Consultoría digital, IA y automatizaciones',
   // El titular se parte en dos: la segunda parte va en el violeta de la marca
-  titulo: 'Descubre, con pruebas, por qué tu negocio ',
-  tituloDestacado: 'pierde clientes por internet.',
+  titulo: 'Descubre por qué tu negocio ',
+  tituloDestacado: 'no consigue más clientes por internet.',
   subtitulo: 'Tu nota de 0 a 100 y las 5 correcciones más urgentes de tu web.',
   botonDiagnostico: 'Pide tu diagnóstico SEO gratis',
   puntos: ['Cada fallo, con su prueba', 'Sin pedirte contraseñas', '100 % en remoto'],

@@ -89,14 +89,14 @@ export default function BlogPost() {
 
         <div className="art-cta">
           <p className="art-cta-texto-corto">
-            Here&apos;s what it looks like fixed in practice: our own website, rebuilt in eight styles with none of these signs (the showcase is in Spanish).
+            Here&apos;s what it looks like fixed in practice: the website we prepared for Succulento, a restaurant in Guadalajara, Mexico, from their Instagram (it&apos;s in Spanish).
           </p>
           <a
-            href="/muestrario/index.html"
+            href="https://superb-mandazi-9c722d.netlify.app/"
             target="_blank"
             rel="noopener noreferrer"
             className="art-volver">
-            See the 8 styles ↗
+            See the example website ↗
           </a>
           <br />
           <button

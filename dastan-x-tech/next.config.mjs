@@ -56,9 +56,6 @@ const nextConfig = {
       { source: '/.well-known/:ruta*', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }] },
       { source: '/auth.md', headers: markdown },
       { source: '/.well-known/agent-skills/:skill/SKILL.md', headers: markdown },
-      // El muestrario (public/muestrario) es nuestra propia web rehecha en ocho estilos: no debe
-      // salir en Google ni en las respuestas de la IA confundido con la web real
-      { source: '/muestrario/:ruta*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }] },
       // Las muestras para clientes usan un negocio ficticio: fuera de Google, como sus dos ejemplos
       ...['/muestras', '/muestras.html'].map((source) => ({ source, headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }] })),
       // El informe AEO real sí se indexa (está en el sitemap). El HTML lo genera el auditor y se
@@ -86,6 +83,9 @@ const nextConfig = {
   // Páginas que cambiaron de dirección: los enlaces antiguos (Instagram, Google) siguen funcionando
   redirects() {
     return [
+      // El muestrario de ocho estilos se retiró (2-dic-2026): el ejemplo vive ahora en Diseño web
+      { source: '/muestrario', destination: '/servicios/diseno-web', permanent: true },
+      { source: '/muestrario/:ruta*', destination: '/servicios/diseno-web', permanent: true },
       {
         source: '/servicios/auditoria-360',
         destination: '/servicios/auditoria-negocio',
