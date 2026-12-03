@@ -67,6 +67,7 @@ const t = {
     tarjetas: [
       {
         clave: 'disenoWeb',
+        capturaAlt: 'Ejemplo de diseño web: portada de una clínica spa con botón para agendar cita',
         label: '01 · Web',
         title: 'Diseño web',
         text: 'Renovamos tu web actual con tu marca real: tus servicios, tus precios y tu WhatsApp a un toque.',
@@ -76,6 +77,7 @@ const t = {
       },
       {
         clave: 'auditoria',
+        capturaAlt: 'Ejemplo de auditoría de negocio: informe de una clínica dental ficticia con sus notas y cifras',
         label: '02 · Auditoría',
         title: 'Auditoría Completa',
         text: 'Sabemos exactamente dónde tu negocio pierde tiempo y dinero, con evidencia, no suposiciones.',
@@ -85,6 +87,7 @@ const t = {
       },
       {
         clave: 'aeo',
+        capturaAlt: 'Informe de auditoría AEO de dastanxtech.com con una nota de 97 sobre 100',
         label: '03 · IA y AEO',
         title: 'Posicionamiento AEO',
         text: 'Que la Inteligencia Artificial recomiende tu negocio, no solo las búsquedas en Google.',

@@ -65,6 +65,7 @@ const t = {
     tarjetas: [
       {
         clave: 'disenoWeb',
+        capturaAlt: 'Web design example: homepage of a spa clinic with a button to book an appointment',
         label: '01 · Web',
         title: 'Web Design',
         text: 'We rebuild your current website with your real brand: your services, your prices and your WhatsApp one tap away.',
@@ -74,6 +75,7 @@ const t = {
       },
       {
         clave: 'auditoria',
+        capturaAlt: 'Business audit example: report for a fictional dental clinic with its scores and figures',
         label: '02 · Audit',
         title: 'Digital Business Audit',
         text: 'We pinpoint exactly where your business is losing time and money, with evidence, not guesswork.',
@@ -83,6 +85,7 @@ const t = {
       },
       {
         clave: 'aeo',
+        capturaAlt: 'AEO audit report for dastanxtech.com with a score of 97 out of 100',
         label: '03 · AI & AEO',
         title: 'AI Search Optimization (AEO)',
         text: 'Get your business recommended by AI, not just found in Google searches.',

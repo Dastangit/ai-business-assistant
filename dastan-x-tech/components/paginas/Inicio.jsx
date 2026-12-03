@@ -163,7 +163,7 @@ export default function Inicio({ t, lang }) {
                   </span>
                   <span className="ed-fila-ir" aria-hidden="true">→</span>
                 </a>
-                <Image src={CAPTURAS[s.clave]} alt="" aria-hidden="true" placeholder="blur" sizes="420px" quality={90} className="ed-fila-captura" />
+                <Image src={CAPTURAS[s.clave]} alt={s.capturaAlt} placeholder="blur" sizes="420px" quality={90} className="ed-fila-captura" />
               </li>
             ))}
           </ol>
