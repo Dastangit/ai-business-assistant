@@ -32,6 +32,7 @@ const organizationJsonLd = {
     '@type': 'Person',
     name: 'Agustín Tamayo',
     alternateName: 'Dastan Tamayo',
+    sameAs: ['https://www.linkedin.com/in/dastantech'],
     // Certificado de Semrush Academy (examen aprobado el 29-nov-2026, caduca el 30-nov-2027; id 9efab89dbb)
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
@@ -44,7 +45,7 @@ const organizationJsonLd = {
   },
   sameAs: [
     'https://www.instagram.com/dastan.xtech/',
-    'https://www.linkedin.com/in/dastantech',
+    'https://www.linkedin.com/company/dastanxtech/',
     'https://www.youtube.com/@Dastanxtech',
     'https://www.trustpilot.com/review/dastanxtech.com',
     'https://clutch.co/profile/dastan-x-tech',
