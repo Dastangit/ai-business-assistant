@@ -48,6 +48,8 @@ const icons = {
   ),
 };
 
+// LinkedIn: el perfil personal (con publicaciones y conexiones) da más confianza que la página de empresa, aún vacía.
+// Para Google, la página de empresa está en el sameAs de la organización (JsonLdSitio).
 const contactLinks = [
   { href: 'https://api.whatsapp.com/send?phone=16055003653', label: 'WhatsApp +1 605-500-3653', icon: icons.chat, external: true },
   { href: 'mailto:dastanxtech.services@gmail.com', label: 'dastanxtech.services@gmail.com', icon: icons.mail },
