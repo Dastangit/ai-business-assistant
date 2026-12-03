@@ -41,7 +41,7 @@ export default async function Image() {
             CONSULTORÍA DIGITAL, TECNOLOGÍA DE ALTO NIVEL Y AUTOMATIZACIONES PARA NEGOCIOS PRIVADOS Y PYMES
           </div>
           <div style={{ display: 'flex', fontSize: '62px', color: '#F5F4EF', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-2px', maxWidth: '1040px' }}>
-            Descubre, con pruebas, por qué tu negocio pierde clientes por internet.
+            Descubre por qué tu negocio no consigue más clientes por internet.
           </div>
         </div>
 

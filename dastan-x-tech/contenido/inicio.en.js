@@ -10,8 +10,8 @@ const t = {
   },
   etiqueta: 'Digital consulting, AI and automation',
   // The headline is split in two: the second part gets the brand violet
-  titulo: 'Find out, with evidence, why your business ',
-  tituloDestacado: 'is losing customers online.',
+  titulo: 'Find out why your business ',
+  tituloDestacado: 'isn’t getting more customers online.',
   subtitulo: 'Your score from 0 to 100 and the 5 most urgent fixes for your website.',
   botonDiagnostico: 'Get your free SEO report',
   puntos: ['Every issue comes with proof', 'We never ask for your passwords', '100% remote'],

@@ -24,18 +24,21 @@ const t = {
     boton: 'Discuss your practice’s website',
     tarjetaTitulo: 'What you get',
     tarjetaItems: ['A review of your current website', 'Your approach, fees and first session, clearly explained', 'Ready for Google and AI'],
-    verCaso: 'See the 8 styles ↓',
+    verCaso: 'See the example website ↓',
   },
   caso: {
-    etiqueta: 'Showcase',
-    titulo: <>One website, <span className="accent-light">eight styles</span></>,
-    intro: 'We rebuilt our own website, dastanxtech.com, in eight different styles, from calm and editorial to bold. Pick the one that suits your practice and we turn it into your website. (The showcase is in Spanish; your website can be in English, Spanish or both.)',
+    etiqueta: 'Sector example',
+    titulo: <>What your practice <span className="accent-light">could look like</span></>,
+    intro: 'An example website designed for a therapy practice. Pick what you like and we adapt it with your colors, your photos and your copy. (The example is in Spanish; your website can be in English, Spanish or both.)',
     items: [
       'With your name, your approach and your real copy: we never make anything up.',
       'A private way to reach you, one tap away from the very first second.',
-      'Try them on your phone too: that’s where most people will find you.',
+      'Open it on your phone too: that’s where most people will see it.',
     ],
-    boton: 'See the showcase ↗',
+    boton: 'See the example website ↗',
+    // Pending: link to this sector's example website. While it is empty, the section is hidden
+    url: '',
+    propia: 'Our own website is an example too: the design you’re looking at is dastanxtech.com, built by us.',
   },
   ventajas: {
     titulo: <>What a therapist’s website <span className="accent-light">needs</span></>,

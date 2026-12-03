@@ -84,15 +84,15 @@ export default function BlogPost() {
 
         <div className="art-cta">
           <p className="art-cta-texto-corto">
-            Así se ve resuelto en la práctica: nuestra propia web, rehecha en ocho estilos sin ninguna de estas señales.
+            Así se ve resuelto en la práctica: la web que preparamos para Succulento, un restaurante de Guadalajara, a partir de su Instagram.
           </p>
           <a
-            href="/muestrario/index.html"
+            href="https://superb-mandazi-9c722d.netlify.app/"
             target="_blank"
             rel="noopener noreferrer"
             className="art-volver"
           >
-            Ver los 8 estilos ↗
+            Ver la web de ejemplo ↗
           </a>
           <br />
           <button

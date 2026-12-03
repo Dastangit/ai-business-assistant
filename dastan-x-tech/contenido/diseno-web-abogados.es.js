@@ -24,18 +24,21 @@ const t = {
     boton: 'Consultar la web de mi despacho',
     tarjetaTitulo: 'Qué recibes',
     tarjetaItems: ['Diagnóstico de tu web actual', 'Tus áreas de práctica y la primera consulta, bien explicadas', 'Lista para Google y para la IA'],
-    verCaso: 'Ver los 8 estilos ↓',
+    verCaso: 'Ver la web de ejemplo ↓',
   },
   caso: {
-    etiqueta: 'Muestrario',
-    titulo: <>Una web, <span className="accent-light">ocho estilos</span></>,
-    intro: 'Rehicimos nuestra propia web, dastanxtech.com, en ocho estilos distintos, de sobrios y editoriales a llamativos. Elige el que va con tu despacho y lo convertimos en tu web.',
+    etiqueta: 'Ejemplo del sector',
+    titulo: <>Así se vería <span className="accent-light">tu despacho</span></>,
+    intro: 'Una web de ejemplo pensada para un despacho de abogados. Elige lo que te guste y la adaptamos con tus colores, tus fotos y tus textos.',
     items: [
       'Con tu nombre, tu número de colegiado si quieres mostrarlo y tus textos reales: no inventamos nada.',
       'Un contacto discreto a un toque desde el primer segundo.',
-      'Pruébalos también en el móvil: es donde la mayoría te va a encontrar.',
+      'Ábrela también en el móvil: es donde la mayoría la va a ver.',
     ],
-    boton: 'Ver muestrario ↗',
+    boton: 'Ver la web de ejemplo ↗',
+    // Pendiente: enlace a la web de ejemplo del sector. Mientras esté vacío, la sección no se muestra
+    url: '',
+    propia: 'Nuestra propia web también es un ejemplo: el diseño que estás viendo es el de dastanxtech.com, hecho por nosotros.',
   },
   ventajas: {
     titulo: <>Lo que necesita la web de un <span className="accent-light">abogado</span></>,

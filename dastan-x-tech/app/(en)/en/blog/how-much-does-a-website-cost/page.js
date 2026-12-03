@@ -165,7 +165,7 @@ export default function BlogPost() {
           If you already have a website, it depends on what the report says. If it already explains what you do well and only has specific issues (a poor title, a slow page, a hidden WhatsApp button), the 49 USD 48-Hour Fix is usually enough. If it doesn’t work well on mobile, doesn’t explain your services or nobody can tell how to reach you, a redesign is the better deal.
         </p>
         <p className="art-p">
-          Not sure which one you need? Start with the <a href={ruta('blog5Senales', 'en')} className="text-link">5 signs your website is losing you customers</a>, or see the <a href={ruta('disenoWeb', 'en')} className="text-link">Web Design service</a> with our own website in eight styles.
+          Not sure which one you need? Start with the <a href={ruta('blog5Senales', 'en')} className="text-link">5 signs your website is losing you customers</a>, or see the <a href={ruta('disenoWeb', 'en')} className="text-link">Web Design service</a> with an example website built from a business’s Instagram.
         </p>
 
         <h2 className="art-h2">Frequently asked questions</h2>

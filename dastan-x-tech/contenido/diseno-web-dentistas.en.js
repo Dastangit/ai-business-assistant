@@ -24,18 +24,21 @@ const t = {
     boton: 'Discuss your clinic’s website',
     tarjetaTitulo: 'What you get',
     tarjetaItems: ['A review of your current website', 'Treatments, team and reviews on one fast website', 'Ready for Google, Maps and AI'],
-    verCaso: 'See the 8 styles ↓',
+    verCaso: 'See the example website ↓',
   },
   caso: {
-    etiqueta: 'Showcase',
-    titulo: <>One website, <span className="accent-light">eight styles</span></>,
-    intro: 'We rebuilt our own website, dastanxtech.com, in eight different styles. Pick the one that suits your clinic and we turn it into your website, with your colors, your photos and your treatments. (The showcase is in Spanish; your website can be in English, Spanish or both.)',
+    etiqueta: 'Sector example',
+    titulo: <>What your clinic <span className="accent-light">could look like</span></>,
+    intro: 'An example website designed for a dental clinic. Pick what you like and we adapt it with your colors, your photos and your copy. (The example is in Spanish; your website can be in English, Spanish or both.)',
     items: [
       'With your brand, your treatments and your real copy: we never make anything up.',
       'Phone and WhatsApp one tap away from the very first second.',
-      'Try them on your phone too: that’s where most patients will see your website.',
+      'Open it on your phone too: that’s where most people will see it.',
     ],
-    boton: 'See the showcase ↗',
+    boton: 'See the example website ↗',
+    // Pending: link to this sector's example website. While it is empty, the section is hidden
+    url: '',
+    propia: 'Our own website is an example too: the design you’re looking at is dastanxtech.com, built by us.',
   },
   ventajas: {
     titulo: <>What a dental website <span className="accent-light">needs</span></>,
