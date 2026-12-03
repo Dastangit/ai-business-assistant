@@ -30,8 +30,12 @@ const organizationJsonLd = {
   telephone: '+1-605-500-3653',
   founder: {
     '@type': 'Person',
+    '@id': 'https://dastanxtech.com/#fundador',
     name: 'Agustín Tamayo',
     alternateName: 'Dastan Tamayo',
+    jobTitle: 'Founder',
+    worksFor: { '@id': 'https://dastanxtech.com/#organization' },
+    // LinkedIn personal (con actividad); el de la empresa va en el sameAs de la organización
     sameAs: ['https://www.linkedin.com/in/dastantech'],
     // Certificado de Semrush Academy (examen aprobado el 29-nov-2026, caduca el 30-nov-2027; id 9efab89dbb)
     hasCredential: {
