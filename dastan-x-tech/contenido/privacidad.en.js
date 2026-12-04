@@ -30,7 +30,7 @@ const t = {
           'If you pay for a service by SPEI bank transfer or PayPal: the name of the account holder, the amount and the date. The payment is handled by your bank, Mercado Pago or PayPal; we never see or store your card details or account credentials.',
         ] },
         { tipo: 'p', contenido: 'The VIP proposal coupon is checked instantly and we don’t store who uses it.' },
-        { tipo: 'p', contenido: 'We don’t ask for sensitive data. To know how many people visit the website we use Vercel’s analytics, which doesn’t use cookies or tell us who you are: it only provides aggregate visit figures.' },
+        { tipo: 'p', contenido: 'We don’t ask for sensitive data. To know how many people visit the website we use Vercel’s analytics, which doesn’t use cookies or tell us who you are: it only provides aggregate visit figures. If you arrive from a link with a campaign tag (for example, one under a video), we note that tag and whether you then click on WhatsApp or email, without identifying you.' },
       ],
     },
     {
