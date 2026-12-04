@@ -25,7 +25,7 @@ export const REVISIONES = {
   '/blog/como-aparecer-en-resultados-de-ia': '2026-12-02',
   '/blog/nuestra-web-diagnostico-seo': '2026-11-18',
   '/nuestra-historia': '2026-12-02',
-  '/privacidad': '2026-10-25',
+  '/privacidad': '2026-12-03',
   '/condiciones': '2026-10-25',
   // Informe AEO real (public/ejemplo-informe-aeo.html): fecha en que se generó
   '/ejemplo-informe-aeo': '2026-10-03',
@@ -47,7 +47,7 @@ export const REVISIONES = {
   '/en/blog/how-to-appear-in-ai-search-results': '2026-12-02',
   '/en/blog/our-website-seo-report': '2026-11-18',
   '/en/our-story': '2026-12-02',
-  '/en/privacy': '2026-10-25',
+  '/en/privacy': '2026-12-03',
   '/en/terms': '2026-10-25',
   '/en/services/web-design/dentists': '2026-12-02',
   '/en/services/web-design/therapists': '2026-12-02',

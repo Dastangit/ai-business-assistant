@@ -30,7 +30,7 @@ const t = {
           'Si pagas un servicio por transferencia SPEI o por PayPal: el nombre del titular del pago, el importe y la fecha. El pago lo gestionan tu banco, Mercado Pago o PayPal; nunca vemos ni guardamos los datos de tu tarjeta ni las claves de tu cuenta.',
         ] },
         { tipo: 'p', contenido: 'El cupón de las propuestas VIP se comprueba al momento y no guardamos quién lo usa.' },
-        { tipo: 'p', contenido: 'No pedimos datos sensibles. Para saber cuántas personas visitan la web usamos la analítica de Vercel, que no usa cookies ni nos dice quién eres: solo da cifras agregadas de visitas.' },
+        { tipo: 'p', contenido: 'No pedimos datos sensibles. Para saber cuántas personas visitan la web usamos la analítica de Vercel, que no usa cookies ni nos dice quién eres: solo da cifras agregadas de visitas. Si llegas desde un enlace con etiqueta de campaña (por ejemplo, el de un vídeo), anotamos esa etiqueta y si después pulsas en WhatsApp o en el correo, sin identificarte.' },
       ],
     },
     {
