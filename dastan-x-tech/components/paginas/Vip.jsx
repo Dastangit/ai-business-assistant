@@ -39,7 +39,8 @@ const MXN_CUPON = { web: 1425, aeo: 2425, auditoria: 3325, pack: 6225 };
 const pesos = (n) => `$${n.toLocaleString('en-US')}`;
 
 // Niveles de Diseño web y Auditoría (4-dic-2026; deben coincidir con NIVELES de app/api/chat/route.js).
-// El primero de cada grupo es el de entrada: el de las tarjetas, el único con cupón y el que entra en el Pack completo
+// El primero de cada grupo es el de entrada: el de las tarjetas, el único con cupón y el que entra en el Pack completo.
+// Decidido el 5-dic-2026: el cupón no se extiende a niveles mayores ni a bajo pedido (se presupuestan y ya van a precio bajo)
 const NIVELES = {
   web: { esencial: PRECIOS_VIP.web, profesional: { precio: 150 }, ampliada: { precio: 200, desde: true } },
   auditoria: { ligera: PRECIOS_VIP.auditoria, completa: { precio: 380 }, areas: { precio: 700, desde: true } },
@@ -373,6 +374,11 @@ export default function Vip({ t, lang }) {
             <li>{t.mexico.mantenimiento} <strong style={{ color: 'var(--text)' }}>{t.mexico.mantenimientoPrecio}</strong></li>
             <li>{t.membresia.titulo} <strong style={{ color: 'var(--text)' }}>{t.mexico.membresiaPrecio}</strong></li>
             <li>{t.mexico.automatizacion} <strong style={{ color: 'var(--text)' }}>{t.mexico.automatizacionPrecio}</strong></li>
+          </ul>
+          {/* Niveles mayores y bajo pedido: sin cupón, cifras en contenido/vip.<lang>.js */}
+          <p className="label-mono" style={{ margin: '1rem 0 0.5rem', color: 'var(--text-2)' }}>{t.mexico.masTitulo}</p>
+          <ul style={{ listStyle: 'none', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '6px 18px', fontSize: '14px', color: 'var(--text-2)', padding: 0, margin: 0 }}>
+            {t.mexico.mas.map(([nombre, precio]) => <li key={nombre}>{nombre} <strong style={{ color: 'var(--text)' }}>{precio}</strong></li>)}
           </ul>
           <p className="vip-card-text">{t.mexico.resto}</p>
           <a

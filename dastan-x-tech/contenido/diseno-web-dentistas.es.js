@@ -58,7 +58,8 @@ const t = {
   },
   faqTitulo: 'Preguntas frecuentes',
   faq: [
-    { q: '¿Cuánto cuesta la web de una clínica dental?', a: '100 USD, precio cerrado, igual que nuestro Diseño web. Si necesitas algo que no está incluido (una tienda online o un sistema de citas a medida, por ejemplo), te lo decimos antes de empezar.' },
+    { q: '¿Cuánto cuesta la web de una clínica dental?', a: '100 USD por una web de una página, igual que nuestro Diseño web. Si necesitas más páginas o algo que no está incluido (una tienda online o un sistema de citas a medida, por ejemplo), te damos el precio cerrado antes de empezar.' },
+    { q: '¿Y después de publicarla?', a: 'Si quieres, nos encargamos con el Mantenimiento web, por 35 USD al mes y sin permanencia: cada mes revisamos tu web en Search Console y PageSpeed, corregimos errores, hacemos pequeños cambios (tratamientos, horarios o precios) y te mandamos un informe. Es opcional: la web es tuya y funciona igual sin él.' },
     { q: '¿Cuánto tarda?', a: 'Menos de 48 horas desde que nos das tu marca y tus contenidos: logo, tratamientos, precios si quieres publicarlos, fotos del equipo y reseñas actuales.' },
     { q: '¿Los pacientes pueden pedir cita desde la web?', a: 'Sí. El WhatsApp y el teléfono están a un toque en todas las páginas y, si ya usas una agenda online, la enlazamos para que reserven directamente.' },
     { q: '¿Debo publicar mis precios?', a: 'Tú decides. Los precios o precios desde de los tratamientos más comunes ayudan al paciente a decidirse y le dan a la IA algo concreto que citar. Si prefieres no hacerlo, explicamos cada tratamiento e invitamos a preguntar.' },

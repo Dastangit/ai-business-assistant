@@ -58,7 +58,7 @@ const t = {
   faq: [
     { q: 'What do your small business website design services include?', a: 'A review of your current website, a new fast and mobile-friendly website with your real brand, your services and prices explained, your phone and WhatsApp one tap away, and the code structure Google and AI assistants need to understand your business. Fixed price, ready in under 48 hours once we have your content.' },
     { q: 'How long does the new website take?', a: 'Under 48 hours from when you give us your brand and your content (logo, copy, services and prices).' },
-    { q: 'How much does it cost?', a: '100 USD, fixed price. If you need something that isn’t included (an online store, for example), we tell you before we start.' },
+    { q: 'How much does it cost?', a: '100 USD for a one-page website, ready in under 48 hours. If you need more pages, a blog, two languages or something that isn’t included (an online store, for example), we give you a fixed price before we start, and it doesn’t go up halfway through.' },
     { q: 'What do you need from my business to get started?', a: 'Your real brand: logo, colors, fonts, copy, prices and current reviews. We never make up content that isn’t yours.' },
     { q: 'What if I already have a website?', a: 'We analyze it first: we give you an honest review with concrete, observable problems — each with the reason it costs you customers — before touching anything.' },
     { q: 'What if I don’t want a new website?', a: 'If you already have a website and only want to fix the most urgent issues, there’s the 48-Hour Fix: for 49 USD we apply the 5 most urgent fixes from your SEO report within 48 hours. If you order Web Design within the next 30 days, we deduct it.' },

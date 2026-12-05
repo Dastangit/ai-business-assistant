@@ -58,7 +58,8 @@ const t = {
   },
   faqTitulo: 'Frequently asked questions',
   faq: [
-    { q: 'How much does a website for a dental clinic cost?', a: '100 USD, fixed price, the same as our Web Design service. If you need something that isn’t included (an online store or a custom booking system, for example), we tell you before we start.' },
+    { q: 'How much does a website for a dental clinic cost?', a: '100 USD for a one-page website, the same as our Web Design service. If you need more pages or something that isn’t included (an online store or a custom booking system, for example), we give you a fixed price before we start.' },
+    { q: 'What happens after launch?', a: 'If you want, we look after it with website maintenance, for 35 USD a month with no lock-in: every month we check your website in Search Console and PageSpeed, fix errors, make small changes (treatments, opening hours or prices) and send you a report. It’s optional: the website is yours and works the same without it.' },
     { q: 'How long does it take?', a: 'Under 48 hours from when you give us your brand and your content: logo, treatments, prices if you want to publish them, team photos and current reviews.' },
     { q: 'Can patients book appointments from the website?', a: 'Yes. WhatsApp and phone are one tap away on every page, and if you already use an online booking tool, we link it so patients can book directly.' },
     { q: 'Should I publish my prices?', a: 'It’s your call. Prices or starting prices for common treatments help patients decide and give AI assistants something concrete to quote. If you prefer not to, we explain each treatment and invite patients to ask.' },

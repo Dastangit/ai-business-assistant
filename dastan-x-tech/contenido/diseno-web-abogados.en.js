@@ -58,7 +58,8 @@ const t = {
   },
   faqTitulo: 'Frequently asked questions',
   faq: [
-    { q: 'How much does a website for a lawyer cost?', a: '100 USD, fixed price, the same as our Web Design service. If you need something that isn’t included (a client portal or a custom booking system, for example), we tell you before we start.' },
+    { q: 'How much does a website for a lawyer cost?', a: '100 USD for a one-page website, the same as our Web Design service. If you need more pages or something that isn’t included (a client portal or a custom booking system, for example), we give you a fixed price before we start.' },
+    { q: 'What happens after launch?', a: 'If you want, we look after it with website maintenance, for 35 USD a month with no lock-in: every month we check your website in Search Console and PageSpeed, fix errors, make small changes (practice areas, opening hours or prices) and send you a report. It’s optional: the website is yours and works the same without it.' },
     { q: 'How long does it take?', a: 'Under 48 hours from when you give us your content: your name or firm’s brand, your practice areas, what the first consultation involves, and a photo of you or your team if you want one.' },
     { q: 'Does it work for a solo lawyer or a firm with several lawyers?', a: 'Both. If you practice alone, the website focuses on you and your areas; if there are several of you, each lawyer can have a profile with their specialty.' },
     { q: 'Can I advertise my services on the website?', a: 'Yes, and we do it in a measured tone: we explain what you do without promising outcomes or comparing you with other firms. You review all the copy before it goes live and decide what is shown.' },

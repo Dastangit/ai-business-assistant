@@ -17,7 +17,7 @@ const URL_ARTICULO = 'https://dastanxtech.com/en/blog/how-much-does-a-website-co
 const DESCRIPCION = 'How much a small business website costs in the US in 2026: DIY builders, freelancers and agencies, what changes the price, and our fixed 100 USD rate.';
 
 const faq = [
-  { q: 'How much does a website cost for a small business?', a: 'It depends on who builds it and what you need. In the US, freelancers usually charge from about 2,000 USD and agencies from about 5,000 USD. At DASTAN X-TECH it costs 100 USD, fixed price, ready in under 48 hours. If you need something that isn’t included, like an online store, we tell you before we start.' },
+  { q: 'How much does a website cost for a small business?', a: 'It depends on who builds it and what you need. In the US, freelancers usually charge from about 2,000 USD and agencies from about 5,000 USD. At DASTAN X-TECH a one-page website costs 100 USD, fixed price, ready in under 48 hours. If you need something that isn’t included, like an online store, we tell you before we start.' },
   { q: 'Is it cheaper to build it myself with a website builder?', a: 'In money, yes: builder plans start at around 17 USD a month. In time, it costs you the hours to write, design and set it up, and the monthly plan never stops.' },
   { q: 'How much does it cost to redesign the website I already have?', a: 'The same as building one: 100 USD. If you only want the most urgent issues fixed, the 48-Hour Fix costs 49 USD and applies the 5 most urgent fixes from your SEO report within 48 hours.' },
   { q: 'How long does the new website take?', a: 'Under 48 hours from the moment you send us your brand and your content: logo, copy, services and prices.' },
@@ -127,15 +127,16 @@ export default function BlogPost() {
             <tbody>
               <tr><td>SEO report</td><td>Free</td><td>Your score from 0 to 100 and the 5 most urgent fixes for your website, as a PDF on WhatsApp.</td></tr>
               <tr><td>48-Hour Fix</td><td>49 USD</td><td>We apply those 5 fixes within 48 hours. Deducted if you book Web Design within the next 30 days.</td></tr>
-              <tr><td>Web Design</td><td>100 USD</td><td>Your website built from scratch or redesigned, with your real brand, mobile-friendly, WhatsApp and phone always visible, and ready for Google and AI. In under 48 hours.</td></tr>
+              <tr><td>Web Design</td><td>100 USD</td><td>Your one-page website, built from scratch or redesigned, with your real brand, mobile-friendly, WhatsApp and phone always visible, and ready for Google and AI. In under 48 hours.</td></tr>
               <tr><td>24/7 automated chat (optional)</td><td>15 USD a month</td><td>Answers questions at any hour and saves the name and WhatsApp of whoever asks.</td></tr>
+              <tr><td>Website maintenance (optional)</td><td>35 USD a month</td><td>Every month we check your website in Search Console and PageSpeed, fix errors, make small changes and send you a report. No lock-in.</td></tr>
             </tbody>
           </table>
         </div>
 
         <h2 className="art-h2">A fixed price, no surprises</h2>
         <p className="art-p">
-          The 100 USD is the price of the website, not a starting price: <strong>it doesn’t go up halfway through</strong>. If your business needs something that isn’t included, like an online store or paid bookings, we tell you and quote it separately before we start, so you decide.
+          The 100 USD is the price of a one-page website, which is what most small businesses need, and <strong>it doesn’t go up halfway through</strong>. If your business needs more pages, a blog or something that isn’t included, like an online store or paid bookings, we give you a fixed price before we start, so you decide.
         </p>
         <p className="art-p">
           The 48-hour clock starts once we have your logo, copy, services and prices, so having them ready is the fastest way to get your website.
