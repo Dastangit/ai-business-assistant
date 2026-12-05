@@ -8,7 +8,7 @@ const t = {
   },
   actualizacion: 'Última actualización:',
   titulo: 'Condiciones de compra',
-  intro: 'Esto es lo que vale cada vez que contratas uno de nuestros servicios. Si algo no te queda claro, pregúntanos por WhatsApp antes de pagar.',
+  intro: 'Aquí te contamos cómo trabajamos cuando contratas uno de nuestros servicios, para que sepas qué esperar en cada paso. Si tienes cualquier duda, escríbenos por WhatsApp antes de pagar y lo vemos juntos.',
   secciones: [
     {
       titulo: '¿Quién vende?',
@@ -24,11 +24,11 @@ const t = {
       titulo: 'Cómo se contrata y se paga',
       bloques: [
         { tipo: 'ul', contenido: [
-          'Todo se contrata por WhatsApp: te confirmamos el servicio, el precio y lo que necesitamos de ti antes de cobrar nada.',
+          'Todo se contrata por WhatsApp: antes de cobrarte nada, te confirmamos el servicio, el precio y lo que vamos a necesitar de ti.',
           'Los precios están en dólares (USD). En México puedes pagar en pesos por transferencia SPEI; desde otros países, con PayPal en USD o por transferencia SPEI.',
-          'Los datos de pago te los mandamos solo por WhatsApp. Nunca te pediremos que pagues a una cuenta que no te hayamos enviado nosotros.',
-          'Diseño web y Pack completo: 50 % al empezar y 50 % al entregar. El resto de servicios se paga por adelantado.',
-          'Empezamos en cuanto el pago llega a la cuenta, y te enviamos el comprobante por WhatsApp.',
+          'Los datos de pago te los enviamos solo por WhatsApp. Para tu tranquilidad, nunca te pediremos que pagues a una cuenta que no te hayamos enviado nosotros.',
+          'Los servicios se pagan en dos partes: el 50 % para empezar y el otro 50 % cuando terminamos y te mostramos el resultado. Al recibir ese segundo pago, te entregamos el trabajo. Las cuotas mensuales se pagan al inicio de cada mes.',
+          'Empezamos en cuanto recibimos el primer pago, y te enviamos por WhatsApp un comprobante de cada pago.',
         ] },
       ],
     },
@@ -39,6 +39,7 @@ const t = {
           'Arreglo exprés: 48 horas desde que se confirma el pago y tenemos acceso a tu web.',
           'Diseño web: menos de 48 horas desde que tenemos tu marca y tus contenidos.',
           'Posicionamiento AEO y Auditoría Completa de Negocio: te confirmamos el plazo por WhatsApp antes de pagar, según el tamaño de tu negocio.',
+          'Servicios bajo pedido: el plazo de entrega que aparece en cada tarjeta.',
         ] },
         { tipo: 'p', contenido: 'Si nos falta algo que depende de ti (accesos, fotos, textos o respuestas), el plazo empieza a contar cuando lo recibimos.' },
       ],
@@ -57,8 +58,8 @@ const t = {
       titulo: 'Cancelaciones y saldo a favor',
       bloques: [
         { tipo: 'ul', contenido: [
-          'Si cancelas antes de que empecemos, no devolvemos el dinero: queda como saldo a favor durante 90 días para cualquiera de nuestros servicios.',
-          'Una vez empezado o entregado el trabajo, lo pagado no se devuelve ni pasa a saldo a favor. En los trabajos de dos pagos, si cancelas a mitad, no se cobra el segundo.',
+          'Si cancelas antes de que empecemos, lo que pagaste queda como saldo a favor durante 90 días, para que lo uses en cualquiera de nuestros servicios.',
+          'Una vez empezado el trabajo, el primer pago cubre lo ya hecho, así que no se devuelve ni pasa a saldo a favor. Si cancelas a mitad, no te cobramos el segundo 50 %.',
           'Si no podemos entregar lo acordado por causa nuestra, te devolvemos el 100 % de lo pagado.',
         ] },
       ],
@@ -68,7 +69,7 @@ const t = {
       bloques: [
         { tipo: 'ul', contenido: [
           'Mantenimiento web, Chat automático 24 h, Recepcionista virtual y Membresía de Implementación no tienen permanencia ni cargos automáticos.',
-          'Cada mes te enviamos el cobro por WhatsApp. Si un mes no lo pagas, el servicio se pausa y listo. El mes ya pagado no se devuelve.',
+          'Cada mes te enviamos el cobro por WhatsApp. Si un mes prefieres no continuar, simplemente pausamos el servicio. El mes ya pagado no se devuelve.',
           'La Membresía de Implementación requiere haber hecho la Auditoría Completa de Negocio. Incluye 6 horas de trabajo por semana.',
         ] },
       ],
