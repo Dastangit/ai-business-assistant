@@ -24,7 +24,7 @@ const FAQ = [
   },
   {
     q: '¿Cuánto cuesta un CRM para WhatsApp?',
-    a: 'Depende de la herramienta, del número de personas que lo usan y de los mensajes que envíes: la suscripción del CRM y lo que Meta cobra por algunos mensajes de su plataforma van aparte de la instalación. Nuestra instalación de un CRM gratuito conectado al formulario de tu web cuesta 100 USD (1,900 MXN), pago único.',
+    a: 'Depende de la herramienta, del número de personas que lo usan y de los mensajes que envíes: la suscripción del CRM y lo que Meta cobra por algunos mensajes de su plataforma van aparte de la instalación. Nuestra instalación de un CRM gratuito conectado al formulario de tu web cuesta 70 USD (1,350 MXN), pago único.',
   },
 ];
 
@@ -116,7 +116,7 @@ export default function BlogPost() {
 
         <h2 className="art-h2">Si prefieres que lo instalemos nosotros</h2>
         <p className="art-p">
-          Instalamos un CRM gratuito en la cuenta de tu negocio y lo conectamos al formulario de tu web por 100 USD (1,900 MXN en México), pago único y con alcance cerrado, sin mantenimiento. Conectarlo además con tu WhatsApp depende de la herramienta y de tu número: te lo presupuestamos antes de empezar. Más detalles en <a href={ruta('servicios', 'es')} className="text-link">nuestros servicios</a>.
+          Instalamos un CRM gratuito en la cuenta de tu negocio y lo conectamos al formulario de tu web por 70 USD (1,350 MXN en México), pago único y con alcance cerrado, sin mantenimiento. Conectarlo además con tu WhatsApp depende de la herramienta y de tu número: te lo presupuestamos antes de empezar. Más detalles en <a href={ruta('servicios', 'es')} className="text-link">nuestros servicios</a>.
         </p>
 
         <h2 className="art-h2">Preguntas frecuentes</h2>

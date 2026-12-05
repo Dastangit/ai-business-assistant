@@ -8,7 +8,7 @@ const t = {
   },
   actualizacion: 'Last updated:',
   titulo: 'Terms of purchase',
-  intro: 'These terms apply every time you order one of our services. If anything is unclear, ask us on WhatsApp before you pay.',
+  intro: 'Here is how we work whenever you order one of our services, so you know what to expect at each step. If you have any questions, message us on WhatsApp before you pay and we’ll go over it together.',
   secciones: [
     {
       titulo: 'Who is selling?',
@@ -24,11 +24,11 @@ const t = {
       titulo: 'How to order and pay',
       bloques: [
         { tipo: 'ul', contenido: [
-          'Everything is ordered on WhatsApp: we confirm the service, the price and what we need from you before charging anything.',
+          'Everything is ordered on WhatsApp: before charging you anything, we confirm the service, the price and what we’ll need from you.',
           'Prices are in US dollars (USD). In Mexico you can pay in pesos by SPEI bank transfer; from other countries, with PayPal in USD or by SPEI transfer.',
-          'We only send payment details on WhatsApp. We will never ask you to pay into an account we have not sent you ourselves.',
-          'Web Design and the All-in-One Package: 50% upfront and 50% on delivery. All other services are paid upfront.',
-          'We start as soon as the payment reaches the account, and we send you the receipt on WhatsApp.',
+          'We only send payment details on WhatsApp. For your peace of mind, we will never ask you to pay into an account we have not sent you ourselves.',
+          'Services are paid in two parts: 50% to get started and the other 50% when we finish and show you the result. Once we receive that second payment, we hand over the work. Monthly fees are paid at the start of each month.',
+          'We start as soon as we receive the first payment, and we send you a receipt for each payment on WhatsApp.',
         ] },
       ],
     },
@@ -39,6 +39,7 @@ const t = {
           '48-Hour Fix: 48 hours from payment confirmation and access to your website.',
           'Web Design: under 48 hours from when we have your brand and your content.',
           'AI Search Optimization (AEO) and Digital Business Audit: we confirm the timeline on WhatsApp before you pay, depending on the size of your business.',
+          'On-demand services: the delivery time shown on each card.',
         ] },
         { tipo: 'p', contenido: 'If we are missing something that depends on you (access, photos, copy or answers), the clock starts when we receive it.' },
       ],
@@ -57,8 +58,8 @@ const t = {
       titulo: 'Cancellations and store credit',
       bloques: [
         { tipo: 'ul', contenido: [
-          'If you cancel before we start, we don’t refund the money: it stays as store credit for 90 days, valid for any of our services.',
-          'Once the work has started or been delivered, what you paid is not refunded or turned into credit. For two-payment projects, if you cancel halfway, the second payment is not charged.',
+          'If you cancel before we start, what you paid stays as store credit for 90 days, so you can use it on any of our services.',
+          'Once the work has started, the first payment covers what has already been done, so it is not refunded or turned into credit. If you cancel halfway, we don’t charge the second 50%.',
           'If we cannot deliver what was agreed for reasons on our side, we refund 100% of what you paid.',
         ] },
       ],
@@ -68,7 +69,7 @@ const t = {
       bloques: [
         { tipo: 'ul', contenido: [
           'Website maintenance, the 24/7 automated chat, the Virtual WhatsApp Receptionist and the Monthly Implementation Plan have no lock-in and no automatic charges.',
-          'Each month we send you the invoice on WhatsApp. If you skip a month, the service simply pauses. A month already paid is not refunded.',
+          'Each month we send you the invoice on WhatsApp. If you’d rather not continue one month, we simply pause the service. A month already paid is not refunded.',
           'The Monthly Implementation Plan requires a completed Digital Business Audit. It includes 6 hours of work per week.',
         ] },
       ],

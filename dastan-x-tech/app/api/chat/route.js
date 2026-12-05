@@ -8,21 +8,21 @@ const PRECIOS = {
   cupon: { web: 75, aeo: 125, auditoria: 175, pack: 325 },
 };
 // Sin cupón: entrada y cuotas mensuales
-const OTROS = { expres: 49, chat: 15, mantenimiento: 35, recepcionista: 150, recepcionistaMes: 39, membresia: 200, automatizacion: 100 };
+const OTROS = { expres: 49, chat: 15, mantenimiento: 35, recepcionista: 150, recepcionistaMes: 39, membresia: 200, automatizacion: 70 };
 // México paga en pesos por SPEI (deben coincidir con MXN y MXN_CUPON de components/paginas/Vip.jsx y con el kit 360)
 const MXN = {
   publico: { web: 1900, aeo: 2900, auditoria: 3800, pack: 7500 },
   cupon: { web: 1425, aeo: 2425, auditoria: 3325, pack: 6225 },
 };
-const MXN_OTROS = { expres: 950, mantenimiento: 690, recepcionista: 2900, recepcionistaMes: 750, chat: 300, membresia: 3800, automatizacion: 1900 };
+const MXN_OTROS = { expres: 950, mantenimiento: 690, recepcionista: 2900, recepcionistaMes: 750, chat: 300, membresia: 3800, automatizacion: 1350 };
 // Niveles y servicios que no salen en la web (decididos el 4-dic-2026): Lex los dice si se los preguntan y la lista completa
 // va en la propuesta VIP, que se da por WhatsApp. Deben coincidir con lo que se ponga en /vip
 const NIVELES = `MÁS PRECIOS (no salen en la web; dilos solo si preguntan; lo que lleva «desde», dilo con «desde»; en México el importe en pesos se da por WhatsApp):
 Web: 1 página 100 USD (48 h); hasta 5 páginas 150 USD (5 días hábiles); de 6 a 12 páginas, blog o 2 idiomas, desde 200 USD (7-10 días hábiles).
 Auditoría (dilo como «para negocios con personal de X a Y personas», nunca «auditoría de X personas»): personal de 1 a 9 personas 200 USD; de 10 a 49 personas o varias sedes 380 USD; 50 personas o más o varias marcas, desde 700 USD.
 AEO 150 USD (5-7 días hábiles). Pack completo desde 400 USD: son los tres en su nivel de entrada (web de 1 página, AEO y Auditoría para negocios con personal de 1 a 9 personas); con niveles mayores se presupuesta.
-Agente de IA a medida: desde 250 USD + desde 25 USD/mes (la IA va en nuestra cuenta: el negocio no configura nada).
-Bajo pedido (USD, pago único): automatización n8n/Make desde 100; CRM 100; prospección desde 150; dashboard de facturas 120; marca personal 80; Meta Ads 90; vídeo 25 por reel o 4 por 80; YouTube 80; tienda online 120.
+Agente de IA a medida: desde 190 USD + desde 25 USD/mes (la IA va en nuestra cuenta: el negocio no configura nada).
+Bajo pedido (USD, pago único): automatización n8n/Make desde 70; CRM 70; prospección desde 90; dashboard de facturas 80; marca personal 50; Meta Ads 60; vídeo 15 por reel o 4 por 50; YouTube 50; tienda online 80.
 La lista completa de servicios y precios está en la propuesta VIP, que damos por WhatsApp (no des enlace a /vip).`;
 const pesos = (n) => `$${n.toLocaleString('en-US')}`;
 
@@ -78,7 +78,7 @@ function construirPrompt(couponApplied, diagnostico, lang) {
   const d = Object.hasOwn(DIAGNOSTICO, String(diagnostico)) ? DIAGNOSTICO[diagnostico] : DIAGNOSTICO.chat;
   const cuotas = `Arreglo exprés ${OTROS.expres} USD; Chat automático 24 h ${OTROS.chat} USD/mes; Mantenimiento web ${OTROS.mantenimiento} USD/mes; Recepcionista virtual ${OTROS.recepcionista} USD + ${OTROS.recepcionistaMes} USD/mes; Membresía ${OTROS.membresia} USD/mes; Automatización puntual ${OTROS.automatizacion} USD. Las cuotas mensuales no tienen permanencia: si un mes no se paga, el servicio se pausa.`;
   const m = couponApplied ? MXN.cupon : MXN.publico;
-  const pago = `PAGO: todo se contrata por WhatsApp. México paga en pesos por SPEI: Arreglo exprés ${pesos(MXN_OTROS.expres)}; Diseño web ${pesos(m.web)}; AEO ${pesos(m.aeo)}; Auditoría ${pesos(m.auditoria)}; Pack ${pesos(m.pack)}; Recepcionista ${pesos(MXN_OTROS.recepcionista)} + ${pesos(MXN_OTROS.recepcionistaMes)}/mes; Chat ${pesos(MXN_OTROS.chat)}/mes; Mantenimiento ${pesos(MXN_OTROS.mantenimiento)}/mes; Membresía ${pesos(MXN_OTROS.membresia)}/mes; Automatización ${pesos(MXN_OTROS.automatizacion)} (MXN). Fuera de México, PayPal en USD o SPEI. Nunca des datos bancarios ni de PayPal. Condiciones en /condiciones (en inglés, /en/terms).`;
+  const pago = `PAGO: todo se contrata por WhatsApp. México paga en pesos por SPEI: Arreglo exprés ${pesos(MXN_OTROS.expres)}; Diseño web ${pesos(m.web)}; AEO ${pesos(m.aeo)}; Auditoría ${pesos(m.auditoria)}; Pack ${pesos(m.pack)}; Recepcionista ${pesos(MXN_OTROS.recepcionista)} + ${pesos(MXN_OTROS.recepcionistaMes)}/mes; Chat ${pesos(MXN_OTROS.chat)}/mes; Mantenimiento ${pesos(MXN_OTROS.mantenimiento)}/mes; Membresía ${pesos(MXN_OTROS.membresia)}/mes; Automatización ${pesos(MXN_OTROS.automatizacion)} (MXN). Fuera de México, PayPal en USD o SPEI. Los servicios se pagan 50 % para empezar y 50 % al terminar, cuando se le muestra el resultado y antes de entregárselo; las cuotas mensuales, al inicio de cada mes. Nunca des datos bancarios ni de PayPal. Condiciones en /condiciones (en inglés, /en/terms).`;
   const lineaPrecios = couponApplied
     ? `Esta persona está en su propuesta personal (/vip) con el cupón aplicado: Diseño web ${p.web} USD; Auditoría ${p.auditoria} USD; AEO ${p.aeo} USD; Pack ${p.pack} USD. Cada servicio se pide con su botón de esa página. Para algo más grande o un servicio bajo pedido, que pregunte por WhatsApp. Otros (sin cupón): ${cuotas} ${pago}`
     : `PRECIOS DE LA WEB: Diseño web ${p.web} USD; Auditoría Completa ${p.auditoria} USD; AEO ${p.aeo} USD; Pack completo ${p.pack} USD (ahorra ${p.web + p.auditoria + p.aeo - p.pack} USD; quien ya contrató uno paga la diferencia). ${cuotas} Nunca menciones cupones ni descuentos. ${pago}\n\n${NIVELES}`;
