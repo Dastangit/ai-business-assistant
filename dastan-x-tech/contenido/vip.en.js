@@ -33,6 +33,7 @@ const t = {
     {
       id: 'web',
       titulo: 'Web Design',
+      nivel: 'Essential · 1 page · in under 48 hours',
       texto: 'A professional website that builds trust, showcases your work and supports higher prices.',
       boton: 'I want my new website',
       incluye: ['Choose from 8 design styles, from clean corporate layouts to immersive 3D scrolling experiences', 'Your brand identity applied: logo, colors, photos and real prices', 'The 5 issues found on your current website, fixed', 'Mobile-optimized, ready for Google and ready to publish'],
@@ -40,6 +41,7 @@ const t = {
     {
       id: 'aeo',
       titulo: 'AI Search Optimization (AEO)',
+      nivel: 'One price · 5 to 7 days',
       texto: 'We prepare your business so AI assistants like ChatGPT and Gemini recommend your services.',
       boton: 'I want to show up in AI',
       incluye: ['Google Business Profile in order', 'Content AI can quote', 'Reviews and trust signals', 'We review and improve your score on Is It Agent Ready, Cloudflare’s AI agent readiness test', 'Requires a website in good shape'],
@@ -47,6 +49,7 @@ const t = {
     {
       id: 'auditoria',
       titulo: 'Digital Business Audit',
+      nivel: 'Light · 1 to 9 people',
       texto: 'We review your business inside and out to see where you’re losing time and money.',
       boton: 'I want my audit',
       incluye: ['Outside: website, social media, ads, reviews and competitors', 'Inside: processes and tools, with a short questionnaire or a 20-30 minute interview', 'Costly inconsistencies between both halves', 'Recoverable hours per month and a phased action plan'],
@@ -54,7 +57,7 @@ const t = {
   ],
   pack: {
     titulo: 'All-in-One Package',
-    texto: 'All three services together. Already bought one? You only pay the difference.',
+    texto: 'All three services at their entry level: Essential website, AEO and Light Audit. Already bought one? You only pay the difference. For higher levels, we quote you on WhatsApp.',
     ahorro: 'You save {monto} USD',
     ahorroCupon: 'You save {monto} USD with your coupon',
     boton: 'I want the full package',
@@ -74,9 +77,59 @@ const t = {
     recepcionistaPrecio: '$2,900 + $750/month',
     chat: '24/7 automated chat',
     chatPrecio: '$300/month',
+    mantenimiento: 'Website maintenance',
+    mantenimientoPrecio: '$690/month',
     membresiaPrecio: '$3,800/month',
+    automatizacion: 'Automation',
+    automatizacionPrecio: 'from $1,900',
+    resto: 'Other levels and on-demand services can also be paid in pesos: we give you the amount on WhatsApp.',
     boton: 'Ask for payment details on WhatsApp',
     mensaje: "Hi, I saw the VIP proposal. I'm in Mexico and I'd like to pay in pesos by SPEI.",
+  },
+  // Web Design and Audit levels. Prices are in Vip.jsx (NIVELES), by id.
+  // The entry level (Essential and Light) is the one on the cards above and the one in the All-in-One Package
+  niveles: {
+    titulo: <>Is your business <span style={{ color: 'var(--brand)' }}>bigger</span>?</>,
+    texto: 'Above are the entry prices. If you need a bigger website or your business is more complex, choose your level. These are fixed prices: we confirm them on WhatsApp before we start and they don’t go up halfway through. Timelines are business days from when we receive what we need from you.',
+    entrada: 'Entry',
+    grupos: [
+      {
+        id: 'web',
+        titulo: 'Web Design',
+        filas: [
+          { id: 'esencial', nombre: 'Essential', detalle: '1 page · in under 48 hours' },
+          { id: 'profesional', nombre: 'Professional', detalle: 'Up to 5 pages · 5 days' },
+          { id: 'ampliada', nombre: 'Extended', detalle: '6 to 12 pages, with a blog or in two languages · 7 to 10 days' },
+        ],
+      },
+      {
+        id: 'auditoria',
+        titulo: 'Digital Business Audit',
+        filas: [
+          { id: 'ligera', nombre: 'Light', detalle: '1 to 9 people, one location and simple sales · 5 to 7 days' },
+          { id: 'completa', nombre: 'Mid-size', detalle: '10 to 49 people, or a small but complex business: several locations, long quotes or several channels · about 10 days' },
+          { id: 'areas', nombre: 'By department', detalle: '50 people or more, or several brands · about 3 weeks' },
+        ],
+      },
+    ],
+  },
+  desde: 'From {precio}',
+  // On-demand services (one-time payment except the AI agent). Figures {a} and {b} are in Vip.jsx (BAJO_PEDIDO), by id
+  bajoPedido: {
+    titulo: 'On-demand services',
+    texto: 'One-time payment and a fixed scope. Any paid tools needed (for example, Make or Apify) go on your business account. With the Monthly Implementation Plan you can choose them within your hours.',
+    servicios: [
+      { id: 'agente', titulo: 'Custom chatbot or AI agent', precio: 'From {a} USD + from {b} USD/month', texto: 'An assistant for your website or your team that does what your business needs. The fee covers the AI usage, which runs on our account: you don’t set anything up.' },
+      { id: 'automatizacion', titulo: 'Automation with n8n or Make', precio: 'From {a} USD', texto: 'A repetitive task that runs on its own: an appointment reminder, an alert or connecting your form to your CRM. 3 to 5 days.' },
+      { id: 'crm', titulo: 'CRM', precio: '{a} USD', texto: 'Your contacts and customers organized in a free CRM, on your account, so none slip through. 3 to 5 days.' },
+      { id: 'prospeccion', titulo: 'Lead prospecting', precio: 'From {a} USD', texto: 'We find businesses or people who match your ideal customer and hand them to you organized and ready to contact. 3 to 5 days.' },
+      { id: 'facturas', titulo: 'Invoice dashboard', precio: '{a} USD', texto: 'A dashboard with your income, expenses, taxes and best customers, built from your PDF invoices. 3 to 5 days.' },
+      { id: 'marca', titulo: 'Personal brand analysis', precio: '{a} USD', texto: 'Whether people find you, understand you, trust you and hire you: where you lose them and a 30-day plan. 3 to 4 days.' },
+      { id: 'metaads', titulo: 'Meta Ads audit', precio: '{a} USD', texto: 'We review your active Facebook and Instagram ads and the pages they lead to, with specific fixes. We don’t manage your campaigns. 3 to 5 days.' },
+      { id: 'video', titulo: 'Video editing', precio: '{a} USD per reel · 4 for {b} USD', texto: 'Your social media videos, up to 60 seconds, with subtitles and animations. 48 to 72 hours.' },
+      { id: 'youtube', titulo: 'YouTube channel analysis', precio: '{a} USD', texto: 'Thumbnails, titles, hooks and which videos work, with what to change. 3 to 4 days.' },
+      { id: 'tienda', titulo: 'Online store analysis', precio: '{a} USD', texto: 'Where sales slip away, from the moment people enter your store to checkout. 5 days.' },
+    ],
   },
   dudas: 'Not sure which one to choose?',
   preguntaLex: 'Ask Lex',
@@ -89,6 +142,7 @@ const t = {
   // Ordered on WhatsApp because they are billed monthly
   complementos: [
     { titulo: '24/7 automated chat on your website', precio: '15 USD/month', texto: 'Answers questions 24/7 and saves the name and WhatsApp of whoever asks. Included in the Monthly Implementation Plan if it fits your business.', mensaje: "Hi, I saw the VIP proposal and I'm interested in the 24/7 automated chat for my website." },
+    { titulo: 'Website maintenance', precio: '35 USD/month', texto: 'Every month we check your website in Search Console and PageSpeed, fix errors, make small changes and send you a report on what improved and what to adjust next.', mensaje: "Hi, I saw the VIP proposal and I'm interested in website maintenance." },
     { titulo: 'Virtual WhatsApp Receptionist', precio: '150 USD + 39 USD/month', texto: 'Answers your WhatsApp 24/7, handles questions and saves each customer’s details. Installed on a secondary business number.', mensaje: "Hi, I saw the VIP proposal and I'm interested in the Virtual WhatsApp Receptionist." },
   ],
   membresia: {
