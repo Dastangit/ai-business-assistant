@@ -719,7 +719,9 @@ a.credencial { color: inherit; text-decoration: underline; text-underline-offset
   transition: border-color 0.15s ease;
 }
 .vip-card:hover { border-color: var(--border-strong); }
-.vip-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.vip-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+/* flex-wrap: si el título y el precio no caben en una línea (móvil, «150 USD + 39 USD/mes»), el precio baja
+   entero debajo del título en vez de estrujarlo en tres líneas */
 .vip-card-title { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
 .vip-card-price {
   font-size: 20px; font-weight: 700; letter-spacing: -0.02em; flex-shrink: 0;
@@ -738,6 +740,15 @@ a.credencial { color: inherit; text-decoration: underline; text-underline-offset
 .vip-card-list li { display: flex; gap: 10px; align-items: flex-start; }
 .vip-card-list li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--action); flex-shrink: 0; margin-top: 8px; }
 .btn-sm { min-height: 40px; padding: 8px 16px; border-radius: 8px; font-size: 14px; }
+/* Botón de las tarjetas de /vip: un tinte violeta muy suave para separarlo del cuerpo de la tarjeta,
+   sin competir con el botón relleno del Pack completo. El texto lleva la palabra clave de cada servicio */
+.btn-clave {
+  background: rgba(168, 85, 247, 0.10); border-color: rgba(168, 85, 247, 0.28);
+  color: #E9DDFB; font-weight: 500;
+}
+.btn-clave:hover { background: rgba(168, 85, 247, 0.17); border-color: rgba(168, 85, 247, 0.5); }
+/* Plazo de entrega al final de las tarjetas bajo pedido, justo encima del botón */
+.vip-card-entrega { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--action); }
 
 /* Tabla de precios de /vip: de menor a mayor precio, con el pack como cuarta columna destacada.
    1 columna en móvil, 2 en tableta y 4 en escritorio */
@@ -795,6 +806,8 @@ a.credencial { color: inherit; text-decoration: underline; text-underline-offset
 @media (min-width: 760px) { .vip-mensuales { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .vip-mensuales-col { display: flex; flex-direction: column; gap: 20px; }
 .vip-mensuales-col .vip-card { flex: 1; }
+/* Móvil: en las cuotas el precio siempre bajo el título (si no, unas tarjetas lo ponen al lado y otras debajo) */
+@media (max-width: 520px) { .vip-mensuales .vip-card-head { flex-direction: column; align-items: flex-start; } }
 
 /* Nivel de entrada bajo el título de cada tarjeta de precios */
 .vip-card-nivel { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--action); }
@@ -815,7 +828,16 @@ a.credencial { color: inherit; text-decoration: underline; text-underline-offset
 .vip-nivel-texto { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .vip-nivel-nombre { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
 .vip-nivel-detalle { font-size: 13px; line-height: 1.45; color: var(--text-2); }
+/* Móvil: el precio de cada nivel baja bajo el nombre y el detalle usa todo el ancho */
+@media (max-width: 520px) {
+  .vip-nivel { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
 .vip-chip--suave { color: var(--action); border-color: var(--action); }
+
+/* Párrafos explicativos de /vip: centrados en escritorio; en móvil, alineados a la izquierda (centrados
+   y de 8-10 líneas se leen mal) */
+.vip-intro { text-align: center; }
+@media (max-width: 520px) { .vip-intro { text-align: left; } }
 
 /* Servicios bajo pedido de /vip: 1 columna en móvil, 2 en tableta y 3 en escritorio */
 .vip-pedido {

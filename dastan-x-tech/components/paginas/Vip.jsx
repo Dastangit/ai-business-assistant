@@ -45,10 +45,11 @@ const NIVELES = {
   auditoria: { ligera: PRECIOS_VIP.auditoria, completa: { precio: 380 }, areas: { precio: 700, desde: true } },
 };
 
-// Servicios bajo pedido: cifras {a} y {b} de los textos de contenido/vip.<lang>.js (en USD, sin cupón)
+// Servicios bajo pedido: cifras {a} y {b} de los textos de contenido/vip.<lang>.js (en USD, sin cupón).
+// Ajustados el 5-dic-2026 para Latinoamérica: franja baja del mercado (Fiverr/Workana). Deben coincidir con NIVELES y OTROS de app/api/chat/route.js
 const BAJO_PEDIDO = {
-  agente: { a: 250, b: 25 }, automatizacion: { a: 100 }, crm: { a: 100 }, prospeccion: { a: 150 }, facturas: { a: 120 },
-  marca: { a: 80 }, metaads: { a: 90 }, video: { a: 25, b: 80 }, youtube: { a: 80 }, tienda: { a: 120 },
+  agente: { a: 190, b: 25 }, automatizacion: { a: 70 }, crm: { a: 70 }, prospeccion: { a: 90 }, facturas: { a: 80 },
+  marca: { a: 50 }, metaads: { a: 60 }, video: { a: 15, b: 50 }, youtube: { a: 50 }, tienda: { a: 80 },
 };
 
 export default function Vip({ t, lang }) {
@@ -167,7 +168,7 @@ export default function Vip({ t, lang }) {
             href={enlaceWhatsapp(mensajeServicio(t.expres.titulo, `${ARREGLO_EXPRES} USD`))}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-secondary btn-sm"
+            className="btn btn-clave btn-sm"
             aria-label={rellenar(t.ariaPedir, { titulo: t.expres.titulo, precio: `${ARREGLO_EXPRES} USD` })}
           >
             {t.expres.boton}
@@ -219,7 +220,7 @@ export default function Vip({ t, lang }) {
                       href={enlaceWhatsapp(conCupon(mensajeServicio(p.titulo, `${precio} USD`)))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-secondary btn-sm btn-block"
+                      className="btn btn-clave btn-sm btn-block"
                       aria-label={rellenar(t.ariaPedir, { titulo: p.titulo, precio: `${precio} USD` })}
                       style={{ marginTop: '4px' }}
                     >
@@ -285,7 +286,7 @@ export default function Vip({ t, lang }) {
           <h2 style={{ textAlign: 'center', fontSize: 'clamp(1.5rem, 3.5vw, 1.75rem)', marginBottom: '0.75rem', fontWeight: '700', letterSpacing: '-0.015em' }}>
             {t.niveles.titulo}
           </h2>
-          <p style={{ margin: '0 auto 1.5rem', maxWidth: '680px', fontSize: '15px', lineHeight: 1.6, color: 'var(--text-2)', textAlign: 'center' }}>
+          <p className="vip-intro" style={{ margin: '0 auto 1.5rem', maxWidth: '680px', fontSize: '15px', lineHeight: 1.6, color: 'var(--text-2)' }}>
             {t.niveles.texto}
           </p>
           <div className="vip-niveles">
@@ -327,12 +328,12 @@ export default function Vip({ t, lang }) {
           </div>
         </div>
 
-        {/* SERVICIOS BAJO PEDIDO: tarjetas pequeñas, cada una con su botón de WhatsApp (sin cupón) */}
+        {/* SERVICIOS BAJO PEDIDO: tarjetas pequeñas con el plazo de entrega al final y su botón de WhatsApp (sin cupón) */}
         <div style={{ marginTop: '4rem' }}>
           <h2 style={{ textAlign: 'center', fontSize: 'clamp(1.5rem, 3.5vw, 1.75rem)', marginBottom: '0.75rem', fontWeight: '700', letterSpacing: '-0.015em' }}>
             {t.bajoPedido.titulo}
           </h2>
-          <p style={{ margin: '0 auto 1.5rem', maxWidth: '680px', fontSize: '15px', lineHeight: 1.6, color: 'var(--text-2)', textAlign: 'center' }}>
+          <p className="vip-intro" style={{ margin: '0 auto 1.5rem', maxWidth: '680px', fontSize: '15px', lineHeight: 1.6, color: 'var(--text-2)' }}>
             {t.bajoPedido.texto}
           </p>
           <div className="vip-pedido">
@@ -343,14 +344,15 @@ export default function Vip({ t, lang }) {
                   <h3 className="vip-card-title">{sv.titulo}</h3>
                   <span className="vip-card-price" style={{ fontSize: '17px' }}>{precio}</span>
                   <p className="vip-card-text" style={{ flex: 1 }}>{sv.texto}</p>
+                  <span className="vip-card-entrega">{sv.entrega}</span>
                   <a
                     href={enlaceWhatsapp(mensajeServicio(sv.titulo, precio))}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-secondary btn-sm btn-block"
+                    className="btn btn-clave btn-sm btn-block"
                     aria-label={rellenar(t.ariaPedir, { titulo: sv.titulo, precio })}
                   >
-                    {t.pedirWhatsapp}
+                    {sv.boton}
                   </a>
                 </div>
               );
@@ -392,7 +394,7 @@ export default function Vip({ t, lang }) {
         </div>
 
         {/* Qué pasa al pulsar un botón, cómo se paga y las condiciones */}
-        <p style={{ margin: '1rem auto 0', maxWidth: '680px', fontSize: '15px', lineHeight: 1.6, color: 'var(--text-2)', textAlign: 'center' }}>
+        <p className="vip-intro" style={{ margin: '1rem auto 0', maxWidth: '680px', fontSize: '15px', lineHeight: 1.6, color: 'var(--text-2)' }}>
           {t.pago}{' '}
           {t.condiciones.antes} <a href={ruta('condiciones', lang)} className="text-link">{t.condiciones.enlace}</a>.
         </p>
@@ -404,7 +406,7 @@ export default function Vip({ t, lang }) {
             {t.mensuales}
           </span>
           {/* Vale para las tres cuotas: nada se cobra solo */}
-          <p style={{ margin: '0 auto 20px', maxWidth: '620px', fontSize: '14px', lineHeight: 1.6, color: 'var(--text-2)', textAlign: 'center' }}>
+          <p className="vip-intro" style={{ margin: '0 auto 20px', maxWidth: '620px', fontSize: '14px', lineHeight: 1.6, color: 'var(--text-2)' }}>
             {t.mensualidad}
           </p>
           <div className="vip-mensuales">
@@ -421,9 +423,9 @@ export default function Vip({ t, lang }) {
                     href={`https://api.whatsapp.com/send?phone=16055003653&text=${encodeURIComponent(c.mensaje)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-secondary btn-sm btn-block"
+                    className="btn btn-clave btn-sm btn-block"
                   >
-                    {t.pedirWhatsapp}
+                    {c.boton}
                   </a>
                 </div>
               ))}
@@ -448,7 +450,7 @@ export default function Vip({ t, lang }) {
                 href={enlaceWhatsapp(mensajeServicio(t.membresia.titulo, `${MEMBRESIA} USD${t.mes}`))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-secondary btn-sm btn-block"
+                className="btn btn-clave btn-sm btn-block"
                 aria-label={rellenar(t.ariaPedir, { titulo: t.membresia.titulo, precio: `${MEMBRESIA} USD${t.mes}` })}
                 style={{ marginTop: '4px' }}
               >
