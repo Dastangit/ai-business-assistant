@@ -58,7 +58,8 @@ const t = {
   },
   faqTitulo: 'Preguntas frecuentes',
   faq: [
-    { q: '¿Cuánto cuesta la web de un abogado?', a: '100 USD (menos de 100 € al cambio), precio cerrado, igual que nuestro Diseño web. Si necesitas algo que no está incluido (un área de clientes o un sistema de citas a medida, por ejemplo), te lo decimos antes de empezar.' },
+    { q: '¿Cuánto cuesta la web de un abogado?', a: '100 USD (menos de 100 € al cambio) por una web de una página, igual que nuestro Diseño web. Si necesitas más páginas o algo que no está incluido (un área de clientes o un sistema de citas a medida, por ejemplo), te damos el precio cerrado antes de empezar.' },
+    { q: '¿Y después de publicarla?', a: 'Si quieres, nos encargamos con el Mantenimiento web, por 35 USD al mes y sin permanencia: cada mes revisamos tu web en Search Console y PageSpeed, corregimos errores, hacemos pequeños cambios (áreas de práctica, horarios o precios) y te mandamos un informe. Es opcional: la web es tuya y funciona igual sin él.' },
     { q: '¿Cuánto tarda?', a: 'Menos de 48 horas desde que nos das tus contenidos: el nombre o la marca del despacho, tus áreas de práctica, cómo es la primera consulta y una foto tuya o del equipo si quieres.' },
     { q: '¿Sirve para un abogado que trabaja solo o para un despacho con varios abogados?', a: 'Para los dos. Si trabajas solo, la web se centra en ti y en tus áreas; si son varios, cada abogado puede tener su ficha con su especialidad.' },
     { q: '¿Puedo anunciar mis servicios en la web?', a: 'Sí, y lo hacemos con un tono sobrio: explicamos lo que haces sin prometer resultados ni compararte con otros despachos. Tú revisas todos los textos antes de publicar y decides qué se muestra.' },

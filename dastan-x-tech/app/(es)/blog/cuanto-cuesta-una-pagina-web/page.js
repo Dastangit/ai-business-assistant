@@ -17,7 +17,7 @@ const URL_ARTICULO = 'https://dastanxtech.com/blog/cuanto-cuesta-una-pagina-web'
 const DESCRIPCION = 'Cuánto cuesta hacer una página web en 2026 en México (pesos) y España (euros): lo que cobra el mercado, qué cambia el precio y nuestra tarifa de 100 USD.';
 
 const faq = [
-  { q: '¿Cuánto cuesta una página web para un negocio pequeño?', a: 'Depende de quién la haga y de lo que necesite. En DASTAN X-TECH cuesta 100 USD (1,900 MXN en México), precio cerrado, y está lista en menos de 48 horas. Si necesitas algo que no está incluido, como una tienda online, te lo decimos antes de empezar.' },
+  { q: '¿Cuánto cuesta una página web para un negocio pequeño?', a: 'Depende de quién la haga y de lo que necesite. En DASTAN X-TECH, una web de una página cuesta 100 USD (1,900 MXN en México), precio cerrado, y está lista en menos de 48 horas. Si necesitas algo que no está incluido, como una tienda online, te lo decimos antes de empezar.' },
   { q: '¿Cuánto cuesta hacer una página web en México?', a: 'Con nosotros, 1,900 MXN por transferencia SPEI. En el mercado, una web sencilla suele costar desde unos pocos miles de pesos, y una tienda online con plantilla puede ir de 18,000 a 40,000 MXN.' },
   { q: '¿Cuánto cuesta una página web en España?', a: 'Con nosotros, 100 USD (menos de 100 € al cambio), pagados con PayPal o por transferencia. En el mercado español, un diseñador independiente suele cobrar entre 300 y 600 € por una web sencilla, y una web corporativa en WordPress ronda los 1.500 a 2.000 €.' },
   { q: '¿Cuánto cuesta renovar la web que ya tengo?', a: 'Lo mismo que crearla: 100 USD. Si solo quieres arreglar lo más urgente, el Arreglo exprés cuesta 49 USD (950 MXN) y aplica en 48 horas las 5 correcciones más urgentes de tu diagnóstico SEO.' },
@@ -127,15 +127,16 @@ export default function BlogPost() {
             <tbody>
               <tr><td>Diagnóstico SEO</td><td>Gratis</td><td>Tu puntuación de 0 a 100 y las 5 correcciones más urgentes de tu web, en un PDF por WhatsApp.</td></tr>
               <tr><td>Arreglo exprés</td><td>49 USD (950 MXN)</td><td>Aplicamos esas 5 correcciones en 48 horas. Se descuenta si contratas el Diseño web en los 30 días siguientes.</td></tr>
-              <tr><td>Diseño web</td><td>100 USD (1,900 MXN)</td><td>Tu web creada desde cero o renovada, con tu marca real, adaptada al móvil, con el WhatsApp y el teléfono siempre visibles y lista para Google y la IA. En menos de 48 horas.</td></tr>
+              <tr><td>Diseño web</td><td>100 USD (1,900 MXN)</td><td>Tu web de una página, creada desde cero o renovada, con tu marca real, adaptada al móvil, con el WhatsApp y el teléfono siempre visibles y lista para Google y la IA. En menos de 48 horas.</td></tr>
               <tr><td>Chat automático 24 h (opcional)</td><td>15 USD (300 MXN) al mes</td><td>Responde dudas a cualquier hora y guarda el nombre y el WhatsApp de quien pregunta.</td></tr>
+              <tr><td>Mantenimiento web (opcional)</td><td>35 USD (690 MXN) al mes</td><td>Cada mes revisamos tu web en Search Console y PageSpeed, corregimos errores, hacemos pequeños cambios y te mandamos un informe. Sin permanencia.</td></tr>
             </tbody>
           </table>
         </div>
 
         <h3 className="art-h3x">Un precio cerrado, sin sorpresas</h3>
         <p className="art-p">
-          Los 100 USD son el precio de la web, no un precio de partida: <strong>no sube a mitad del trabajo</strong>. Si tu negocio necesita algo que no está incluido, como una tienda online o reservas con pago, te lo decimos y te lo presupuestamos aparte antes de empezar, para que decidas tú.
+          Los 100 USD son el precio de una web de una página, la que necesitan la mayoría de los negocios pequeños, y <strong>no sube a mitad del trabajo</strong>. Si tu negocio necesita más páginas, un blog o algo que no está incluido, como una tienda online o reservas con pago, te damos el precio cerrado antes de empezar, para que decidas tú.
         </p>
         <p className="art-p">
           El plazo de 48 horas empieza a contar cuando tenemos tu logo, tus textos, tus servicios y tus precios, así que tenerlos a mano es la forma más rápida de tener la web.

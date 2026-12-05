@@ -58,7 +58,8 @@ const t = {
   },
   faqTitulo: 'Preguntas frecuentes',
   faq: [
-    { q: '¿Cuánto cuesta la web de un psicólogo?', a: '100 USD, precio cerrado, igual que nuestro Diseño web. Si necesitas algo que no está incluido (una tienda online o un sistema de citas a medida, por ejemplo), te lo decimos antes de empezar.' },
+    { q: '¿Cuánto cuesta la web de un psicólogo?', a: '100 USD por una web de una página, igual que nuestro Diseño web. Si necesitas más páginas o algo que no está incluido (una tienda online o un sistema de citas a medida, por ejemplo), te damos el precio cerrado antes de empezar.' },
+    { q: '¿Y después de publicarla?', a: 'Si quieres, nos encargamos con el Mantenimiento web, por 35 USD al mes y sin permanencia: cada mes revisamos tu web en Search Console y PageSpeed, corregimos errores, hacemos pequeños cambios (servicios, horarios o precios) y te mandamos un informe. Es opcional: la web es tuya y funciona igual sin él.' },
     { q: '¿Cuánto tarda?', a: 'Menos de 48 horas desde que nos das tus contenidos: tu nombre o la marca de tu consulta, tu enfoque, tarifas y formato de las sesiones, y una foto tuya si quieres.' },
     { q: '¿Se puede pedir la primera sesión desde la web?', a: 'Sí. El WhatsApp, el teléfono o el correo están a un toque en todas las páginas y, si ya usas una agenda online, la enlazamos para que reserven directamente.' },
     { q: '¿Sirve para terapia en línea?', a: 'Sí. Explicamos cómo son tus sesiones en línea y, si aplica, los países o husos horarios que atiendes, para que se sepa desde el principio si puedes atender a quien te escribe.' },

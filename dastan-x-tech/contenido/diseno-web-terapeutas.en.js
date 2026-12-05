@@ -58,7 +58,8 @@ const t = {
   },
   faqTitulo: 'Frequently asked questions',
   faq: [
-    { q: 'How much does a website for a therapist cost?', a: '100 USD, fixed price, the same as our Web Design service. If you need something that isn’t included (an online store or a custom booking system, for example), we tell you before we start.' },
+    { q: 'How much does a website for a therapist cost?', a: '100 USD for a one-page website, the same as our Web Design service. If you need more pages or something that isn’t included (an online store or a custom booking system, for example), we give you a fixed price before we start.' },
+    { q: 'What happens after launch?', a: 'If you want, we look after it with website maintenance, for 35 USD a month with no lock-in: every month we check your website in Search Console and PageSpeed, fix errors, make small changes (services, opening hours or prices) and send you a report. It’s optional: the website is yours and works the same without it.' },
     { q: 'How long does it take?', a: 'Under 48 hours from when you give us your content: your name or practice’s brand, your approach, fees and session format, and a photo of you if you want one.' },
     { q: 'Can clients book a first session from the website?', a: 'Yes. WhatsApp, phone or email are one tap away on every page, and if you already use an online booking tool, we link it so clients can book directly.' },
     { q: 'Does it work for online therapy?', a: 'Yes. We explain how your online sessions work and, if it applies, the places or time zones you cover, so people know from the start whether you can see them.' },
