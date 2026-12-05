@@ -109,10 +109,12 @@ const t = {
     etiqueta: 'Method',
     titulo: 'How we *work*',
     items: [
-      { titulo: 'Your website first', texto: 'We send you its free SEO report (your score from 0 to 100 and the 5 most urgent fixes, as a PDF) and, if needed, we rebuild it with your real brand. No website yet? We create one for you.' },
-      { titulo: 'Then the whole business', texto: 'If you want the full picture, the Digital Business Audit looks at your whole business, inside and out, and gives you a clear plan. Unlike the free report, it goes beyond your website.' },
-      { titulo: 'Recommended by Google and AI', texto: 'We sort out your business profile, your reviews and content AI can quote, checked with Is It Agent Ready, the Cloudflare tool. And we automate what repeats.' },
+      { titulo: 'We start with a free report', texto: 'Before we sell you any service, we review your website and send you your SEO score from 0 to 100 and the 5 most urgent fixes, as a PDF. No website yet? We start by building one.' },
+      { titulo: 'We use data to pick the searches worth targeting', texto: 'With Semrush’s tools we see how people search for what you offer and pick the phrases you can really compete for. We build your website, your Google Business Profile and your content around them.' },
+      { titulo: 'We make the changes and check them', texto: 'Search Console tells us whether Google already sees your website; PageSpeed, whether it loads fast on mobile and desktop; Is It Agent Ready, whether AI assistants can read it. Nothing is taken for granted until we measure it and show you the proof.' },
+      { titulo: 'We follow up', texto: 'With website maintenance or the Monthly Implementation Plan, we review your data every month and tell you what improved, what didn’t and what to adjust next. No promises of top rankings: just data.' },
     ],
+    herramientas: 'Tools we use: Google Search Console · PageSpeed Insights · Semrush · Is It Agent Ready',
   },
   // Questions people type into Google (autocomplete and Semrush, 28-Nov-2026). Answers also go out as FAQPage:
   // plain text. Prices must match PRECIOS and OTROS in app/api/chat/route.js
@@ -122,6 +124,7 @@ const t = {
     items: [
       { p: 'What does the free SEO report include?', r: 'Your score from 0 to 100 and the 5 most urgent fixes for your website, as a PDF, each with its evidence. We never ask for passwords: we work from what anyone can see online.', enlace: { clave: 'auditoriaGratis', texto: 'More about the free report →' } },
       { p: 'How much does a small business website cost?', r: 'Our Web Design costs 100 USD, one-time: we rebuild your website with your real brand, your services and your WhatsApp one tap away.', enlace: { clave: 'blogPrecioWeb', texto: 'How much does a website cost in 2026? →' } },
+      { p: 'Do you offer website maintenance?', r: 'Yes, for 35 USD a month with no lock-in: every month we check your website in Search Console and PageSpeed, fix errors, make small changes and send you a report on what improved and what to adjust next. We don’t promise rankings: we give you the data.', enlace: { clave: 'disenoWeb', texto: 'More about Web Design →' } },
       { p: 'How much does an AI chatbot cost?', r: 'The AI WhatsApp Assistant costs 150 USD to set up and 39 USD a month; the 24/7 Automated Chat for your website, 15 USD a month. No lock-in: if you skip a month, the service pauses.' },
       { p: 'What can a small business automate?', r: 'Whatever repeats every day: appointment reminders, quote follow-ups, review requests, or moving contacts from your website and WhatsApp into a CRM. A one-off automation costs 100 USD, one-time, and is set up in your own accounts.' },
       { p: 'How do I get my business to show up in ChatGPT?', r: 'AI recommends businesses it understands and trusts: a clear website it can quote, a complete Google Business Profile and reviews. That is what we call AI Search Optimization (AEO).', enlace: { clave: 'blogChatgpt', texto: 'How to show up in ChatGPT →' } },

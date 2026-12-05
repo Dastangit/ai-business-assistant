@@ -43,6 +43,7 @@ const t = {
     items: [
       { titulo: 'Ready for Google and AI', texto: <>We structure the code and content so Google and AI assistants understand what you offer, where and at what price: the foundation for being found and recommended. We did it to our own website first: <a href="/en/blog/our-website-seo-report" className="text-link">from 77 to 91 on our SEO report</a>.</> },
       { titulo: 'And if you want, an assistant that never lets anyone slip away', texto: 'Optional: it answers your customers’ questions at any time and saves their name and WhatsApp so you can contact them the next day. Try it right here on this page.' },
+      { titulo: 'And after launch, we look after it', texto: 'With website maintenance we check Search Console every month to see how Google finds you, fix any errors that appear and make the small changes you need. We send you the data, not promises.' },
       { titulo: 'Built around your sector', texto: <>Every sector needs different things from its website. We explain it in detail for <a href="/en/services/web-design/dentists" className="text-link">dentists and dental clinics</a>, for <a href="/en/services/web-design/therapists" className="text-link">therapists and counselors</a> and for <a href="/en/services/web-design/lawyers" className="text-link">lawyers and law firms</a>.</> },
     ],
   },
@@ -63,6 +64,8 @@ const t = {
     { q: 'What if I don’t want a new website?', a: 'If you already have a website and only want to fix the most urgent issues, there’s the 48-Hour Fix: for 49 USD we apply the 5 most urgent fixes from your SEO report within 48 hours. If you order Web Design within the next 30 days, we deduct it.' },
     { q: 'Can my website be in English?', a: 'Yes. We work remotely with small businesses in the United States and Latin America, and your website can be in English, Spanish or both.' },
     { q: 'Does the website include the 24/7 automated chat?', a: 'It’s optional: an assistant that answers questions at any time and saves the name and WhatsApp of whoever asks, so no one slips away. It costs 15 USD a month with no lock-in, or it’s included in the Monthly Implementation Plan if it fits your business. It’s the same one you can try on this page.' },
+    { q: 'Do you offer website maintenance?', a: 'Yes, for 35 USD a month with no lock-in. Every month we check your website in Search Console and PageSpeed, fix any technical errors that appear, make small changes to copy, prices or opening hours and improve the content of one page. We send you a short report on what improved, what didn’t and what to adjust next. It doesn’t include building links from other websites or promise rankings: SEO takes months and also depends on your competitors and your business’s reputation online. To see the data you add us as a user in Search Console; we don’t need your passwords.' },
+    { q: 'How do you check that the website works?', a: 'Before handing it over we run it through PageSpeed Insights (speed on mobile and desktop), Google’s Rich Results Test (so Google reads your services, hours and prices correctly) and Is It Agent Ready (so AI assistants can read it), and we send you the results. After launch, Search Console tells us whether Google has indexed it and which searches you show up for.' },
   ],
   cierre: {
     titulo: 'Want to know what your website is missing?',
