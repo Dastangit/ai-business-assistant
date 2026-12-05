@@ -38,6 +38,19 @@ const MXN = { expres: 950, web: 1900, aeo: 2900, auditoria: 3800, pack: 7500 };
 const MXN_CUPON = { web: 1425, aeo: 2425, auditoria: 3325, pack: 6225 };
 const pesos = (n) => `$${n.toLocaleString('en-US')}`;
 
+// Niveles de Diseño web y Auditoría (4-dic-2026; deben coincidir con NIVELES de app/api/chat/route.js).
+// El primero de cada grupo es el de entrada: el de las tarjetas, el único con cupón y el que entra en el Pack completo
+const NIVELES = {
+  web: { esencial: PRECIOS_VIP.web, profesional: { precio: 150 }, ampliada: { precio: 200, desde: true } },
+  auditoria: { ligera: PRECIOS_VIP.auditoria, completa: { precio: 380 }, areas: { precio: 700, desde: true } },
+};
+
+// Servicios bajo pedido: cifras {a} y {b} de los textos de contenido/vip.<lang>.js (en USD, sin cupón)
+const BAJO_PEDIDO = {
+  agente: { a: 250, b: 25 }, automatizacion: { a: 100 }, crm: { a: 100 }, prospeccion: { a: 150 }, facturas: { a: 120 },
+  marca: { a: 80 }, metaads: { a: 90 }, video: { a: 25, b: 80 }, youtube: { a: 80 }, tienda: { a: 120 },
+};
+
 export default function Vip({ t, lang }) {
   const [couponCode, setCouponCode] = useState('');
   const [couponApplied, setCouponApplied] = useState(false);
@@ -193,6 +206,7 @@ export default function Vip({ t, lang }) {
                         <h3 className="vip-card-title">{p.titulo}</h3>
                         <span className="vip-card-price">{precio} USD</span>
                       </div>
+                      <span className="vip-card-nivel">{p.nivel}</span>
                       <p className="vip-card-text">{p.texto}</p>
                     </div>
                     <div className="vip-card-list">
@@ -266,6 +280,84 @@ export default function Vip({ t, lang }) {
           </p>
         )}
 
+        {/* NIVELES: cada fila abre WhatsApp con ese nivel y su precio; solo el de entrada lleva el cupón */}
+        <div style={{ marginTop: '4rem' }}>
+          <h2 style={{ textAlign: 'center', fontSize: 'clamp(1.5rem, 3.5vw, 1.75rem)', marginBottom: '0.75rem', fontWeight: '700', letterSpacing: '-0.015em' }}>
+            {t.niveles.titulo}
+          </h2>
+          <p style={{ margin: '0 auto 1.5rem', maxWidth: '680px', fontSize: '15px', lineHeight: 1.6, color: 'var(--text-2)', textAlign: 'center' }}>
+            {t.niveles.texto}
+          </p>
+          <div className="vip-niveles">
+            {t.niveles.grupos.map((g) => (
+              <div key={g.id} className="vip-card">
+                <h3 className="vip-card-title">{g.titulo}</h3>
+                <ul className="vip-niveles-lista">
+                  {g.filas.map((f, i) => {
+                    const n = NIVELES[g.id][f.id];
+                    const entrada = i === 0;
+                    const usd = `${entrada && couponApplied ? n.precioCupon : n.precio} USD`;
+                    const precio = n.desde ? rellenar(t.desde, { precio: usd }) : usd;
+                    const servicio = `${g.titulo} · ${f.nombre}`;
+                    const mensaje = mensajeServicio(servicio, precio);
+                    return (
+                      <li key={f.id}>
+                        <a
+                          href={enlaceWhatsapp(entrada ? conCupon(mensaje) : mensaje)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="vip-nivel"
+                          aria-label={rellenar(t.ariaPedir, { titulo: servicio, precio })}
+                        >
+                          <span className="vip-nivel-texto">
+                            <span className="vip-nivel-nombre">
+                              {f.nombre}
+                              {entrada && <span className="vip-chip vip-chip--suave">{t.niveles.entrada}</span>}
+                            </span>
+                            <span className="vip-nivel-detalle">{f.detalle}</span>
+                          </span>
+                          <span className="vip-card-price" style={{ fontSize: '17px' }}>{precio}</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* SERVICIOS BAJO PEDIDO: tarjetas pequeñas, cada una con su botón de WhatsApp (sin cupón) */}
+        <div style={{ marginTop: '4rem' }}>
+          <h2 style={{ textAlign: 'center', fontSize: 'clamp(1.5rem, 3.5vw, 1.75rem)', marginBottom: '0.75rem', fontWeight: '700', letterSpacing: '-0.015em' }}>
+            {t.bajoPedido.titulo}
+          </h2>
+          <p style={{ margin: '0 auto 1.5rem', maxWidth: '680px', fontSize: '15px', lineHeight: 1.6, color: 'var(--text-2)', textAlign: 'center' }}>
+            {t.bajoPedido.texto}
+          </p>
+          <div className="vip-pedido">
+            {t.bajoPedido.servicios.map((sv) => {
+              const precio = rellenar(sv.precio, BAJO_PEDIDO[sv.id]);
+              return (
+                <div key={sv.id} className="vip-card">
+                  <h3 className="vip-card-title">{sv.titulo}</h3>
+                  <span className="vip-card-price" style={{ fontSize: '17px' }}>{precio}</span>
+                  <p className="vip-card-text" style={{ flex: 1 }}>{sv.texto}</p>
+                  <a
+                    href={enlaceWhatsapp(mensajeServicio(sv.titulo, precio))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary btn-sm btn-block"
+                    aria-label={rellenar(t.ariaPedir, { titulo: sv.titulo, precio })}
+                  >
+                    {t.pedirWhatsapp}
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
         {/* MÉXICO: los mismos servicios en pesos por SPEI; los datos de la cuenta se mandan por WhatsApp */}
         <div className="vip-card" style={{ maxWidth: '760px', margin: '2rem auto 0', textAlign: 'center', alignItems: 'center' }}>
           <h3 className="vip-card-title">{t.mexico.titulo}</h3>
@@ -276,8 +368,11 @@ export default function Vip({ t, lang }) {
             <li>{t.pack.titulo} <strong style={{ color: 'var(--text)' }}>{pesos(mxn.pack)}</strong></li>
             <li>{t.mexico.recepcionista} <strong style={{ color: 'var(--text)' }}>{t.mexico.recepcionistaPrecio}</strong></li>
             <li>{t.mexico.chat} <strong style={{ color: 'var(--text)' }}>{t.mexico.chatPrecio}</strong></li>
+            <li>{t.mexico.mantenimiento} <strong style={{ color: 'var(--text)' }}>{t.mexico.mantenimientoPrecio}</strong></li>
             <li>{t.membresia.titulo} <strong style={{ color: 'var(--text)' }}>{t.mexico.membresiaPrecio}</strong></li>
+            <li>{t.mexico.automatizacion} <strong style={{ color: 'var(--text)' }}>{t.mexico.automatizacionPrecio}</strong></li>
           </ul>
+          <p className="vip-card-text">{t.mexico.resto}</p>
           <a
             href={enlaceWhatsapp(conCupon(t.mexico.mensaje))}
             target="_blank"

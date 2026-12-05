@@ -796,6 +796,35 @@ a.credencial { color: inherit; text-decoration: underline; text-underline-offset
 .vip-mensuales-col { display: flex; flex-direction: column; gap: 20px; }
 .vip-mensuales-col .vip-card { flex: 1; }
 
+/* Nivel de entrada bajo el título de cada tarjeta de precios */
+.vip-card-nivel { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--action); }
+
+/* Niveles de /vip: Diseño web y Auditoría lado a lado; cada fila es un enlace a WhatsApp */
+.vip-niveles {
+  display: grid; gap: 20px; grid-template-columns: 1fr; align-items: stretch;
+  max-width: 960px; margin: 0 auto;
+}
+@media (min-width: 760px) { .vip-niveles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vip-niveles-lista { list-style: none; display: flex; flex-direction: column; gap: 8px; padding: 0; margin: 0; }
+.vip-nivel {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
+  color: inherit; text-decoration: none; transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.vip-nivel:hover, .vip-nivel:focus-visible { border-color: var(--action); background: rgba(255, 255, 255, 0.03); }
+.vip-nivel-texto { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.vip-nivel-nombre { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.vip-nivel-detalle { font-size: 13px; line-height: 1.45; color: var(--text-2); }
+.vip-chip--suave { color: var(--action); border-color: var(--action); }
+
+/* Servicios bajo pedido de /vip: 1 columna en móvil, 2 en tableta y 3 en escritorio */
+.vip-pedido {
+  display: grid; gap: 20px; grid-template-columns: 1fr; align-items: stretch;
+  max-width: 1200px; margin: 0 auto;
+}
+@media (min-width: 700px) { .vip-pedido { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .vip-pedido { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
 /* Móviles estrechos (≤ 380 px): en las cabeceras fijas solo el logo, para que quepan WhatsApp y el botón */
 /* Con el selector ES | EN, el nombre junto al logo ya no cabe en móvil: queda el logo (el nombre sigue en el pie) */
 @media (max-width: 480px) {
@@ -1064,10 +1093,13 @@ html, body { overflow-x: clip; width: 100%; }
 
 /* Método */
 .ed-pasos { list-style: none; display: grid; gap: 32px; }
-@media (min-width: 860px) { .ed-pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; } }
+/* Cuatro pasos: 2×2 en tableta, en fila en escritorio ancho */
+@media (min-width: 720px) { .ed-pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; } }
+@media (min-width: 1180px) { .ed-pasos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; } }
 .ed-pasos li { border-top: 2px solid var(--ink); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; }
 .ed-paso-titulo { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; color: #2A2633; line-height: 1.3; }
 .ed-pasos p { color: var(--ink-2); font-size: 16px; line-height: 1.6; }
+.ed-herramientas { margin-top: 32px; color: var(--ink-2); }
 
 /* Quiénes somos */
 .ed-nosotros { display: grid; gap: 40px; align-items: center; }

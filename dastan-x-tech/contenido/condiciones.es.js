@@ -67,7 +67,7 @@ const t = {
       titulo: 'Servicios mensuales',
       bloques: [
         { tipo: 'ul', contenido: [
-          'Chat automático 24 h, Recepcionista virtual y Membresía de Implementación no tienen permanencia ni cargos automáticos.',
+          'Mantenimiento web, Chat automático 24 h, Recepcionista virtual y Membresía de Implementación no tienen permanencia ni cargos automáticos.',
           'Cada mes te enviamos el cobro por WhatsApp. Si un mes no lo pagas, el servicio se pausa y listo. El mes ya pagado no se devuelve.',
           'La Membresía de Implementación requiere haber hecho la Auditoría Completa de Negocio. Incluye 6 horas de trabajo por semana.',
         ] },

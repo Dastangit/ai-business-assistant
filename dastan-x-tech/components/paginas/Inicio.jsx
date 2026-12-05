@@ -221,6 +221,7 @@ export default function Inicio({ t, lang }) {
               </li>
             ))}
           </ol>
+          <p className="ed-herramientas label-mono ed-revela">{t.pasos.herramientas}</p>
         </section>
 
         {/* CINTA (entre el método y el equipo): los servicios pasan en una banda inclinada. Dos copias iguales para que el bucle no tenga corte;

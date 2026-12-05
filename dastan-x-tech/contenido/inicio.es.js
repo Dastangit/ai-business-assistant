@@ -111,10 +111,12 @@ const t = {
     etiqueta: 'Método',
     titulo: 'Cómo *trabajamos*',
     items: [
-      { titulo: 'Primero, tu web', texto: 'Te mandamos gratis su diagnóstico SEO (tu puntuación de 0 a 100 y las 5 correcciones más urgentes, en PDF) y, si hace falta, la renovamos con tu marca real. ¿No tienes web? Te la creamos.' },
-      { titulo: 'Luego, todo el negocio', texto: 'Si quieres verlo todo, la Auditoría Completa de Negocio analiza tu negocio por fuera y por dentro y te da un plan ordenado. A diferencia del diagnóstico gratis, no se queda en la web.' },
-      { titulo: 'Que Google y la IA te recomienden', texto: 'Ordenamos tu ficha, tus reseñas y un contenido que la IA pueda citar, comprobado con Is It Agent Ready, la herramienta de Cloudflare. Y automatizamos lo que se repite.' },
+      { titulo: 'Empezamos con un diagnóstico gratis', texto: 'Antes de venderte algún servicio, revisamos tu web y te mandamos tu puntuación SEO de 0 a 100 y las 5 correcciones más urgentes, en PDF. ¿No tienes web? Empezamos por crearla.' },
+      { titulo: 'Elegimos con datos las búsquedas que te convienen', texto: 'Con las herramientas de Semrush vemos cómo busca la gente lo que ofreces y elegimos las frases en las que de verdad puedes competir. Sobre ellas construimos tu web, tu ficha de Google y tu contenido.' },
+      { titulo: 'Aplicamos los cambios y los comprobamos', texto: 'Search Console nos dice si Google ya ve tu web; PageSpeed, si carga rápido en el móvil y en el escritorio; Is It Agent Ready, si los asistentes de IA pueden leerla. Nada se da por hecho sin medirlo y presentarte las pruebas.' },
+      { titulo: 'Le damos seguimiento', texto: 'Con el mantenimiento web o la Membresía de Implementación revisamos tus datos cada mes y te contamos qué mejoró, qué no y qué toca ajustar. Sin prometer primeros puestos: con datos.' },
     ],
+    herramientas: 'Herramientas que usamos: Google Search Console · PageSpeed Insights · Semrush · Is It Agent Ready',
   },
   // Preguntas que la gente escribe en Google (autocompletado y Semrush, 28-nov-2026). Las respuestas también van como FAQPage:
   // texto plano. Los precios deben coincidir con PRECIOS, MXN y OTROS de app/api/chat/route.js
@@ -124,7 +126,8 @@ const t = {
     items: [
       { p: '¿Qué incluye el diagnóstico SEO gratis?', r: 'Tu puntuación de 0 a 100 y las 5 correcciones más urgentes de tu web, en un PDF, cada una con su prueba. No te pedimos contraseñas: lo hacemos con lo que cualquiera ve en internet.', enlace: { clave: 'auditoriaGratis', texto: 'Más sobre el diagnóstico gratis →' } },
       { p: '¿Cuánto cuesta una página web?', r: 'Nuestro Diseño web cuesta 100 USD (1,900 MXN en México), pago único: renovamos tu web con tu marca real, tus servicios y tu WhatsApp a un toque.', enlace: { clave: 'blogPrecioWeb', texto: 'Cuánto cuesta una página web en 2026 →' } },
-      { p: '¿Cuánto cuesta un chatbot para WhatsApp?', r: 'El Asistente IA de WhatsApp cuesta 150 USD de instalación y 39 USD al mes; el chat automático 24 h para tu web, 15 USD al mes. Sin permanencia: si un mes no pagas, el servicio se pausa.' },
+      { p: '¿Ofrecen mantenimiento web?', r: 'Sí, por 35 USD al mes, sin permanencia: cada mes revisamos tu web en Search Console y PageSpeed, corregimos errores, hacemos pequeños cambios y te mandamos un informe con qué mejoró y qué toca ajustar. No prometemos posiciones: te damos los datos.', enlace: { clave: 'disenoWeb', texto: 'Más sobre el Diseño web →' } },
+    { p: '¿Cuánto cuesta un chatbot para WhatsApp?', r: 'El Asistente IA de WhatsApp cuesta 150 USD de instalación y 39 USD al mes; el chat automático 24 h para tu web, 15 USD al mes. Sin permanencia: si un mes no pagas, el servicio se pausa.' },
       { p: '¿Qué se puede automatizar en un negocio pequeño?', r: 'Lo que se repite cada día: recordatorios de citas, seguimiento de presupuestos, petición de reseñas o pasar los contactos de tu web y tu WhatsApp a un CRM. Una automatización puntual cuesta 100 USD, pago único, y se instala en tus propias cuentas.' },
       { p: '¿Cómo hago que mi negocio aparezca en ChatGPT?', r: 'La IA recomienda a los negocios que entiende y en los que confía: una web clara que pueda citar, una ficha de Google completa y reseñas. A eso lo llamamos Posicionamiento AEO.', enlace: { clave: 'blogChatgpt', texto: 'Cómo aparecer en ChatGPT →' } },
       { p: '¿Trabajan con negocios fuera de México?', r: 'Sí. Trabajamos 100 % en remoto con negocios de México, Colombia, Estados Unidos, España y el resto del mundo. En México pagas en pesos por SPEI; fuera, por PayPal en USD o transferencia.' },
