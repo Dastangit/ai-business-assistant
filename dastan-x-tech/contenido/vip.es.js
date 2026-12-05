@@ -49,7 +49,7 @@ const t = {
     {
       id: 'auditoria',
       titulo: 'Auditoría Completa',
-      nivel: 'Ligera · de 1 a 9 personas',
+      nivel: 'Ligera · para negocios con personal de 1 a 9 personas',
       texto: 'Revisamos tu negocio por fuera y por dentro para ver dónde pierdes tiempo y dinero.',
       boton: 'Quiero mi auditoría',
       incluye: ['Por fuera: web, redes, anuncios, reseñas y competencia', 'Por dentro: procesos y herramientas, con un cuestionario breve o una entrevista de 20-30 minutos', 'Incoherencias costosas entre ambas mitades', 'Horas al mes recuperables y plan de acción por fases'],
@@ -106,9 +106,9 @@ const t = {
         id: 'auditoria',
         titulo: 'Auditoría Completa',
         filas: [
-          { id: 'ligera', nombre: 'Ligera', detalle: 'De 1 a 9 personas, un local y venta sencilla · de 5 a 7 días' },
-          { id: 'completa', nombre: 'Mediana', detalle: 'De 10 a 49 personas, o un negocio pequeño pero complejo: varias sedes, presupuestos largos o varios canales · unos 10 días' },
-          { id: 'areas', nombre: 'Por áreas', detalle: '50 personas o más, o varias marcas · unas 3 semanas' },
+          { id: 'ligera', nombre: 'Ligera', detalle: 'Para negocios con personal de 1 a 9 personas, un local y venta sencilla · de 5 a 7 días' },
+          { id: 'completa', nombre: 'Mediana', detalle: 'Para negocios con personal de 10 a 49 personas, o pequeños pero complejos: varias sedes, presupuestos largos o varios canales · unos 10 días' },
+          { id: 'areas', nombre: 'Por áreas', detalle: 'Para negocios con personal de 50 personas o más, o con varias marcas · unas 3 semanas' },
         ],
       },
     ],

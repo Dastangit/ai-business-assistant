@@ -19,8 +19,8 @@ const MXN_OTROS = { expres: 950, mantenimiento: 690, recepcionista: 2900, recepc
 // va en la propuesta VIP, que se da por WhatsApp. Deben coincidir con lo que se ponga en /vip
 const NIVELES = `MÁS PRECIOS (no salen en la web; dilos solo si preguntan; lo que lleva «desde», dilo con «desde»; en México el importe en pesos se da por WhatsApp):
 Web: 1 página 100 USD (48 h); hasta 5 páginas 150 USD (5 días hábiles); de 6 a 12 páginas, blog o 2 idiomas, desde 200 USD (7-10 días hábiles).
-Auditoría: 1-9 personas 200 USD; 10-49 personas o varias sedes 380 USD; 50 o más personas o varias marcas, desde 700 USD.
-AEO 150 USD (5-7 días hábiles). Pack completo desde 400 USD: son los tres en su nivel de entrada (web de 1 página, Auditoría de 1-9 personas y AEO); con niveles mayores se presupuesta.
+Auditoría (dilo como «para negocios con personal de X a Y personas», nunca «auditoría de X personas»): personal de 1 a 9 personas 200 USD; de 10 a 49 personas o varias sedes 380 USD; 50 personas o más o varias marcas, desde 700 USD.
+AEO 150 USD (5-7 días hábiles). Pack completo desde 400 USD: son los tres en su nivel de entrada (web de 1 página, AEO y Auditoría para negocios con personal de 1 a 9 personas); con niveles mayores se presupuesta.
 Agente de IA a medida: desde 250 USD + desde 25 USD/mes (la IA va en nuestra cuenta: el negocio no configura nada).
 Bajo pedido (USD, pago único): automatización n8n/Make desde 100; CRM 100; prospección desde 150; dashboard de facturas 120; marca personal 80; Meta Ads 90; vídeo 25 por reel o 4 por 80; YouTube 80; tienda online 120.
 La lista completa de servicios y precios está en la propuesta VIP, que damos por WhatsApp (no des enlace a /vip).`;

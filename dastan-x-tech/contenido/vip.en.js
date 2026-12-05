@@ -49,7 +49,7 @@ const t = {
     {
       id: 'auditoria',
       titulo: 'Digital Business Audit',
-      nivel: 'Light · 1 to 9 people',
+      nivel: 'Light · for businesses with a team of 1 to 9 people',
       texto: 'We review your business inside and out to see where you’re losing time and money.',
       boton: 'I want my audit',
       incluye: ['Outside: website, social media, ads, reviews and competitors', 'Inside: processes and tools, with a short questionnaire or a 20-30 minute interview', 'Costly inconsistencies between both halves', 'Recoverable hours per month and a phased action plan'],
@@ -106,9 +106,9 @@ const t = {
         id: 'auditoria',
         titulo: 'Digital Business Audit',
         filas: [
-          { id: 'ligera', nombre: 'Light', detalle: '1 to 9 people, one location and simple sales · 5 to 7 days' },
-          { id: 'completa', nombre: 'Mid-size', detalle: '10 to 49 people, or a small but complex business: several locations, long quotes or several channels · about 10 days' },
-          { id: 'areas', nombre: 'By department', detalle: '50 people or more, or several brands · about 3 weeks' },
+          { id: 'ligera', nombre: 'Light', detalle: 'For businesses with a team of 1 to 9 people, one location and simple sales · 5 to 7 days' },
+          { id: 'completa', nombre: 'Mid-size', detalle: 'For businesses with a team of 10 to 49 people, or small but complex ones: several locations, long quotes or several channels · about 10 days' },
+          { id: 'areas', nombre: 'By department', detalle: 'For businesses with a team of 50 people or more, or with several brands · about 3 weeks' },
         ],
       },
     ],
