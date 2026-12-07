@@ -111,6 +111,26 @@ export default function DisenoWeb({ t, lang }) {
         </div>
       </section>
 
+      {/* POR PAÍS (opcional): solo en las páginas de sector que lo definen */}
+      {t.paises && (
+        <section style={{ padding: '6rem 5%' }}>
+          <h2 style={{ textAlign: 'center', fontSize: '2.5rem', marginBottom: '1.5rem', color: 'var(--ink)' }}>
+            {t.paises.titulo}
+          </h2>
+          <p style={{ maxWidth: '760px', margin: '0 auto 3rem', textAlign: 'center', color: 'var(--ink-2)', lineHeight: '1.6' }}>
+            {t.paises.intro}
+          </p>
+          <div style={{ maxWidth: '1000px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '2rem' }}>
+            {t.paises.items.map((p) => (
+              <div key={p.titulo}>
+                <h3 style={{ fontSize: '1.25rem', marginBottom: '0.75rem' }}>{p.titulo}</h3>
+                <p style={{ color: 'var(--ink-2)', lineHeight: '1.6' }}>{p.texto}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* DOS FORMAS DE EMPEZAR: web nueva o Arreglo exprés. Sin precios, como el resto de la página (van en las preguntas frecuentes) */}
       <section style={{ padding: '6rem 5%' }}>
         <h2 style={{ textAlign: 'center', fontSize: '2.5rem', marginBottom: '3rem', color: 'var(--ink)' }}>

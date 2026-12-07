@@ -14,7 +14,7 @@ const t = {
     name: 'Diseño web para clínicas dentales',
     serviceType: 'Diseño de páginas web para dentistas y clínicas dentales',
     description: 'Diseñamos o renovamos la web de dentistas y clínicas dentales: cada tratamiento explicado, el equipo y las reseñas reales, la cita por WhatsApp o teléfono a un toque y una estructura que Google y los asistentes de IA entienden.',
-    areaServed: ['Colombia', 'México', 'España', 'Estados Unidos'],
+    areaServed: ['México', 'Colombia', 'España', 'Argentina', 'Estados Unidos'],
   },
   hero: {
     etiqueta: 'Servicio · Diseño web para clínicas dentales',
@@ -41,7 +41,7 @@ const t = {
     propia: 'Nuestra propia web también es un ejemplo: el diseño que estás viendo es el de dastanxtech.com, hecho por nosotros.',
   },
   ventajas: {
-    titulo: <>Lo que necesita la web de una <span className="accent-light">clínica dental</span></>,
+    titulo: <>Qué incluye el diseño web para tu <span className="accent-light">clínica dental</span></>,
     items: [
       { titulo: 'Cada tratamiento, explicado', texto: 'Limpiezas, blanqueamiento, ortodoncia, implantes: cada tratamiento con lo que incluye y, si decides publicarlos, sus precios o precios desde. Es lo que busca el paciente antes de llamar y lo que citan los asistentes de IA cuando alguien les pide un dentista.' },
       { titulo: 'Pedir cita sin complicaciones', texto: 'WhatsApp y teléfono visibles desde el primer segundo en el móvil, con tu horario y tu dirección con mapa. Si ya usas una agenda online, la enlazamos desde todas las páginas.' },
@@ -49,14 +49,25 @@ const t = {
       { titulo: 'Preparada para Google y la IA', texto: <>Estructuramos el código y el contenido para que Google y los asistentes de IA entiendan qué tratamientos ofreces, dónde y a qué precio. Lo aplicamos primero a nuestra web: <a href="/blog/nuestra-web-diagnostico-seo" className="text-link">de 77 a 91 en nuestro diagnóstico SEO</a>.</> },
     ],
   },
+  // Bloque por país (7-dic-2026): en Google de MX, CO, ES y AR la primera página de «diseño web para clínicas dentales» son agencias pequeñas de nicho
+  paises: {
+    titulo: <>Diseño web para dentistas en <span className="accent-light">México, Colombia, España y Argentina</span></>,
+    intro: 'Trabajamos en remoto con clínicas dentales de toda Latinoamérica y España. La web se adapta al país de tu clínica: el idioma de tus pacientes, tu ciudad y tu forma de dar cita.',
+    items: [
+      { titulo: 'Clínicas dentales en México', texto: 'Tu web con el WhatsApp a un toque, que es como la mayoría de pacientes pide cita, tu dirección con mapa y los tratamientos que más te consultan, como limpiezas, ortodoncia o implantes.' },
+      { titulo: 'Clínicas dentales en Colombia', texto: 'Una web para que el paciente que compara odontólogos en el móvil vea tus tratamientos, tu equipo y tus reseñas, y te escriba por WhatsApp sin buscar el número.' },
+      { titulo: 'Clínicas dentales en España', texto: 'Una web clara con cada tratamiento explicado, el teléfono y el WhatsApp visibles y el enlace a tu agenda online si ya la usas, sin formularios que pidan datos médicos.' },
+      { titulo: 'Clínicas dentales en Argentina', texto: 'Tu consultorio odontológico con su propia web: tratamientos, horarios, cómo llegar y el WhatsApp a un toque, para que el paciente no dependa solo de Instagram para encontrarte.' },
+    ],
+  },
   caminos: {
-    titulo: <>Dos formas de <span className="accent-light">empezar</span></>,
+    titulo: <>Dos formas de empezar la web de tu <span className="accent-light">clínica dental</span></>,
     items: [
       { etiqueta: 'Web nueva', titulo: 'Renovamos la web de tu clínica o te la creamos desde cero', texto: 'Con tu marca real, tus tratamientos explicados y la cita a un toque. Lista en menos de 48 horas desde que tenemos tu marca y tus contenidos.', boton: 'Quiero una web nueva', mensajeChat: 'Quiero una web nueva para mi clínica dental', estilo: 'btn btn-suave' },
       { etiqueta: 'Arreglo exprés', titulo: '¿Ya tienes web? Arreglamos lo urgente', texto: 'Aplicamos en 48 horas las 5 correcciones más urgentes de tu diagnóstico SEO. Si después haces la web nueva, te lo descontamos.', boton: 'Quiero el arreglo exprés', mensajeChat: 'Quiero el Arreglo exprés para la web de mi clínica dental', estilo: 'btn btn-outline-light' },
     ],
   },
-  faqTitulo: 'Preguntas frecuentes',
+  faqTitulo: 'Preguntas frecuentes sobre el diseño web para dentistas',
   faq: [
     { q: '¿Cuánto cuesta la web de una clínica dental?', a: '100 USD por una web de una página, igual que nuestro Diseño web. Si necesitas más páginas o algo que no está incluido (una tienda online o un sistema de citas a medida, por ejemplo), te damos el precio cerrado antes de empezar.' },
     { q: '¿Y después de publicarla?', a: 'Si quieres, nos encargamos con el Mantenimiento web, por 35 USD al mes y sin permanencia: cada mes revisamos tu web en Search Console y PageSpeed, corregimos errores, hacemos pequeños cambios (tratamientos, horarios o precios) y te mandamos un informe. Es opcional: la web es tuya y funciona igual sin él.' },
