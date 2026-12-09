@@ -71,6 +71,7 @@ const t = {
           'Website maintenance, the 24/7 automated chat, the Virtual WhatsApp Receptionist and the Monthly Implementation Plan have no lock-in and no automatic charges.',
           'Each month we send you the invoice on WhatsApp. If you’d rather not continue one month, we simply pause the service. A month already paid is not refunded.',
           'The Monthly Implementation Plan requires a completed Digital Business Audit. It includes 6 hours of work per week.',
+          'For the Virtual WhatsApp Receptionist and AI agents on WhatsApp, Meta bills the messages separately, directly to your business card. Our fee does not include them.',
         ] },
       ],
     },

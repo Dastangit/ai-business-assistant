@@ -54,7 +54,7 @@ const t = {
     grupoIa: 'Automation and AI',
     cinta: 'Our services',
     cintaDiagnostico: 'Free SEO report',
-    todos: 'See all services and prices →',
+    todos: 'See all services →',
     // No page of their own: each row opens the chat with its question. Names follow what people search (Semrush and Google, 28-Nov-2026)
     ia: [
       { title: 'AI WhatsApp Assistant', cta: 'Check pricing', text: 'A virtual receptionist that answers your WhatsApp 24/7, on a secondary business number.', mensaje: 'I want information about the Virtual WhatsApp Receptionist' },

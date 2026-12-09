@@ -56,7 +56,7 @@ const t = {
     // Cinta móvil bajo la apertura: todos los servicios de un vistazo (la de IA lleva a /servicios)
     cinta: 'Nuestros servicios',
     cintaDiagnostico: 'Diagnóstico SEO gratis',
-    todos: 'Ver todos los servicios y precios →',
+    todos: 'Ver todos los servicios →',
     // Sin página propia: cada fila abre el chat con su pregunta. Nombres según lo que busca la gente (Semrush y Google, 28-nov-2026)
     ia: [
       { title: 'Asistente IA de WhatsApp', cta: 'Consultar precio', text: 'Una recepcionista virtual que contesta tu WhatsApp las 24 horas, en un número secundario de tu negocio.', mensaje: 'Quiero información sobre la recepcionista virtual por WhatsApp' },
