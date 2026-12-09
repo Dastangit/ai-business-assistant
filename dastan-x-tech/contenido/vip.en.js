@@ -76,7 +76,7 @@ const t = {
     recepcionista: 'Virtual Receptionist',
     recepcionistaPrecio: '{recepcionista} + {recepcionistaMes}/month',
     chat: '24/7 automated chat',
-    chatPrecio: '{chat}/month',
+    chatPrecio: '{chatInstalacion} + {chat}/month',
     mantenimiento: 'Website maintenance',
     mantenimientoPrecio: '{mantenimiento}/month',
     membresiaPrecio: '{membresia}/month',
@@ -157,7 +157,7 @@ const t = {
   mensualidad: 'No lock-in and no automatic charges. Each month we send you the invoice on WhatsApp; if you’d rather not continue one month, we simply pause the service.',
   // Ordered on WhatsApp because they are billed monthly
   complementos: [
-    { titulo: '24/7 automated chat on your website', precio: '{chat} USD/month', texto: 'Answers questions 24/7 and saves the name and WhatsApp of whoever asks. Included in the Monthly Implementation Plan if it fits your business.', mensaje: "Hi, I saw the VIP proposal and I'm interested in the 24/7 automated chat for my website.", boton: 'Turn on the 24/7 chat' },
+    { titulo: '24/7 automated chat on your website', precio: '{chatInstalacion} USD + {chat} USD/month', texto: 'Answers questions 24/7 and saves the name and WhatsApp of whoever asks. Included in the Monthly Implementation Plan if it fits your business.', mensaje: "Hi, I saw the VIP proposal and I'm interested in the 24/7 automated chat for my website.", boton: 'Turn on the 24/7 chat' },
     { titulo: 'Website maintenance', precio: '{mantenimiento} USD/month', texto: 'Every month we check your website in Search Console and PageSpeed, fix errors, make small changes and send you a report on what improved and what to adjust next.', mensaje: "Hi, I saw the VIP proposal and I'm interested in website maintenance.", boton: 'Keep my website up to date' },
     { titulo: 'Virtual WhatsApp Receptionist', precio: '{recepcionista} USD + {recepcionistaMes} USD/month', texto: 'Answers your WhatsApp 24/7, handles questions and saves each customer’s details. Installed on a secondary business number. Meta bills WhatsApp messages separately to your business card.', mensaje: "Hi, I saw the VIP proposal and I'm interested in the Virtual WhatsApp Receptionist.", boton: 'Turn on the receptionist' },
   ],

@@ -76,7 +76,7 @@ const t = {
     recepcionista: 'Recepcionista virtual',
     recepcionistaPrecio: '{recepcionista} + {recepcionistaMes}/mes',
     chat: 'Chat automático 24 h',
-    chatPrecio: '{chat}/mes',
+    chatPrecio: '{chatInstalacion} + {chat}/mes',
     mantenimiento: 'Mantenimiento web',
     mantenimientoPrecio: '{mantenimiento}/mes',
     membresiaPrecio: '{membresia}/mes',
@@ -157,7 +157,7 @@ const t = {
   mensualidad: 'Sin permanencia ni cargos automáticos. Cada mes te enviamos el cobro por WhatsApp, y si un mes prefieres no continuar, simplemente pausamos el servicio.',
   // Se piden por WhatsApp porque se cobran cada mes; cada uno con su botón (la palabra clave del servicio)
   complementos: [
-    { titulo: 'Chat automático 24 h en tu web', precio: '{chat} USD/mes', texto: 'Responde dudas las 24 h y guarda el nombre y el WhatsApp de quien pregunta. Incluido en la Membresía si encaja con tu negocio.', mensaje: 'Hola, vi la propuesta VIP y me interesa el Chat automático 24 h para mi web.', boton: 'Activar el chat 24 h' },
+    { titulo: 'Chat automático 24 h en tu web', precio: '{chatInstalacion} USD + {chat} USD/mes', texto: 'Responde dudas las 24 h y guarda el nombre y el WhatsApp de quien pregunta. Incluido en la Membresía si encaja con tu negocio.', mensaje: 'Hola, vi la propuesta VIP y me interesa el Chat automático 24 h para mi web.', boton: 'Activar el chat 24 h' },
     { titulo: 'Mantenimiento web', precio: '{mantenimiento} USD/mes', texto: 'Cada mes revisamos tu web en Search Console y PageSpeed, corregimos errores, hacemos pequeños cambios y te mandamos un informe con qué mejoró y qué toca ajustar.', mensaje: 'Hola, vi la propuesta VIP y me interesa el Mantenimiento web.', boton: 'Mantener mi web al día' },
     { titulo: 'Recepcionista virtual por WhatsApp', precio: '{recepcionista} USD + {recepcionistaMes} USD/mes', texto: 'Atiende tu WhatsApp las 24 h, resuelve dudas y guarda los datos de cada cliente. Se instala en un número secundario del negocio. Meta cobra los mensajes de WhatsApp aparte, en la tarjeta de tu negocio.', mensaje: 'Hola, vi la propuesta VIP y me interesa la Recepcionista virtual por WhatsApp.', boton: 'Activar la recepcionista' },
   ],

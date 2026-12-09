@@ -25,14 +25,10 @@ export default function Precios({ t, lang }) {
       <SiteHeader tone="light" lang={lang} />
       <main id="contenido">
 
-      <header style={{ padding: '6rem 5% 2.5rem', textAlign: 'center' }}>
+      <header className="precios-cabecera">
         <span className="label-mono">{t.etiqueta}</span>
-        <h1 style={{ fontSize: 'clamp(2.25rem, 5vw, 3rem)', fontWeight: '700', color: 'var(--ink)', margin: '1rem auto', letterSpacing: '-0.025em', lineHeight: '1.1', maxWidth: '900px' }}>
-          {t.titulo}
-        </h1>
-        <p style={{ fontSize: '1.1rem', color: 'var(--ink-2)', maxWidth: '680px', margin: '0 auto', lineHeight: 1.6 }}>
-          {t.subtitulo}
-        </p>
+        <h1>{t.titulo}</h1>
+        <p>{t.subtitulo}</p>
       </header>
 
       {t.grupos.map((g) => (

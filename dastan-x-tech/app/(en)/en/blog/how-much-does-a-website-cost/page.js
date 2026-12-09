@@ -128,7 +128,7 @@ export default function BlogPost() {
               <tr><td>SEO report</td><td>Free</td><td>Your score from 0 to 100 and the 5 most urgent fixes for your website, as a PDF on WhatsApp.</td></tr>
               <tr><td>48-Hour Fix</td><td>49 USD</td><td>We apply those 5 fixes within 48 hours. Deducted if you book Web Design within the next 30 days.</td></tr>
               <tr><td>Web Design</td><td>100 USD</td><td>Your one-page website, built from scratch or redesigned, with your real brand, mobile-friendly, WhatsApp and phone always visible, and ready for Google and AI. In under 48 hours.</td></tr>
-              <tr><td>24/7 automated chat (optional)</td><td>15 USD a month</td><td>Answers questions at any hour and saves the name and WhatsApp of whoever asks.</td></tr>
+              <tr><td>24/7 automated chat (optional)</td><td>49 USD set-up + 15 USD a month</td><td>Answers questions at any hour and saves the name and WhatsApp of whoever asks.</td></tr>
               <tr><td>Website maintenance (optional)</td><td>35 USD a month</td><td>Every month we check your website in Search Console and PageSpeed, fix errors, make small changes and send you a report. No lock-in.</td></tr>
             </tbody>
           </table>

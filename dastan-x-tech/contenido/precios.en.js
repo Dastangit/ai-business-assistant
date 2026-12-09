@@ -41,7 +41,7 @@ const t = {
     {
       titulo: 'Automation and AI',
       filas: [
-        { nombre: '24/7 automated chat for your website', clave: 'disenoWeb', precio: '{chat}/month', texto: 'Answers questions any time and saves the name and WhatsApp of whoever asks.' },
+        { nombre: '24/7 automated chat for your website', clave: 'disenoWeb', precio: '{chatInstalacion} + {chat}/month', texto: 'Answers questions any time and saves the name and WhatsApp of whoever asks. Set-up on your website is a one-time fee; the monthly fee covers the service and information changes.' },
         { nombre: 'Virtual WhatsApp Receptionist', clave: 'inicio', ancla: 'ed-servicios', precio: '{recepcionista} + {recepcionistaMes}/month', texto: 'Answers your WhatsApp 24/7 on a secondary business number. Meta bills the messages separately to your business card.' },
         { nombre: 'Custom AI agent', clave: 'servicios', ancla: 'bajo-pedido', precio: 'from {agente} + from {agenteMes}/month', texto: 'On your website or WhatsApp: answers from your documents, saves each contact, alerts you about interested customers and books appointments in Google Calendar. Anything else is quoted.' },
         { nombre: 'Automation with n8n or Make', clave: 'servicios', ancla: 'bajo-pedido', precio: 'from {automatizacion}', texto: 'A repetitive task that runs on its own: appointment reminders, alerts or your form connected to your CRM. 3 to 5 days.' },
