@@ -41,10 +41,8 @@ export default function Precios({ t, lang }) {
           <ul className="precios-lista">
             {g.filas.map((f) => (
               <li key={f.nombre} className="precios-fila">
-                <div>
-                  <a href={enlaceServicio(f, lang)} className="precios-nombre">{f.nombre}</a>
-                  <p className="precios-texto">{textoUsd(f)}</p>
-                </div>
+                <a href={enlaceServicio(f, lang)} className="precios-nombre">{f.nombre}</a>
+                <p className="precios-texto">{textoUsd(f)}</p>
                 <div className="precios-precio">
                   {precioUsd(f)}
                   {conPesos && f.precio.includes('{') && (
