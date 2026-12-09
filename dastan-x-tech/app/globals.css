@@ -483,7 +483,6 @@ a.credencial { color: inherit; text-decoration: underline; text-underline-offset
 .extras-list strong { color: var(--ink); font-weight: 600; }
 .extras-note { color: var(--ink-2); font-size: 15px; line-height: 1.6; max-width: 820px; margin-bottom: 0.5rem; }
 
-<<<<<<< HEAD
 /* Cabecera de /precios: centrada en escritorio; en móvil, alineada a la izquierda como las listas de debajo,
    con menos aire arriba para que la primera pantalla ya muestre el primer precio */
 .precios-cabecera { padding: 6rem 5% 2.5rem; text-align: center; }
@@ -495,8 +494,6 @@ a.credencial { color: inherit; text-decoration: underline; text-underline-offset
   .precios-cabecera p { font-size: 1rem; line-height: 1.55; margin: 0; }
 }
 
-=======
->>>>>>> origin/main
 /* /precios: una lista por grupo; nombre (enlace a su página) y una línea a la izquierda, precio a la derecha.
    El precio en violeta (6,4:1 sobre crema) para que destaque sin ser otro negro en negrita; en móvil va
    justo debajo del nombre, antes de la descripción, con los pesos debajo */
