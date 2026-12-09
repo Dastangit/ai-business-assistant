@@ -128,7 +128,7 @@ export default function BlogPost() {
               <tr><td>Diagnóstico SEO</td><td>Gratis</td><td>Tu puntuación de 0 a 100 y las 5 correcciones más urgentes de tu web, en un PDF por WhatsApp.</td></tr>
               <tr><td>Arreglo exprés</td><td>49 USD (970 MXN)</td><td>Aplicamos esas 5 correcciones en 48 horas. Se descuenta si contratas el Diseño web en los 30 días siguientes.</td></tr>
               <tr><td>Diseño web</td><td>100 USD (1,970 MXN)</td><td>Tu web de una página, creada desde cero o renovada, con tu marca real, adaptada al móvil, con el WhatsApp y el teléfono siempre visibles y lista para Google y la IA. En menos de 48 horas.</td></tr>
-              <tr><td>Chat automático 24 h (opcional)</td><td>15 USD (300 MXN) al mes</td><td>Responde dudas a cualquier hora y guarda el nombre y el WhatsApp de quien pregunta.</td></tr>
+              <tr><td>Chat automático 24 h (opcional)</td><td>49 USD (970 MXN) de instalación + 15 USD (300 MXN) al mes</td><td>Responde dudas a cualquier hora y guarda el nombre y el WhatsApp de quien pregunta.</td></tr>
               <tr><td>Mantenimiento web (opcional)</td><td>35 USD (690 MXN) al mes</td><td>Cada mes revisamos tu web en Search Console y PageSpeed, corregimos errores, hacemos pequeños cambios y te mandamos un informe. Sin permanencia.</td></tr>
             </tbody>
           </table>

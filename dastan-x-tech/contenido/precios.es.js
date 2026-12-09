@@ -43,7 +43,7 @@ const t = {
     {
       titulo: 'Automatización e IA',
       filas: [
-        { nombre: 'Chat automático 24 h para tu web', clave: 'disenoWeb', precio: '{chat}/mes', texto: 'Responde dudas a cualquier hora y guarda el nombre y el WhatsApp de quien pregunta.' },
+        { nombre: 'Chat automático 24 h para tu web', clave: 'disenoWeb', precio: '{chatInstalacion} + {chat}/mes', texto: 'Responde dudas a cualquier hora y guarda el nombre y el WhatsApp de quien pregunta. La instalación en tu web se paga una vez; la mensualidad cubre el servicio y los cambios de información.' },
         { nombre: 'Recepcionista virtual por WhatsApp', clave: 'inicio', ancla: 'ed-servicios', precio: '{recepcionista} + {recepcionistaMes}/mes', texto: 'Atiende tu WhatsApp las 24 h en un número secundario del negocio. Meta cobra los mensajes aparte, en la tarjeta de tu negocio.' },
         { nombre: 'Agente de IA a medida', clave: 'servicios', ancla: 'bajo-pedido', precio: 'desde {agente} + desde {agenteMes}/mes', texto: 'En tu web o tu WhatsApp: responde con tus documentos, guarda cada contacto, te avisa cuando hay un interesado y agenda citas en Google Calendar. Lo demás, por presupuesto.' },
         { nombre: 'Automatización con n8n o Make', clave: 'servicios', ancla: 'bajo-pedido', precio: 'desde {automatizacion}', texto: 'Una tarea repetida que se hace sola: recordatorios de citas, avisos o tu formulario conectado a tu CRM. De 3 a 5 días.' },

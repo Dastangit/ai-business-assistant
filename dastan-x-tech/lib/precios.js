@@ -20,6 +20,7 @@ export const PRECIOS = {
   pack: 400,
   expres: 49,
   // Mensuales (sin permanencia)
+  chatInstalacion: 49, // instalación del chat (aprobado el 9-dic-2026: ~3 h de trabajo)
   chat: 15,
   mantenimiento: 35,
   recepcionista: 150,
