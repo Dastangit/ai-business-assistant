@@ -48,7 +48,8 @@ const t = {
         ],
       },
     ],
-    nota: 'Ordered individually, priced case by case. With the Monthly Implementation Plan, you choose them within your monthly hours.',
+    nota: 'Ordered individually at a fixed price, or chosen within your monthly hours if you have the Monthly Implementation Plan.',
+    verPrecios: 'See all prices →',
     mensajeChat: "I'd like information about the on-request services",
     // Fixed chat reply to that button (doesn't go through the AI): it doesn't repeat the list the visitor just saw
     respuestaChat: "On-request services are specific tasks you can choose within a membership or order on their own. If you'd like to know more about any of them, send us a message on WhatsApp at +1 605-500-3653 and we'll be happy to walk you through the details.",

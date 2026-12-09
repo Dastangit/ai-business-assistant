@@ -56,7 +56,7 @@ const t = {
     // Cinta móvil bajo la apertura: todos los servicios de un vistazo (la de IA lleva a /servicios)
     cinta: 'Nuestros servicios',
     cintaDiagnostico: 'Diagnóstico SEO gratis',
-    todos: 'Ver todos los servicios y precios →',
+    todos: 'Ver todos los servicios →',
     // Sin página propia: cada fila abre el chat con su pregunta. Nombres según lo que busca la gente (Semrush y Google, 28-nov-2026)
     ia: [
       { title: 'Asistente IA de WhatsApp', cta: 'Consultar precio', text: 'Una recepcionista virtual que contesta tu WhatsApp las 24 horas, en un número secundario de tu negocio.', mensaje: 'Quiero información sobre la recepcionista virtual por WhatsApp' },
@@ -125,7 +125,7 @@ const t = {
     titulo: 'Lo que más nos *preguntan*',
     items: [
       { p: '¿Qué incluye el diagnóstico SEO gratis?', r: 'Tu puntuación de 0 a 100 y las 5 correcciones más urgentes de tu web, en un PDF, cada una con su prueba. No te pedimos contraseñas: lo hacemos con lo que cualquiera ve en internet.', enlace: { clave: 'auditoriaGratis', texto: 'Más sobre el diagnóstico gratis →' } },
-      { p: '¿Cuánto cuesta una página web?', r: 'Nuestro Diseño web cuesta 100 USD (1,900 MXN en México), pago único: renovamos tu web con tu marca real, tus servicios y tu WhatsApp a un toque.', enlace: { clave: 'blogPrecioWeb', texto: 'Cuánto cuesta una página web en 2026 →' } },
+      { p: '¿Cuánto cuesta una página web?', r: 'Nuestro Diseño web cuesta 100 USD (1,970 MXN en México), pago único: renovamos tu web con tu marca real, tus servicios y tu WhatsApp a un toque.', enlace: { clave: 'blogPrecioWeb', texto: 'Cuánto cuesta una página web en 2026 →' } },
       { p: '¿Ofrecen mantenimiento web?', r: 'Sí, por 35 USD al mes, sin permanencia: cada mes revisamos tu web en Search Console y PageSpeed, corregimos errores, hacemos pequeños cambios y te mandamos un informe con qué mejoró y qué toca ajustar. No prometemos posiciones: te damos los datos.', enlace: { clave: 'disenoWeb', texto: 'Más sobre el Diseño web →' } },
     { p: '¿Cuánto cuesta un chatbot para WhatsApp?', r: 'El Asistente IA de WhatsApp cuesta 150 USD de instalación y 39 USD al mes; el chat automático 24 h para tu web, 15 USD al mes. Sin permanencia: si un mes no pagas, el servicio se pausa.' },
       { p: '¿Qué se puede automatizar en un negocio pequeño?', r: 'Lo que se repite cada día: recordatorios de citas, seguimiento de presupuestos, petición de reseñas o pasar los contactos de tu web y tu WhatsApp a un CRM. Una automatización puntual cuesta desde 70 USD, pago único, y se instala en tus propias cuentas.' },

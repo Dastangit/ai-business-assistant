@@ -29,7 +29,7 @@ const TEXTOS = {
     ruta: 'disenoWeb',
     respuesta: respuestaWeb,
     es: {
-      titulo: 'Nuestro precio: 100 USD (1,900 MXN)',
+      titulo: 'Nuestro precio: 100 USD (1,970 MXN)',
       texto: 'Precio cerrado por una web nueva o renovada, con tu marca real y tu WhatsApp a la vista, lista en menos de 48 horas.',
       ver: 'Ver el Diseño web →',
       preguntar: 'Quiero mi web',

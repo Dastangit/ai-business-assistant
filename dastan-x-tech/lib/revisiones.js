@@ -4,7 +4,8 @@
 // Si todas las páginas llevan la fecha del día, la señal deja de servir para saber qué cambió.
 export const REVISIONES = {
   '/': '2026-12-05',
-  '/servicios': '2026-10-28',
+  '/servicios': '2026-12-09',
+  '/precios': '2026-12-09',
   '/servicios/diseno-web': '2026-12-05',
   '/servicios/diseno-web/clinicas-dentales': '2026-12-05',
   '/servicios/diseno-web/psicologos': '2026-12-05',
@@ -26,12 +27,13 @@ export const REVISIONES = {
   '/blog/nuestra-web-diagnostico-seo': '2026-11-18',
   '/nuestra-historia': '2026-12-02',
   '/privacidad': '2026-12-03',
-  '/condiciones': '2026-12-05',
+  '/condiciones': '2026-12-09',
   // Informe AEO real (public/ejemplo-informe-aeo.html): fecha en que se generó
   '/ejemplo-informe-aeo': '2026-10-03',
   // Versión en inglés: fecha en que se escribió su texto
   '/en': '2026-12-05',
-  '/en/services': '2026-10-28',
+  '/en/services': '2026-12-09',
+  '/en/pricing': '2026-12-09',
   '/en/services/web-design': '2026-12-05',
   '/en/services/digital-business-audit': '2026-12-05',
   '/en/services/aeo': '2026-11-26',
@@ -48,7 +50,7 @@ export const REVISIONES = {
   '/en/blog/our-website-seo-report': '2026-11-18',
   '/en/our-story': '2026-12-02',
   '/en/privacy': '2026-12-03',
-  '/en/terms': '2026-12-05',
+  '/en/terms': '2026-12-09',
   '/en/services/web-design/dentists': '2026-12-05',
   '/en/services/web-design/therapists': '2026-12-05',
   '/en/services/web-design/lawyers': '2026-12-05',

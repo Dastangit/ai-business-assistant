@@ -6,19 +6,19 @@ import SelectorIdioma from './SelectorIdioma';
 import { ruta } from '@/lib/i18n';
 
 const TEXTOS = {
-  es: { servicios: 'Servicios', wa: 'Escríbenos por WhatsApp al +1 605-500-3653', principal: 'Principal' },
-  en: { servicios: 'Services', wa: 'Message us on WhatsApp at +1 605-500-3653', principal: 'Main' },
+  es: { precios: 'Precios', wa: 'Escríbenos por WhatsApp al +1 605-500-3653', principal: 'Principal' },
+  en: { precios: 'Pricing', wa: 'Message us on WhatsApp at +1 605-500-3653', principal: 'Main' },
 };
 
 // Cabecera compartida y fija: el logo enlaza al inicio, y desde cualquier página
-// se puede ir a servicios, al blog, cambiar de idioma o escribir por WhatsApp sin bajar hasta el pie.
+// se puede ir a los precios (decidido el 9-dic-2026; antes, servicios, que sigue en el pie), al blog, cambiar de idioma o escribir por WhatsApp sin bajar hasta el pie.
 export default function SiteHeader({ tone = 'light', lang = 'es' }) {
   const t = TEXTOS[lang];
   return (
     <header className={`site-header site-header--${tone}`}>
       <Brand href={ruta('inicio', lang)} lang={lang} />
       <nav className="site-header-links" aria-label={t.principal}>
-        <a href={ruta('servicios', lang)}>{t.servicios}</a>
+        <a href={ruta('precios', lang)}>{t.precios}</a>
         <a href={ruta('blog', lang)} className="site-header-blog">Blog</a>
         <SelectorIdioma />
         <a href="https://api.whatsapp.com/send?phone=16055003653" target="_blank" rel="noopener noreferrer" className="site-header-wa" aria-label={t.wa}>

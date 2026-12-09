@@ -8,7 +8,7 @@ const metadata = {
   alternates: alternates('blogPrecioWeb', 'es'),
   openGraph: {
     title: '¿Cuánto cuesta una página web en 2026?',
-    description: 'Precios de mercado en México y España, qué cambia el precio y nuestra tarifa cerrada: 100 USD (1,900 MXN) y lista en menos de 48 horas.',
+    description: 'Precios de mercado en México y España, qué cambia el precio y nuestra tarifa cerrada: 100 USD (1,970 MXN) y lista en menos de 48 horas.',
     url: 'https://dastanxtech.com/blog/cuanto-cuesta-una-pagina-web',
     siteName: 'DASTAN X-TECH',
     locale: 'es_MX',

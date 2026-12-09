@@ -71,6 +71,7 @@ const t = {
           'Mantenimiento web, Chat automático 24 h, Recepcionista virtual y Membresía de Implementación no tienen permanencia ni cargos automáticos.',
           'Cada mes te enviamos el cobro por WhatsApp. Si un mes prefieres no continuar, simplemente pausamos el servicio. El mes ya pagado no se devuelve.',
           'La Membresía de Implementación requiere haber hecho la Auditoría Completa de Negocio. Incluye 6 horas de trabajo por semana.',
+          'En la Recepcionista virtual y en los agentes de IA por WhatsApp, Meta cobra los mensajes aparte, directamente en la tarjeta de tu negocio. Nuestra cuota no los incluye.',
         ] },
       ],
     },

@@ -47,7 +47,7 @@ const t = {
     {
       clave: 'blogPrecioWeb',
       title: '¿Cuánto cuesta una página web en 2026?',
-      excerpt: 'Lo que cobra el mercado en México y en España, qué cambia el precio y nuestra tarifa cerrada: 100 USD (1,900 MXN) y lista en menos de 48 horas.',
+      excerpt: 'Lo que cobra el mercado en México y en España, qué cambia el precio y nuestra tarifa cerrada: 100 USD (1,970 MXN) y lista en menos de 48 horas.',
       date: '6 de octubre de 2026',
     },
     {

@@ -6,6 +6,7 @@ import { rellenar } from '@/lib/rellenar';
 import SelectorIdioma from '@/components/SelectorIdioma';
 import SiteFooter from '@/components/SiteFooter';
 import { ruta } from '@/lib/i18n';
+import { PRECIOS, CUPON, PESOS, PESOS_CUPON } from '@/lib/precios';
 
 // Propuesta VIP (/vip y /en/vip): el diseño y los precios viven aquí; los textos en contenido/vip.<lang>.js.
 // El código del cupón ya no vive aquí: se valida en /api/vip/cupon (servidor)
@@ -14,43 +15,34 @@ import { ruta } from '@/lib/i18n';
 const WHATSAPP = '16055003653';
 const enlaceWhatsapp = (texto) => `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(texto)}`;
 
-// Precios por servicio: deben coincidir con PRECIOS de app/api/chat/route.js y con las FAQ de /servicios.
+// Precios: todos salen de lib/precios.js (los mismos que /precios y Lex). Aquí solo se agrupan como los usa la página.
 // Cada servicio se contrata por separado (la auditoría es la de más valor) y el pack junta los tres con descuento.
+// El cupón solo rebaja el nivel de entrada de los tres servicios y el Pack: el ahorro y el tachado se miden
+// siempre contra la suma de los tres al mismo precio
 const PRECIOS_VIP = {
-  web: { precio: 100, precioCupon: 75 },
-  aeo: { precio: 150, precioCupon: 125 },
-  auditoria: { precio: 200, precioCupon: 175 },
+  web: { precio: PRECIOS.web, precioCupon: CUPON.web },
+  aeo: { precio: PRECIOS.aeo, precioCupon: CUPON.aeo },
+  auditoria: { precio: PRECIOS.auditoria, precioCupon: CUPON.auditoria },
 };
+const PACK = { precio: PRECIOS.pack, precioCupon: CUPON.pack };
 
-// Los tres servicios juntos. El cupón quita 25 USD a cada servicio y 50 al pack frente a los tres con cupón
-// (375 → 325). El ahorro y el tachado se miden siempre contra la suma de los tres al mismo precio
-const PACK = { precio: 400, precioCupon: 325 };
+// Arreglo exprés (sin cupón) y Membresía (se pide por WhatsApp: antes se comprueba que la Auditoría está hecha)
+const ARREGLO_EXPRES = PRECIOS.expres;
+const MEMBRESIA = PRECIOS.membresia;
 
-// Arreglo exprés: entrada rápida para quien ya tiene web. Precio fijo, sin cupón (debe coincidir con OTROS.expres del chat)
-const ARREGLO_EXPRES = 49;
-
-// Membresía: se pide por WhatsApp (antes se comprueba que la Auditoría está hecha) y se cobra cada mes a mano
-const MEMBRESIA = 200;
-
-// Pesos por SPEI para clientes de México (a 19 MXN por dólar, redondeado). Deben coincidir con
-// «precios» de marca/servicios.json del kit 360. El cupón quita $475 a cada servicio y el pack queda $950 por debajo de los tres con cupón
-const MXN = { expres: 950, web: 1900, aeo: 2900, auditoria: 3800, pack: 7500 };
-const MXN_CUPON = { web: 1425, aeo: 2425, auditoria: 3325, pack: 6225 };
-const pesos = (n) => `$${n.toLocaleString('en-US')}`;
-
-// Niveles de Diseño web y Auditoría (4-dic-2026; deben coincidir con NIVELES de app/api/chat/route.js).
+// Niveles de Diseño web y Auditoría (4-dic-2026).
 // El primero de cada grupo es el de entrada: el de las tarjetas, el único con cupón y el que entra en el Pack completo.
 // Decidido el 5-dic-2026: el cupón no se extiende a niveles mayores ni a bajo pedido (se presupuestan y ya van a precio bajo)
 const NIVELES = {
-  web: { esencial: PRECIOS_VIP.web, profesional: { precio: 150 }, ampliada: { precio: 200, desde: true } },
-  auditoria: { ligera: PRECIOS_VIP.auditoria, completa: { precio: 380 }, areas: { precio: 700, desde: true } },
+  web: { esencial: PRECIOS_VIP.web, profesional: { precio: PRECIOS.webProfesional }, ampliada: { precio: PRECIOS.webAmpliada, desde: true } },
+  auditoria: { ligera: PRECIOS_VIP.auditoria, completa: { precio: PRECIOS.auditoriaMediana }, areas: { precio: PRECIOS.auditoriaAreas, desde: true } },
 };
 
-// Servicios bajo pedido: cifras {a} y {b} de los textos de contenido/vip.<lang>.js (en USD, sin cupón).
-// Ajustados el 5-dic-2026 para Latinoamérica: franja baja del mercado (Fiverr/Workana). Deben coincidir con NIVELES y OTROS de app/api/chat/route.js
+// Servicios bajo pedido: cifras {a} y {b} de los textos de contenido/vip.<lang>.js (en USD, sin cupón)
 const BAJO_PEDIDO = {
-  agente: { a: 190, b: 25 }, automatizacion: { a: 70 }, crm: { a: 70 }, prospeccion: { a: 90 }, facturas: { a: 80 },
-  marca: { a: 50 }, metaads: { a: 60 }, video: { a: 15, b: 50 }, youtube: { a: 50 }, tienda: { a: 80 },
+  agente: { a: PRECIOS.agente, b: PRECIOS.agenteMes }, automatizacion: { a: PRECIOS.automatizacion }, crm: { a: PRECIOS.crm },
+  prospeccion: { a: PRECIOS.prospeccion }, facturas: { a: PRECIOS.facturas }, marca: { a: PRECIOS.marca }, metaads: { a: PRECIOS.metaads },
+  video: { a: PRECIOS.video, b: PRECIOS.video4 }, youtube: { a: PRECIOS.youtube }, tienda: { a: PRECIOS.tienda },
 };
 
 export default function Vip({ t, lang }) {
@@ -68,7 +60,9 @@ export default function Vip({ t, lang }) {
   const cupon = couponApplied ? couponCode.trim().toUpperCase() : '';
   const conCupon = (texto) => texto + (cupon ? rellenar(t.whatsapp.cupon, { cupon }) : '');
   const mensajeServicio = (servicio, precio) => rellenar(t.whatsapp.servicio, { servicio, precio });
-  const mxn = couponApplied ? MXN_CUPON : MXN;
+  // Pesos por SPEI: los marcadores {clave} de t.mexico; con cupón cambian los tres servicios y el Pack
+  const mxn = couponApplied ? { ...PESOS, ...PESOS_CUPON } : PESOS;
+  const enPesos = (texto) => rellenar(texto, mxn);
 
   // Se valida contra el servidor mientras escribes (con una pequeña espera para no disparar una petición por tecla)
   const validarCupon = (value, espera = 350) => {
@@ -366,19 +360,19 @@ export default function Vip({ t, lang }) {
           <h3 className="vip-card-title">{t.mexico.titulo}</h3>
           <p className="vip-card-text">{t.mexico.texto}</p>
           <ul style={{ listStyle: 'none', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '6px 18px', fontSize: '14px', color: 'var(--text-2)', padding: 0, margin: 0 }}>
-            <li>{t.expres.titulo} <strong style={{ color: 'var(--text)' }}>{pesos(MXN.expres)}</strong></li>
-            {paquetes.map((p) => <li key={p.id}>{p.titulo} <strong style={{ color: 'var(--text)' }}>{pesos(mxn[p.id])}</strong></li>)}
-            <li>{t.pack.titulo} <strong style={{ color: 'var(--text)' }}>{pesos(mxn.pack)}</strong></li>
-            <li>{t.mexico.recepcionista} <strong style={{ color: 'var(--text)' }}>{t.mexico.recepcionistaPrecio}</strong></li>
-            <li>{t.mexico.chat} <strong style={{ color: 'var(--text)' }}>{t.mexico.chatPrecio}</strong></li>
-            <li>{t.mexico.mantenimiento} <strong style={{ color: 'var(--text)' }}>{t.mexico.mantenimientoPrecio}</strong></li>
-            <li>{t.membresia.titulo} <strong style={{ color: 'var(--text)' }}>{t.mexico.membresiaPrecio}</strong></li>
-            <li>{t.mexico.automatizacion} <strong style={{ color: 'var(--text)' }}>{t.mexico.automatizacionPrecio}</strong></li>
+            <li>{t.expres.titulo} <strong style={{ color: 'var(--text)' }}>{mxn.expres}</strong></li>
+            {paquetes.map((p) => <li key={p.id}>{p.titulo} <strong style={{ color: 'var(--text)' }}>{mxn[p.id]}</strong></li>)}
+            <li>{t.pack.titulo} <strong style={{ color: 'var(--text)' }}>{mxn.pack}</strong></li>
+            <li>{t.mexico.recepcionista} <strong style={{ color: 'var(--text)' }}>{enPesos(t.mexico.recepcionistaPrecio)}</strong></li>
+            <li>{t.mexico.chat} <strong style={{ color: 'var(--text)' }}>{enPesos(t.mexico.chatPrecio)}</strong></li>
+            <li>{t.mexico.mantenimiento} <strong style={{ color: 'var(--text)' }}>{enPesos(t.mexico.mantenimientoPrecio)}</strong></li>
+            <li>{t.membresia.titulo} <strong style={{ color: 'var(--text)' }}>{enPesos(t.mexico.membresiaPrecio)}</strong></li>
+            <li>{t.mexico.automatizacion} <strong style={{ color: 'var(--text)' }}>{enPesos(t.mexico.automatizacionPrecio)}</strong></li>
           </ul>
-          {/* Niveles mayores y bajo pedido: sin cupón, cifras en contenido/vip.<lang>.js */}
+          {/* Niveles mayores y bajo pedido: sin cupón; las cifras salen de lib/precios.js */}
           <p className="label-mono" style={{ margin: '1rem 0 0.5rem', color: 'var(--text-2)' }}>{t.mexico.masTitulo}</p>
           <ul style={{ listStyle: 'none', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '6px 18px', fontSize: '14px', color: 'var(--text-2)', padding: 0, margin: 0 }}>
-            {t.mexico.mas.map(([nombre, precio]) => <li key={nombre}>{nombre} <strong style={{ color: 'var(--text)' }}>{precio}</strong></li>)}
+            {t.mexico.mas.map(([nombre, precio]) => <li key={nombre}>{nombre} <strong style={{ color: 'var(--text)' }}>{enPesos(precio)}</strong></li>)}
           </ul>
           <p className="vip-card-text">{t.mexico.resto}</p>
           <a
@@ -422,7 +416,7 @@ export default function Vip({ t, lang }) {
                 <div key={c.titulo} className="vip-card">
                   <div className="vip-card-head">
                     <h3 className="vip-card-title">{c.titulo}</h3>
-                    <span className="vip-card-price" style={{ fontSize: '17px' }}>{c.precio}</span>
+                    <span className="vip-card-price" style={{ fontSize: '17px' }}>{rellenar(c.precio, PRECIOS)}</span>
                   </div>
                   <p className="vip-card-text" style={{ flex: 1 }}>{c.texto}</p>
                   <a

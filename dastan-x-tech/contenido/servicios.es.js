@@ -48,7 +48,8 @@ const t = {
         ],
       },
     ],
-    nota: 'Se piden sueltos, con precio según cada caso. Si tienes la Membresía de Implementación, los eliges dentro de tus horas del mes.',
+    nota: 'Se piden sueltos, con precio cerrado, o los eliges dentro de tus horas del mes si tienes la Membresía de Implementación.',
+    verPrecios: 'Ver todos los precios →',
     mensajeChat: 'Quiero información sobre los servicios bajo pedido',
     // Respuesta fija del chat a ese botón (no pasa por la IA): no repite la lista que la persona acaba de ver
     respuestaChat: 'Los servicios bajo pedido son tareas concretas que puedes elegir dentro de una membresía o contratar de forma puntual. Si quieres saber más sobre alguno de estos, envíanos un mensaje al WhatsApp +1 605-500-3653 y con gusto te explicamos los detalles.',

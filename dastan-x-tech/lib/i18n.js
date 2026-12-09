@@ -4,6 +4,7 @@
 export const RUTAS = {
   inicio: { es: '/', en: '/en' },
   servicios: { es: '/servicios', en: '/en/services' },
+  precios: { es: '/precios', en: '/en/pricing' },
   disenoWeb: { es: '/servicios/diseno-web', en: '/en/services/web-design' },
   disenoWebDentistas: { es: '/servicios/diseno-web/clinicas-dentales', en: '/en/services/web-design/dentists' },
   disenoWebTerapeutas: { es: '/servicios/diseno-web/psicologos', en: '/en/services/web-design/therapists' },

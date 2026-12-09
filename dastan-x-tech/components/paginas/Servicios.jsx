@@ -39,9 +39,10 @@ export default function Servicios({ t, lang }) {
         ))}
       </section>
 
-      {/* BAJO PEDIDO: extras en texto pequeño, sin tarjetas ni precios, para no quitar peso a los tres servicios.
-          Se piden sueltos o se eligen dentro de la Membresía; deben coincidir con el chat (app/api/chat/route.js) y public/llms.txt */}
-      <section className="extras" style={{ padding: '2.5rem 5% 6rem', maxWidth: '1100px', margin: '0 auto' }}>
+      {/* BAJO PEDIDO: extras en texto pequeño, sin tarjetas ni precios, para no quitar peso a los tres servicios (los precios, en /precios).
+          Se piden sueltos o se eligen dentro de la Membresía; deben coincidir con el chat (app/api/chat/route.js) y public/llms.txt.
+          El id lo usa /precios para enlazar los servicios que no tienen página propia */}
+      <section id="bajo-pedido" className="extras" style={{ padding: '2.5rem 5% 6rem', maxWidth: '1100px', margin: '0 auto' }}>
         <span className="label-mono">{t.extras.etiqueta}</span>
         <h2>{t.extras.titulo}</h2>
         {t.extras.grupos.map((g) => (
@@ -54,7 +55,7 @@ export default function Servicios({ t, lang }) {
             </ul>
           </div>
         ))}
-        <p className="extras-note">{t.extras.nota}</p>
+        <p className="extras-note">{t.extras.nota} <a href={ruta('precios', lang)} className="text-link">{t.extras.verPrecios}</a></p>
         <BotonChat mensaje={t.extras.mensajeChat} respuesta={t.extras.respuestaChat} className="btn btn-outline-light">{t.extras.boton}</BotonChat>
       </section>
 
