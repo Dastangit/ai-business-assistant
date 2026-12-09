@@ -2,9 +2,9 @@
 // Si cambias un precio aquí, revisa también public/llms.txt y el kit 360 (marca/servicios.json),
 // que no pueden importar este archivo.
 
-// México paga en pesos por SPEI: USD × 20 (decidido el 9-dic-2026; el DOF marcaba 19,74 el 7-dic)
-export const TIPO_CAMBIO = 20;
-export const mxn = (usd) => usd * TIPO_CAMBIO;
+// México paga en pesos por SPEI: USD × 19,7, redondeado a la decena (decidido el 9-dic-2026; el DOF marcaba 19,74 el 7-dic)
+export const TIPO_CAMBIO = 19.7;
+export const mxn = (usd) => Math.round((usd * TIPO_CAMBIO) / 10) * 10;
 export const pesos = (usd) => `$${mxn(usd).toLocaleString('en-US')}`;
 
 export const PRECIOS = {

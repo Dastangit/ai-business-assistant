@@ -17,10 +17,10 @@ const URL_ARTICULO = 'https://dastanxtech.com/blog/cuanto-cuesta-una-pagina-web'
 const DESCRIPCION = 'Cuánto cuesta hacer una página web en 2026 en México (pesos) y España (euros): lo que cobra el mercado, qué cambia el precio y nuestra tarifa de 100 USD.';
 
 const faq = [
-  { q: '¿Cuánto cuesta una página web para un negocio pequeño?', a: 'Depende de quién la haga y de lo que necesite. En DASTAN X-TECH, una web de una página cuesta 100 USD (1,900 MXN en México), precio cerrado, y está lista en menos de 48 horas. Si necesitas algo que no está incluido, como una tienda online, te lo decimos antes de empezar.' },
-  { q: '¿Cuánto cuesta hacer una página web en México?', a: 'Con nosotros, 1,900 MXN por transferencia SPEI. En el mercado, una web sencilla suele costar desde unos pocos miles de pesos, y una tienda online con plantilla puede ir de 18,000 a 40,000 MXN.' },
+  { q: '¿Cuánto cuesta una página web para un negocio pequeño?', a: 'Depende de quién la haga y de lo que necesite. En DASTAN X-TECH, una web de una página cuesta 100 USD (1,970 MXN en México), precio cerrado, y está lista en menos de 48 horas. Si necesitas algo que no está incluido, como una tienda online, te lo decimos antes de empezar.' },
+  { q: '¿Cuánto cuesta hacer una página web en México?', a: 'Con nosotros, 1,970 MXN por transferencia SPEI. En el mercado, una web sencilla suele costar desde unos pocos miles de pesos, y una tienda online con plantilla puede ir de 18,000 a 40,000 MXN.' },
   { q: '¿Cuánto cuesta una página web en España?', a: 'Con nosotros, 100 USD (menos de 100 € al cambio), pagados con PayPal o por transferencia. En el mercado español, un diseñador independiente suele cobrar entre 300 y 600 € por una web sencilla, y una web corporativa en WordPress ronda los 1.500 a 2.000 €.' },
-  { q: '¿Cuánto cuesta renovar la web que ya tengo?', a: 'Lo mismo que crearla: 100 USD. Si solo quieres arreglar lo más urgente, el Arreglo exprés cuesta 49 USD (950 MXN) y aplica en 48 horas las 5 correcciones más urgentes de tu diagnóstico SEO.' },
+  { q: '¿Cuánto cuesta renovar la web que ya tengo?', a: 'Lo mismo que crearla: 100 USD. Si solo quieres arreglar lo más urgente, el Arreglo exprés cuesta 49 USD (970 MXN) y aplica en 48 horas las 5 correcciones más urgentes de tu diagnóstico SEO.' },
   { q: '¿Cuánto tarda la web nueva?', a: 'Menos de 48 horas desde que nos das tu marca y tus contenidos: logo, textos, servicios y precios.' },
   { q: '¿Y si no tengo web?', a: 'Te la creamos desde cero por el mismo precio, 100 USD, incluso a partir de tu Instagram.' },
   { q: '¿Puedo saber qué le falta a mi web antes de pagar nada?', a: 'Sí. El diagnóstico SEO es gratis: te mandamos por WhatsApp un PDF con tu puntuación de 0 a 100 y las 5 correcciones más urgentes, explicadas sin jerga.' },
@@ -80,7 +80,7 @@ export default function BlogPost() {
         </div>
 
         <p className="art-entrada">
-          Una página web para un negocio pequeño puede costar desde unos cientos hasta varios miles de dólares: depende de quién la haga y de lo que necesite. En DASTAN X-TECH, crear o renovar la web de un negocio cuesta <strong>100 USD</strong> (<strong>1,900 MXN</strong> en México), precio cerrado, y está lista en <strong>menos de 48 horas</strong> desde que tenemos tu marca y tus contenidos. Abajo tienes lo que cobra el mercado en México y en España, para que compares.
+          Una página web para un negocio pequeño puede costar desde unos cientos hasta varios miles de dólares: depende de quién la haga y de lo que necesite. En DASTAN X-TECH, crear o renovar la web de un negocio cuesta <strong>100 USD</strong> (<strong>1,970 MXN</strong> en México), precio cerrado, y está lista en <strong>menos de 48 horas</strong> desde que tenemos tu marca y tus contenidos. Abajo tienes lo que cobra el mercado en México y en España, para que compares.
         </p>
 
         <AvisoServicio servicio="web" lang="es" />
@@ -98,7 +98,7 @@ export default function BlogPost() {
           En México, una web sencilla suele costar desde unos pocos miles de pesos, y una plataforma empresarial compleja puede llegar a cientos de miles. Una tienda online básica con plantilla se mueve, según GoDaddy, entre <strong>18,000 y 40,000 MXN</strong>, más el mantenimiento.
         </p>
         <p className="art-p">
-          Con nosotros, la web de tu negocio cuesta <strong>1,900 MXN</strong>, que pagas en pesos por transferencia SPEI. Si solo quieres arreglar lo más urgente de la web que ya tienes, el Arreglo exprés cuesta <strong>950 MXN</strong>.
+          Con nosotros, la web de tu negocio cuesta <strong>1,970 MXN</strong>, que pagas en pesos por transferencia SPEI. Si solo quieres arreglar lo más urgente de la web que ya tienes, el Arreglo exprés cuesta <strong>970 MXN</strong>.
         </p>
         <p className="art-fuente">
           Fuentes: <a href="https://www.godaddy.com/resources/latam/clientes/cuanto-cuesta-una-pagina-web-mexico" className="text-link" rel="noopener" target="_blank">GoDaddy, cuánto cuesta una página web en México</a> y <a href="https://blog.mercately.com/es/cuanto-cuesta-una-pagina-web-guia-de-precios-actualizada-year" className="text-link" rel="noopener" target="_blank">Mercately, guía de precios</a> (consultadas en noviembre de 2026).
@@ -126,8 +126,8 @@ export default function BlogPost() {
             </thead>
             <tbody>
               <tr><td>Diagnóstico SEO</td><td>Gratis</td><td>Tu puntuación de 0 a 100 y las 5 correcciones más urgentes de tu web, en un PDF por WhatsApp.</td></tr>
-              <tr><td>Arreglo exprés</td><td>49 USD (950 MXN)</td><td>Aplicamos esas 5 correcciones en 48 horas. Se descuenta si contratas el Diseño web en los 30 días siguientes.</td></tr>
-              <tr><td>Diseño web</td><td>100 USD (1,900 MXN)</td><td>Tu web de una página, creada desde cero o renovada, con tu marca real, adaptada al móvil, con el WhatsApp y el teléfono siempre visibles y lista para Google y la IA. En menos de 48 horas.</td></tr>
+              <tr><td>Arreglo exprés</td><td>49 USD (970 MXN)</td><td>Aplicamos esas 5 correcciones en 48 horas. Se descuenta si contratas el Diseño web en los 30 días siguientes.</td></tr>
+              <tr><td>Diseño web</td><td>100 USD (1,970 MXN)</td><td>Tu web de una página, creada desde cero o renovada, con tu marca real, adaptada al móvil, con el WhatsApp y el teléfono siempre visibles y lista para Google y la IA. En menos de 48 horas.</td></tr>
               <tr><td>Chat automático 24 h (opcional)</td><td>15 USD (300 MXN) al mes</td><td>Responde dudas a cualquier hora y guarda el nombre y el WhatsApp de quien pregunta.</td></tr>
               <tr><td>Mantenimiento web (opcional)</td><td>35 USD (690 MXN) al mes</td><td>Cada mes revisamos tu web en Search Console y PageSpeed, corregimos errores, hacemos pequeños cambios y te mandamos un informe. Sin permanencia.</td></tr>
             </tbody>
