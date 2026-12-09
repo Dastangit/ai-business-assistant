@@ -483,19 +483,21 @@ a.credencial { color: inherit; text-decoration: underline; text-underline-offset
 .extras-list strong { color: var(--ink); font-weight: 600; }
 .extras-note { color: var(--ink-2); font-size: 15px; line-height: 1.6; max-width: 820px; margin-bottom: 0.5rem; }
 
-/* /precios: una lista por grupo; nombre (enlace a su página) y una línea a la izquierda, precio a la derecha */
+/* /precios: una lista por grupo; nombre (enlace a su página) y una línea a la izquierda, precio a la derecha.
+   El precio en violeta (6,4:1 sobre crema) para que destaque sin ser otro negro en negrita; en móvil va
+   justo debajo del nombre, antes de la descripción, con los pesos debajo */
 .precios-grupo { max-width: 900px; margin: 0 auto; padding: 1.75rem 5% 0; }
 .precios-grupo h2 { font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-on-light); padding-bottom: 0.75rem; border-bottom: 1px solid var(--line-light); }
 .precios-lista { list-style: none; padding: 0; margin: 0; }
-.precios-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--line-light); }
-.precios-nombre { font-size: 1.0625rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+.precios-fila { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'nombre precio' 'texto precio'; align-items: baseline; column-gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line-light); }
+.precios-nombre { grid-area: nombre; justify-self: start; font-size: 1.0625rem; font-weight: 600; color: var(--ink); text-decoration: none; }
 .precios-nombre:hover { color: var(--brand-on-light); text-decoration: underline; text-underline-offset: 3px; }
-.precios-texto { color: var(--ink-2); font-size: 15px; line-height: 1.55; margin-top: 4px; max-width: 620px; }
-.precios-precio { flex-shrink: 0; text-align: right; font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: var(--ink); max-width: 230px; }
-.precios-mxn { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 400; color: var(--ink-2); }
+.precios-texto { grid-area: texto; color: var(--ink-2); font-size: 15px; line-height: 1.55; margin-top: 4px; max-width: 620px; }
+.precios-precio { grid-area: precio; text-align: right; font-family: var(--font-mono); font-size: 16px; font-weight: 600; color: #6D28D9; max-width: 230px; }
+.precios-mxn { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--ink-2); }
 @media (max-width: 640px) {
-  .precios-fila { flex-direction: column; gap: 0.35rem; }
-  .precios-precio { text-align: left; max-width: none; }
+  .precios-fila { grid-template-columns: 1fr; grid-template-areas: 'nombre' 'precio' 'texto'; }
+  .precios-precio { text-align: left; max-width: none; margin-top: 2px; font-size: 17px; }
 }
 
 /* Página de AEO: las razones en tarjetas claras con borde (2 columnas si caben, 1 en móvil) y la frase final destacada */
