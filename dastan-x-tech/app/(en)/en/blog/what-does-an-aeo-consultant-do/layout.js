@@ -2,8 +2,9 @@ import MigasJsonLd from '@/components/MigasJsonLd';
 import { alternates } from '@/lib/i18n';
 
 export const metadata = {
-  // Under 70 characters so it isn't cut off in search results
-  title: 'What does an AEO consultant do? A real example | DASTAN X-TECH',
+  // Under 60 characters. Starts with «AEO Consultant»: Google shows this article for that search (GSC 9-dec-2026:
+  // 59 impressions, position 61) and the US first page is «AEO Consultant – [name]» pages.
+  title: 'AEO Consultant: What We Do, Real Example | DASTAN X-TECH',
   description: 'What an AEO consultant checks so ChatGPT, Gemini and Perplexity recommend your business, using our own website: level 5 on Cloudflare’s Is It Agent Ready.',
   alternates: alternates('blogConsultorAeo', 'en'),
 };

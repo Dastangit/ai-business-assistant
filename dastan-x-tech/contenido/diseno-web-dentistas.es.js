@@ -1,13 +1,14 @@
 // Textos de /servicios/diseno-web/clinicas-dentales (español). Mismo diseño que /servicios/diseno-web (components/paginas/DisenoWeb.jsx).
 // Si cambias algo aquí, cambia lo mismo en diseno-web-dentistas.en.js.
 // Mapa de palabras clave (26-nov-2026): «diseño web para clínicas dentales» (ES 50); la frase fuerte es la inglesa.
+// 9-dic-2026: «México» en title y H1 solo en español, a propósito (experimento; ver xtech-crecimiento/experimentos.md).
 // Solo datos: nada de funciones (se pasan de servidor a cliente).
 const t = {
   metadata: {
-    title: 'Diseño web para clínicas dentales y dentistas | DASTAN X-TECH',
+    title: 'Diseño web para clínicas dentales en México | DASTAN X-TECH',
     description: 'Diseño web para clínicas dentales: tus tratamientos explicados, citas por WhatsApp o teléfono a un toque y una web que Google y la IA entienden.',
     keywords: ['Diseño web para clínicas dentales', 'Diseño web para dentistas', 'Página web para clínica dental', 'Web para dentistas', 'Diseño web para pymes'],
-    ogTitle: 'Diseño web para clínicas dentales y dentistas | DASTAN X-TECH',
+    ogTitle: 'Diseño web para clínicas dentales en México | DASTAN X-TECH',
     ogDescription: 'Webs para dentistas y clínicas dentales: tratamientos, equipo y reseñas en una web rápida, con la cita a un toque.',
   },
   servicioJsonLd: {
@@ -18,7 +19,7 @@ const t = {
   },
   hero: {
     etiqueta: 'Servicio · Diseño web para clínicas dentales',
-    titulo: <>Diseño web para clínicas dentales, con la <span className="accent-light">cita</span> a un toque.</>,
+    titulo: <>Diseño web para clínicas dentales en México, con la <span className="accent-light">cita</span> a un toque.</>,
     texto: 'Los pacientes comparan clínicas dentales en el móvil antes de llamar. Hacemos la web de tu clínica con tus tratamientos explicados, tu equipo y tus reseñas, y el WhatsApp o el teléfono a un toque para pedir cita.',
     mensajeChat: 'Quiero información sobre una web para mi clínica dental',
     boton: 'Consultar la web de mi clínica',

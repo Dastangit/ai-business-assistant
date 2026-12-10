@@ -16,7 +16,7 @@ const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   inLanguage: 'en',
-  headline: 'What does an AEO consultant do?',
+  headline: 'AEO consultant: what we do, with a real example',
   author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
   publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' },
   datePublished: '2026-10-29',
@@ -46,7 +46,7 @@ export default function BlogPost() {
           Practical guide · October 29, 2026
         </p>
         <h1 className="art-h1">
-          What does an AEO consultant do?
+          AEO consultant: what we do, with a real example
         </h1>
         <div className="byline">
           <div className="byline-avatar" aria-hidden="true">AT</div>
