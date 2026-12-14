@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>Interactive Data Center · Prototipo</title>
+<meta name="description" content="Prototipo para propuesta: un data center interactivo con áreas seleccionables y los servicios BIM/VDC de cada una. Contenido de ejemplo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Prototipo para la propuesta a Built Better Studios (dic-2026). Página oculta (noindex), sin dependencias:
+   el plano isométrico se dibuja en SVG con el script del final. Diseño original, no copia de ningún sitio. */
+:root {
+  --bg: #080C13;
+  --panel: #0F1622;
+  --panel2: #141E2C;
+  --line: #1C2838;
+  --line2: #2A3A50;
+  --text: #E7EDF5;
+  --muted: #93A1B5;
+  --faint: #7A8AA0;
+  --amber: #F5A524;
+  --cyan: #38BDF8;
+  --red: #F25F5C;
+  --green: #34D399;
+  --lilac: #A5B4FC;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 'IBM Plex Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+.proto { background: repeating-linear-gradient(135deg, #F5A524 0 14px, #E8961A 14px 28px); color: #17110A; font: 600 12px/1.3 'IBM Plex Mono', monospace; text-align: center; padding: 7px 16px; letter-spacing: .06em; }
+
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+.marca { display: flex; align-items: center; gap: 12px; }
+.marca b { display: block; font: 700 15px/1 'Space Grotesk', sans-serif; letter-spacing: .16em; }
+.marca small { display: block; margin-top: 5px; font: 500 10.5px/1 'IBM Plex Mono', monospace; color: var(--faint); letter-spacing: .04em; }
+.idioma { display: flex; border: 1px solid var(--line2); border-radius: 999px; padding: 3px; }
+.idioma button { background: none; border: 0; color: var(--muted); font: 600 12.5px/1 'IBM Plex Mono', monospace; padding: 8px 13px; border-radius: 999px; cursor: pointer; }
+.idioma button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: end; padding-top: 16px; }
+.kicker { font: 600 12px/1.2 'IBM Plex Mono', monospace; color: var(--amber); letter-spacing: .14em; text-transform: uppercase; }
+h1 { font: 700 clamp(34px, 4.6vw, 56px)/1.0 'Space Grotesk', sans-serif; letter-spacing: -.025em; margin: 14px 0 0; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0 0 18px; max-width: 48ch; font-size: 17px; }
+.cifras { display: grid; grid-template-columns: repeat(3, auto); gap: 8px 28px; justify-content: start; margin: 0; }
+.cifras div { border-left: 2px solid var(--line2); padding-left: 12px; }
+.cifras dt { font: 600 22px/1.1 'Space Grotesk', sans-serif; }
+.cifras dd { margin: 3px 0 0; color: var(--faint); font: 500 11.5px/1.3 'IBM Plex Mono', monospace; }
+
+.explorador { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 20px; align-items: start; margin-top: 28px; }
+.escenario { position: relative; background: radial-gradient(120% 90% at 50% 40%, #0F1826 0%, #0A0F17 70%); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.escenario::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 28px 28px; opacity: .35; mask-image: radial-gradient(80% 70% at 50% 50%, #000 30%, transparent 100%); pointer-events: none; }
+.barra { position: relative; display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(10, 15, 23, .6); }
+.grupo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.grupo > span { font: 600 10.5px/1 'IBM Plex Mono', monospace; color: var(--faint); text-transform: uppercase; letter-spacing: .12em; margin-right: 4px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; background: var(--panel2); border: 1px solid var(--line2); color: var(--muted); font: 500 13px/1 'IBM Plex Sans', sans-serif; padding: 7px 11px; border-radius: 999px; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--muted)); flex: none; }
+.chip:hover { color: var(--text); }
+.chip[aria-pressed="true"] { color: var(--text); border-color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, #fff) 16%, var(--panel2)); }
+.capa i { border-radius: 2px; width: 14px; height: 3px; }
+/* Enfriamiento: impulsión (cian) y retorno (magenta), distinto del ámbar de la energía */
+.capa[data-capa="frio"] i { background: linear-gradient(90deg, #63D0FF 50%, #E879F9 50%); }
+
+#plano { position: relative; display: block; width: 100%; height: auto; touch-action: manipulation; }
+#escena polygon, #escena path, #escena ellipse { stroke-width: .6; stroke-linejoin: round; }
+#escena .z { cursor: pointer; transition: opacity .3s, filter .3s; }
+#escena .deco { pointer-events: none; }
+#plano[data-sel] #escena .z:not(.on) { opacity: .38; }
+#escena .z.on { filter: brightness(1.45) saturate(1.2); opacity: 1; }
+#escena .z.hov { filter: brightness(1.3); }
+#escena .z.off { opacity: .14 !important; filter: grayscale(1); }
+.tubo-inc { transition: transform .9s cubic-bezier(.3, .7, .2, 1); }
+#plano.resuelto .tubo-inc { transform: translateY(-15px); }
+
+.flujos { pointer-events: none; }
+.flujo { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 9; animation: fluir 1s linear infinite; }
+.flujo-base { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .16; }
+.energia { stroke: #FFC54D; }
+.frio { stroke: #63D0FF; }
+.retorno { stroke: #E879F9; }
+@keyframes fluir { to { stroke-dashoffset: -11; } }
+#plano:not(.ver-energia) #flujo-energia, #plano:not(.ver-frio) #flujo-frio, #plano:not(.ver-choques) #choques { display: none; }
+
+#choques { pointer-events: none; }
+.choque .anillo { fill: none; stroke: var(--red); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulso 1.4s ease-out infinite; }
+.choque .punto { fill: var(--red); transition: fill .4s; }
+.choque .ok { opacity: 0; transition: opacity .4s; }
+.choque.resuelta .anillo { display: none; }
+.choque.resuelta .punto { fill: var(--green); }
+.choque.resuelta .ok { opacity: 1; }
+.choque.resuelta .ex { opacity: 0; }
+@keyframes pulso { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+
+.pin { cursor: pointer; outline: none; }
+.pin circle { fill: #0D1420; stroke: var(--c); stroke-width: 2; transition: fill .2s; }
+.pin line { stroke: var(--c); stroke-width: 1.5; opacity: .7; }
+.pin text { fill: var(--text); font: 600 12px 'IBM Plex Mono', monospace; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.pin:hover circle, .pin.hov circle { fill: color-mix(in srgb, var(--c) 35%, #0D1420); }
+.pin.on circle { fill: var(--c); }
+.pin.on text { fill: #0A0E14; }
+.pin:focus-visible circle { stroke: #fff; stroke-width: 3; }
+.pin.off { opacity: .25; }
+
+.pista { position: absolute; right: 14px; bottom: 12px; font: 500 11.5px/1.3 'IBM Plex Mono', monospace; color: var(--faint); pointer-events: none; }
+.tip { position: absolute; pointer-events: none; background: #F2F5F9; color: #0B1220; font: 600 12.5px/1.2 'IBM Plex Sans', sans-serif; padding: 6px 9px; border-radius: 7px; white-space: nowrap; transform: translate(-50%, calc(-100% - 14px)); opacity: 0; transition: opacity .15s; }
+.tip.ver { opacity: 1; }
+.tarjeta-choques { position: absolute; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 14px; max-width: calc(100% - 28px); background: rgba(12, 18, 28, .94); border: 1px solid var(--line2); border-radius: 12px; padding: 11px 12px 11px 14px; backdrop-filter: blur(6px); }
+.tarjeta-choques b { display: block; font: 600 14px/1.25 'IBM Plex Sans', sans-serif; }
+.tarjeta-choques span { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.35; margin-top: 2px; }
+.tarjeta-choques .estado { width: 10px; height: 10px; border-radius: 50%; background: var(--red); flex: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 25%, transparent); }
+.tarjeta-choques.ok .estado { background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 25%, transparent); }
+.boton { background: var(--text); color: var(--bg); border: 0; border-radius: 9px; padding: 9px 14px; font: 600 13px/1 'IBM Plex Sans', sans-serif; cursor: pointer; flex: none; }
+.boton:disabled { opacity: .5; cursor: default; }
+
+.panel { position: sticky; top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 18px; }
+.panel h2 { font: 600 24px/1.15 'Space Grotesk', sans-serif; letter-spacing: -.01em; margin: 10px 0 10px; }
+.panel .intro { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 11px 4px; font: 500 15px/1.3 'IBM Plex Sans', sans-serif; cursor: pointer; transition: background .2s; border-radius: 0; }
+.lista button:hover, .lista button.hov { background: var(--panel2); }
+.lista button.off { opacity: .4; }
+.lista small { display: block; color: var(--faint); font: 500 11px/1.3 'IBM Plex Mono', monospace; margin-top: 2px; }
+.num { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--c); display: grid; place-items: center; font: 600 12px/1 'IBM Plex Mono', monospace; }
+.cab { display: flex; align-items: center; gap: 10px; }
+.cab .num { background: var(--c); color: #0A0E14; }
+.etq { display: flex; flex-wrap: wrap; gap: 6px; }
+.etq span { font: 600 10.5px/1 'IBM Plex Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); padding: 5px 7px; border-radius: 5px; }
+.desc { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+.panel h3 { font: 600 10.5px/1 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 18px 0 9px; }
+.servicios { list-style: none; margin: 0; padding: 0; }
+.servicios li { position: relative; padding: 0 0 7px 18px; font-size: 14.5px; line-height: 1.45; }
+.servicios li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 7px; height: 7px; background: var(--c); transform: rotate(45deg); }
+.entregables { display: flex; flex-wrap: wrap; gap: 6px; }
+.entregables span { background: var(--panel2); border: 1px solid var(--line2); border-radius: 6px; padding: 5px 9px; font-size: 13px; }
+.dato { background: var(--panel2); border-left: 3px solid var(--c); border-radius: 0 8px 8px 0; padding: 10px 12px; font: 500 13px/1.4 'IBM Plex Mono', monospace; }
+.herr { font: 500 12.5px/1.6 'IBM Plex Mono', monospace; color: var(--muted); }
+.nota { color: var(--faint); font-size: 12.5px; margin: 16px 0 0; }
+.nav { display: flex; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.nav button { flex: 1; background: var(--panel2); border: 1px solid var(--line2); border-radius: 9px; padding: 9px 8px; font: 500 13px/1 'IBM Plex Sans', sans-serif; cursor: pointer; }
+.nav button:hover { border-color: var(--muted); }
+.nav .todas { flex: 1.3; }
+
+.acerca { margin-top: 72px; }
+.acerca h2 { font: 600 28px/1.15 'Space Grotesk', sans-serif; margin: 10px 0 22px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.card b { display: block; font: 600 16px/1.3 'Space Grotesk', sans-serif; margin-bottom: 6px; }
+.card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 22px; padding-bottom: 36px; color: var(--faint); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+footer a { color: var(--muted); }
+
+@media (max-width: 1060px) {
+  .explorador { grid-template-columns: minmax(0, 1fr); }
+  .panel { position: static; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  .top { padding-top: 14px; padding-bottom: 14px; }
+  .marca small { display: none; }
+  .hero { padding-top: 12px; }
+  .lead { font-size: 16px; }
+  .cifras { gap: 8px 16px; }
+  .cifras dt { font-size: 19px; }
+  .explorador { margin-top: 26px; }
+  .escenario { border-radius: 14px; }
+  /* Cada grupo de chips en una sola fila deslizable, para que la barra no ocupe más que el plano */
+  .barra { flex-direction: column; flex-wrap: nowrap; padding: 10px 0; gap: 8px; }
+  .grupo { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 0 12px; mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  .grupo::-webkit-scrollbar { display: none; }
+  .grupo > * { flex: none; }
+  /* Las capas son solo tres y la de interferencias es la demostración clave: siempre a la vista */
+  #capas { flex-wrap: wrap; overflow: visible; mask-image: none; }
+  .chip { font-size: 12.5px; padding: 7px 10px; }
+  .pista { display: none; }
+  .tarjeta-choques { position: relative; left: auto; bottom: auto; margin: 0 10px 10px; max-width: none; }
+  .panel { padding: 18px 16px 14px; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .acerca { margin-top: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flujo { animation: none; stroke-dasharray: none; }
+  .choque .anillo { animation: none; }
+  .tubo-inc, #escena .z { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="proto" data-t="proto"></div>
+
+<header class="wrap top">
+  <div class="marca">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3 29 10v14L17 31 5 24V10z" fill="none" stroke="#F5A524" stroke-width="2"/><path d="M17 17 29 10M17 17v14M17 17 5 10" stroke="#F5A524" stroke-width="2" opacity=".55"/></svg>
+    <div><b>BUILT BETTER STUDIOS</b><small data-t="provisional"></small></div>
+  </div>
+  <div class="idioma" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" aria-pressed="true">ES</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<section class="wrap hero">
+  <div>
+    <div class="kicker" data-t="kicker"></div>
+    <h1 data-t="h1"></h1>
+  </div>
+  <div>
+    <p class="lead" data-t="lead"></p>
+    <dl class="cifras" id="cifras"></dl>
+  </div>
+</section>
+
+<main class="wrap explorador">
+  <div class="escenario" id="escenario">
+    <div class="barra">
+      <div class="grupo" id="filtros"></div>
+      <div class="grupo" id="capas"></div>
+    </div>
+    <svg id="plano" class="ver-energia" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="plano-tit">
+      <title id="plano-tit"></title>
+      <defs>
+        <filter id="brillo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <linearGradient id="cil-tanque" x1="0" x2="1"><stop offset="0" stop-color="#5A2329"/><stop offset=".45" stop-color="#A84A53"/><stop offset="1" stop-color="#4A1D22"/></linearGradient>
+      </defs>
+      <g id="todo">
+        <g id="escena"></g>
+        <g id="flujo-energia" class="flujos" filter="url(#brillo)"></g>
+        <g id="flujo-frio" class="flujos" filter="url(#brillo)"></g>
+        <g id="choques"></g>
+        <g id="pines"></g>
+      </g>
+    </svg>
+    <div class="tarjeta-choques" id="tarjeta-choques" hidden>
+      <i class="estado"></i>
+      <div><b id="choques-tit"></b><span id="choques-sub"></span></div>
+      <button type="button" class="boton" id="choques-btn"></button>
+    </div>
+    <div class="pista" id="pista"></div>
+    <div class="tip" id="tip" aria-hidden="true"></div>
+  </div>
+
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+
+<section class="wrap acerca">
+  <div class="kicker" data-t="acercaKicker"></div>
+  <h2 data-t="acercaTit"></h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<footer class="wrap">
+  <span data-t="pie"></span>
+  <a href="https://dastanxtech.com" rel="noopener">dastanxtech.com</a>
+</footer>
+
+<script>
+(() => {
+  // ---------- Textos (ES / EN) ----------
+  const T = {
+    es: {
+      titulo: 'Interactive Data Center · Prototipo',
+      proto: 'PROTOTIPO PARA PROPUESTA · CONTENIDO DE EJEMPLO',
+      provisional: 'Identidad provisional',
+      kicker: 'Data Centers · BIM / VDC',
+      h1: 'Infraestructura crítica, coordinada antes de construirse.',
+      lead: 'Recorre un data center área por área: qué modelamos en cada una, qué entregamos y con qué herramientas. Todos los sistemas, coordinados en un solo modelo antes de llegar a obra.',
+      cifras: [['8', 'áreas del campus'], ['5', 'disciplinas'], ['LOD 400', 'listo para fabricar']],
+      plano: 'Plano isométrico interactivo de un data center',
+      disciplina: 'Disciplina', capas: 'Capas',
+      disc: { todas: 'Todas', e: 'Eléctrica', m: 'Mecánica', f: 'Contra incendios', a: 'Arquitectura', p: 'Prefabricación' },
+      capa: { energia: 'Ruta de energía', frio: 'Enfriamiento', choques: 'Interferencias' },
+      pista: 'Haz clic en un área o en un número', pistaTactil: 'Toca un área o un número',
+      panelKicker: 'Explorador', panelTit: 'Áreas del data center',
+      panelIntro: 'Cada área muestra los servicios BIM/VDC que se aplican en ella. Elige una en el plano o en la lista.',
+      servicios: 'Servicios BIM / VDC', entregables: 'Entregables', dato: 'Dato de ejemplo', herramientas: 'Herramientas',
+      ant: '← Anterior', sig: 'Siguiente →', todas: 'Todas las áreas',
+      nota: 'En el sitio final, cada área enlaza a sus proyectos del portafolio.',
+      choques: n => n === 1 ? '1 interferencia detectada' : `${n} interferencias detectadas`,
+      choquesSub: 'Tubería de preacción contra busway · revisión en Navisworks',
+      coordinado: 'Modelo coordinado: 0 interferencias',
+      coordinadoSub: 'La tubería pasa por encima del busway antes de llegar a obra',
+      resolver: 'Resolver', repetir: 'Repetir',
+      acercaKicker: 'Para Built Better Studios', acercaTit: 'Sobre este prototipo',
+      cards: [
+        ['Diseño original', 'Dibujado desde cero en SVG para este proyecto: no es una plantilla ni una copia de otro sitio. Los colores y el logotipo definitivos serán los de Built Better Studios.'],
+        ['Editable desde WordPress', 'Los textos, servicios y enlaces de cada área se editan desde el panel, en inglés y en español, sin tocar código. Se integra como un bloque del sitio corporativo.'],
+        ['Ligero y accesible', 'Sin librerías 3D ni plugins: el plano y su código pesan menos de 20 KB. Funciona con teclado y en móvil, y respeta la opción de reducir animaciones.'],
+        ['Siguiente paso', 'Con los planos o modelos del Built Better Data Center, el dibujo se adapta a su master plan real.'],
+      ],
+      pie: 'Prototipo para propuesta, con contenido y cifras de ejemplo. Elaborado por DASTAN X-TECH para Built Better Studios LLC, diciembre de 2026.',
+    },
+    en: {
+      titulo: 'Interactive Data Center · Prototype',
+      proto: 'PROPOSAL PROTOTYPE · SAMPLE CONTENT',
+      provisional: 'Placeholder branding',
+      kicker: 'Data Centers · BIM / VDC',
+      h1: 'Critical infrastructure, coordinated before it’s built.',
+      lead: 'Explore a data center area by area: what we model in each one, what we deliver and which tools we use. Every system coordinated in a single model before it reaches the field.',
+      cifras: [['8', 'campus areas'], ['5', 'disciplines'], ['LOD 400', 'fabrication-ready']],
+      plano: 'Interactive isometric drawing of a data center',
+      disciplina: 'Discipline', capas: 'Layers',
+      disc: { todas: 'All', e: 'Electrical', m: 'Mechanical', f: 'Fire protection', a: 'Architecture', p: 'Prefabrication' },
+      capa: { energia: 'Power path', frio: 'Cooling', choques: 'Clashes' },
+      pista: 'Click an area or a number', pistaTactil: 'Tap an area or a number',
+      panelKicker: 'Explorer', panelTit: 'Data center areas',
+      panelIntro: 'Each area shows the BIM/VDC services we apply to it. Pick one on the drawing or from the list.',
+      servicios: 'BIM / VDC services', entregables: 'Deliverables', dato: 'Sample figure', herramientas: 'Tools',
+      ant: '← Previous', sig: 'Next →', todas: 'All areas',
+      nota: 'On the final site, each area links to its portfolio projects.',
+      choques: n => n === 1 ? '1 clash detected' : `${n} clashes detected`,
+      choquesSub: 'Pre-action pipe vs. busway · Navisworks review',
+      coordinado: 'Coordinated model: 0 clashes',
+      coordinadoSub: 'The pipe is rerouted above the busway before it reaches the field',
+      resolver: 'Resolve', repetir: 'Replay',
+      acercaKicker: 'For Built Better Studios', acercaTit: 'About this prototype',
+      cards: [
+        ['Original design', 'Drawn from scratch in SVG for this project: not a template or a copy of another site. Final colors and logo will follow Built Better Studios’ brand.'],
+        ['Editable in WordPress', 'The text, services and links for each area are edited from the dashboard, in English and Spanish, with no code. It ships as a block of the corporate site.'],
+        ['Lightweight & accessible', 'No 3D libraries or plugins: the drawing and its code weigh under 20 KB. It works with a keyboard and on mobile, and honors reduced-motion settings.'],
+        ['Next step', 'With the plans or models of the Built Better Data Center, the drawing adapts to its real master plan.'],
+      ],
+      pie: 'Proposal prototype with sample content and figures. Built by DASTAN X-TECH for Built Better Studios LLC, December 2026.',
+    },
+  };
+
+  const COLOR = { e: '#F5A524', m: '#38BDF8', f: '#F25F5C', a: '#A5B4FC', p: '#34D399' };
+
+  // Áreas, en el orden en que llega la energía
+  const ZONAS = [
+    { id: 'sub', disc: ['e'], pin: [7.5, 6.5, 5.4], herr: 'Revit · AutoCAD · Navisworks · ACC',
+      es: { t: 'Subestación y media tensión', d: 'La acometida de la compañía eléctrica: transformadores, celdas de media tensión y bancos de ductos, modelados con sus distancias de seguridad.', s: ['Modelado BIM de transformadores, celdas y bancos de ductos', 'Unifilares coordinados con el modelo 3D', 'Rutas de media tensión y registros', 'Cuantificación de materiales para compras'], e: ['LOD 350', 'Planos de taller', 'Cuantificación'], x: '2 × 34.5 kV / 4.16 kV · redundancia 2N' },
+      en: { t: 'Substation & medium voltage', d: 'The utility service entrance: transformers, medium-voltage switchgear and duct banks, modeled with their required clearances.', s: ['BIM modeling of transformers, switchgear and duct banks', 'Single-line diagrams coordinated with the 3D model', 'Medium-voltage routing and manholes', 'Material takeoffs for procurement'], e: ['LOD 350', 'Shop drawings', 'Quantity takeoff'], x: '2 × 34.5 kV / 4.16 kV · 2N redundancy' } },
+    { id: 'gen', disc: ['e', 'm'], pin: [52.5, 17.5, 6.6], herr: 'Revit · Navisworks · AutoCAD MEP',
+      es: { t: 'Patio de generadores', d: 'Generadores de respaldo en contenedor con tanques de combustible, escapes y accesos de mantenimiento, coordinados con estructura y canalizaciones.', s: ['Modelado de generadores, tanques y líneas de combustible', 'Coordinación de escapes, silenciadores y soportes', 'Rutas de cable hacia los tableros de transferencia', 'Espacios para mantenimiento y reemplazo de equipos'], e: ['LOD 400', 'Coordinación 3D', 'Planos de taller'], x: '6 × 3 MW · configuración N+1' },
+      en: { t: 'Generator yard', d: 'Containerized backup generators with fuel tanks, exhaust and maintenance access, coordinated with structure and raceways.', s: ['Generator, tank and fuel line modeling', 'Exhaust, silencer and support coordination', 'Cable routing to transfer switchgear', 'Clearances for maintenance and equipment replacement'], e: ['LOD 400', '3D coordination', 'Shop drawings'], x: '6 × 3 MW · N+1 configuration' } },
+    { id: 'ele', disc: ['e'], pin: [31, 12.6, 4.8], herr: 'Revit · Navisworks · AutoCAD MEP · ACC',
+      es: { t: 'Salas eléctricas, UPS y baterías', d: 'El corazón de la continuidad: tableros de distribución, sistemas UPS y bancos de baterías con los espacios de trabajo que exige la norma.', s: ['Distribución de tableros, UPS y PDU', 'Espacios de trabajo y accesos según NEC', 'Canalizaciones y bandejas coordinadas con la estructura', 'Modelos para prefabricar tableros y soportes'], e: ['LOD 400', 'Modelo federado', 'Planos de instalación'], x: 'UPS 4 × 1.5 MW · 5 min de autonomía' },
+      en: { t: 'Electrical rooms, UPS & batteries', d: 'The heart of uptime: distribution switchboards, UPS systems and battery strings with code-required working clearances.', s: ['Switchboard, UPS and PDU layouts', 'Working clearances and access per NEC', 'Raceways and cable trays coordinated with structure', 'Models for prefabricated switchboards and supports'], e: ['LOD 400', 'Federated model', 'Installation drawings'], x: 'UPS 4 × 1.5 MW · 5 min runtime' } },
+    { id: 'bus', disc: ['e'], pin: [29, 20.2, 7.4], herr: 'Revit · Navisworks · Autodesk Fabrication',
+      es: { t: 'Busway y bandejas de cable', d: 'La energía llega a cada rack desde arriba: ducto de barras, derivaciones y bandejas modelados al detalle para fabricar e instalar sin sorpresas.', s: ['Busway con derivaciones (tap-offs) por rack', 'Bandejas de potencia y de datos en niveles separados', 'Soportes y anclajes coordinados con la estructura', 'Planos de instalación por tramo'], e: ['LOD 400', 'Spools de fabricación', 'Lista de materiales'], x: 'Busway de 800 A por fila · 2 niveles de bandeja' },
+      en: { t: 'Busway & cable tray', d: 'Power reaches every rack from overhead: busway, tap-offs and cable trays modeled in detail for clash-free fabrication and installation.', s: ['Busway with tap-offs at every rack', 'Power and data trays on separate levels', 'Hangers and anchors coordinated with structure', 'Installation drawings by section'], e: ['LOD 400', 'Fabrication spools', 'Bill of materials'], x: '800 A busway per row · 2 tray levels' } },
+    { id: 'hall', disc: ['a', 'e', 'm'], pin: [37, 31.5, 5.6], herr: 'Revit · Navisworks · ACC · Dynamo',
+      es: { t: 'Data halls (salas de servidores)', d: 'El espacio blanco: filas de racks, contención de pasillo caliente y todos los sistemas que lo alimentan, reunidos en un solo modelo federado.', s: ['Layout de racks y contención de pasillos', 'Modelo federado de arquitectura, estructura y MEP', 'Coordinación multidisciplinaria y detección de interferencias', 'Gemelo digital para la operación (opcional)'], e: ['Modelo federado', 'Informes de interferencias', 'LOD 300–400'], x: '126 racks · 8 MW de TI · contención de pasillo caliente' },
+      en: { t: 'Data halls (white space)', d: 'The white space: rack rows, hot-aisle containment and every system that feeds them, brought together in a single federated model.', s: ['Rack layouts and aisle containment', 'Federated architecture, structure and MEP model', 'Multidiscipline coordination and clash detection', 'Digital twin for operations (optional)'], e: ['Federated model', 'Clash reports', 'LOD 300–400'], x: '126 racks · 8 MW IT load · hot-aisle containment' } },
+    { id: 'fri', disc: ['m'], pin: [5.5, 28.5, 5.2], herr: 'Revit · Navisworks · Autodesk Fabrication',
+      es: { t: 'Planta de enfriamiento', d: 'Chillers, bombas y circuitos de agua helada que retiran el calor de las salas: el sistema con más interferencias posibles del edificio.', s: ['Tubería de agua helada, de impulsión y de retorno', 'Coordinación de chillers, bombas y unidades CRAH', 'Pendientes, soportes y accesos de mantenimiento', 'Spools de tubería para prefabricación'], e: ['LOD 400', 'Spools de tubería', 'Coordinación 3D'], x: '4 chillers × 1,500 TR · N+1' },
+      en: { t: 'Cooling plant', d: 'Chillers, pumps and chilled-water loops that pull heat out of the halls: the system with the most potential clashes in the building.', s: ['Chilled-water supply and return piping', 'Chiller, pump and CRAH coordination', 'Slopes, hangers and maintenance access', 'Pipe spools for prefabrication'], e: ['LOD 400', 'Pipe spools', '3D coordination'], x: '4 chillers × 1,500 tons · N+1' } },
+    { id: 'inc', disc: ['f'], pin: [55, 39.5, 8.6], herr: 'Revit · Navisworks · ACC',
+      es: { t: 'Protección contra incendios', d: 'Cuarto de bombas, tanque de reserva y sistemas de preacción que protegen los equipos sin arriesgarlos con descargas accidentales.', s: ['Modelado de preacción y rociadores', 'Cuarto de bombas y tanque de reserva', 'Coordinación con busway, bandejas y tubería', 'Planos de taller para el contratista'], e: ['LOD 350', 'Planos de taller', 'Coordinación 3D'], x: 'Preacción de doble interbloqueo · NFPA 13' },
+      en: { t: 'Fire protection', d: 'Fire pump room, water storage tank and pre-action systems that protect equipment without risking accidental discharge.', s: ['Pre-action and sprinkler modeling', 'Fire pump room and storage tank', 'Coordination with busway, trays and piping', 'Shop drawings for the contractor'], e: ['LOD 350', 'Shop drawings', '3D coordination'], x: 'Double-interlock pre-action · NFPA 13' } },
+    { id: 'pre', disc: ['p', 'e'], pin: [24.5, 3.5, 6.4], herr: 'Revit · Navisworks · Dynamo · ACC',
+      es: { t: 'Prefabricación modular', d: 'Salas eléctricas en contenedor (e-house), skids y módulos que se fabrican en taller mientras avanza la obra.', s: ['Modelos de fabricación LOD 400', 'Despiece y listas de materiales por módulo', 'Secuencias de transporte e izaje', 'Control de interfaces entre módulo y sitio'], e: ['LOD 400', 'Planos de fabricación', 'Secuencia de montaje'], x: '2 e-houses fabricados en paralelo con la obra' },
+      en: { t: 'Modular prefabrication', d: 'Containerized electrical rooms (e-houses), skids and modules built in the shop while site work moves ahead.', s: ['LOD 400 fabrication models', 'Module breakdowns and bills of materials', 'Shipping and rigging sequences', 'Module-to-site interface control'], e: ['LOD 400', 'Fabrication drawings', 'Assembly sequence'], x: '2 e-houses built in parallel with site work' } },
+  ];
+  const Z = Object.fromEntries(ZONAS.map((z, i) => [z.id, { ...z, n: i + 1, color: COLOR[z.disc[0]] }]));
+
+  // ---------- Proyección isométrica ----------
+  const U = 10.5, CX = 0.8660254;
+  const P = (x, y, z) => [(x - y) * U * CX, (x + y) * U * 0.5 - z * U];
+  const f1 = n => Math.round(n * 10) / 10;
+  const pts = a => a.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ');
+  const ln = (a, b) => `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"/>`;
+  const poly = (a, fill, extra = '') => `<polygon points="${pts(a)}" fill="${fill}"${extra}/>`;
+  function tono(hex, k) {
+    const n = parseInt(hex.slice(1), 16);
+    const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k));
+    return `rgb(${c})`;
+  }
+  // Caras visibles de una caja (el observador mira desde +x, +y, arriba)
+  const caraY = (x0, x1, y, z0, z1) => [P(x0, y, z0), P(x1, y, z0), P(x1, y, z1), P(x0, y, z1)];
+  const caraX = (x, y0, y1, z0, z1) => [P(x, y0, z0), P(x, y1, z0), P(x, y1, z1), P(x, y0, z1)];
+
+  const items = [];
+  const add = (zona, capa, prof, svg, cls = '') => items.push({ zona, capa, prof, svg, cls });
+  function caja(zona, x, y, z, w, d, h, col, o = {}) {
+    const op = o.op != null ? ` fill-opacity="${o.op}"` : '';
+    const sup = [P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)];
+    let s = `<g stroke="${tono(col, .5)}"${o.op != null ? ' stroke-opacity=".6"' : ''}>` +
+      poly(caraY(x, x + w, y + d, z, z + h), tono(col, .62), op) +
+      poly(caraX(x + w, y, y + d, z, z + h), tono(col, .8), op) +
+      poly(sup, tono(col, o.top || 1.15), op) + '</g>' + (o.extra || '');
+    const prof = o.prof ?? (x + w / 2 + y + d / 2 + z * 0.05);
+    add(zona, o.capa ?? 1, prof, s, o.cls);
+    return prof;
+  }
+  function cilindro(zona, cx, cy, z, h, r, col, grad, prof) {
+    const [bx, by] = P(cx, cy, z), ty = P(cx, cy, z + h)[1], rx = 1.2247 * r * U, ry = 0.7071 * r * U;
+    const s = `<g stroke="${tono(col, .5)}"><path d="M${f1(bx - rx)},${f1(ty)}L${f1(bx - rx)},${f1(by)}A${f1(rx)},${f1(ry)} 0 0 0 ${f1(bx + rx)},${f1(by)}L${f1(bx + rx)},${f1(ty)}Z" fill="url(#${grad})"/>` +
+      `<ellipse cx="${f1(bx)}" cy="${f1(ty)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${tono(col, 1.2)}"/>` +
+      `<ellipse cx="${f1(bx)}" cy="${f1(ty)}" rx="${f1(rx * .55)}" ry="${f1(ry * .55)}" fill="none" stroke-opacity=".6"/></g>`;
+    add(zona, 1, prof, s);
+  }
+  const ventilador = (cx, cy, z, r) => {
+    const [x, y] = P(cx, cy, z);
+    return `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(1.2247 * r * U)}" ry="${f1(0.7071 * r * U)}" fill="#0E1620" stroke="#5FA9D6" stroke-opacity=".7"/>` +
+      `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(0.35 * r * U)}" ry="${f1(0.2 * r * U)}" fill="#5FA9D6" fill-opacity=".5" stroke="none"/>`;
+  };
+
+  // ---------- Escena ----------
+  // Terreno, cuadrícula y vialidad
+  caja(null, -3, -3, -0.8, 70, 50, 0.8, '#0E1622', { capa: 0, prof: -100, top: 1 });
+  let rejilla = '<g stroke="#18243A" stroke-width=".6">';
+  for (let i = 1; i < 67; i += 4) rejilla += ln(P(i, -3, 0), P(i, 44, 0));
+  for (let j = 1; j < 44; j += 4) rejilla += ln(P(-3, j, 0), P(67, j, 0));
+  add(null, 0, -99, rejilla + '</g>');
+  caja(null, -3, 44, 0, 70, 3, 0.04, '#141D2A', { capa: 0, prof: -98, top: 1.05,
+    extra: `<g stroke="#5C6B80" stroke-width="1" stroke-dasharray="6 8" opacity=".6">${ln(P(-3, 45.5, .05), P(67, 45.5, .05))}</g>` });
+
+  // 1. Subestación
+  caja('sub', 1, 1, 0, 13, 11, 0.2, '#222C3A', { capa: 0 });
+  for (const k of [0, 1]) {
+    const y0 = 2.5 + k * 4.6;
+    const p = caja('sub', 2.5, y0, .2, 3.2, 3, 2.6, '#5B6676', {
+      extra: `<g stroke="#2F3742" stroke-width=".8">${[.5, 1, 1.5, 2, 2.5].map(t => ln(P(5.7, y0 + t, .5), P(5.7, y0 + t, 2.5))).join('')}</g>` });
+    [0, 1, 2].forEach(b => caja('sub', 3 + b * .95, y0 + 1.3, 2.8, .35, .35, .9, '#C8CED8', { prof: p + .01 + b * .001 }));
+  }
+  caja('sub', 8.5, 2.5, .2, 4.5, 8, 3.2, '#3B4656', {
+    extra: poly(caraY(9.3, 10.4, 10.5, .2, 2.3), '#1A212B') + poly(caraY(11.2, 12.4, 10.5, 1.4, 2.4), '#566273') });
+  const valla = (a, b) => {
+    let s = `<g stroke="#56677D" stroke-width=".8" opacity=".75">${ln(P(...a, .2), P(...b, .2))}${ln(P(...a, 1.9), P(...b, 1.9))}`;
+    const n = Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 1.6);
+    for (let i = 0; i <= n; i++) { const t = i / n, q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; s += ln(P(...q, .2), P(...q, 1.9)); }
+    return s + '</g>';
+  };
+  add('sub', 1, 0, valla([0.6, 0.6], [14.4, 0.6]) + valla([0.6, 0.6], [0.6, 12.4]));
+  add('sub', 1, 27, valla([0.6, 12.4], [14.4, 12.4]) + valla([14.4, 0.6], [14.4, 12.4]));
+
+  // 8. Prefabricación (e-houses)
+  caja('pre', 17, .5, 0, 16, 7, .2, '#222C3A', { capa: 0 });
+  for (const [x0, w] of [[18, 7], [26.5, 5.5]]) {
+    const p = caja('pre', x0, 1.5, .2, w, 4, 3.1, '#2E6B58', {
+      extra: poly(caraY(x0 + 1, x0 + 2.2, 5.5, .2, 2.4), '#173A30') +
+        `<g stroke="#1E4A3D" stroke-width=".7">${[.25, .5, .75].map(t => ln(P(x0 + w * t + .8, 5.5, 2.6), P(x0 + w * t + .8, 5.5, 3))).join('')}</g>` });
+    caja('pre', x0 - .1, 1.4, 3.3, w + .2, 4.2, .25, '#3C8B71', { prof: p + .01 });
+    caja('pre', x0 + w - 2, 2.3, 3.55, 1.4, 1.4, .6, '#6E7E8F', { prof: p + .02 });
+  }
+
+  // Edificio: losa y muros en corte (bajos, para ver el interior)
+  caja(null, 16, 10, 0, 28, 28, .4, '#1C2737', { capa: 0 });
+  caja(null, 16, 10, .4, 28, .4, 1.2, '#2D3A4C', { prof: -5 });
+  caja(null, 16, 10.4, .4, .4, 27.6, 1.2, '#2D3A4C', { prof: -5 });
+  caja(null, 16.4, 17, .4, 27.2, .4, 1, '#2D3A4C');
+
+  // 3. Salas eléctricas: UPS y baterías
+  for (let i = 0; i < 6; i++) {
+    const x0 = 18.6 + i * 4;
+    caja('ele', x0, 11.2, .4, 3.2, 1.5, 2.8, '#3F4B5D', { extra: poly(caraY(x0 + .2, x0 + 3, 12.7, 2.4, 2.55), '#F5A524', ' stroke="none" fill-opacity=".85"') });
+    caja('ele', x0, 14.3, .4, 3.2, 1.3, 2.1, '#2B3442', {
+      extra: `<g stroke="#1A2029" stroke-width=".7">${[.8, 1.6, 2.4].map(t => ln(P(x0 + t, 15.6, .5), P(x0 + t, 15.6, 2.4))).join('')}</g>` });
+  }
+
+  // 5. Data hall: filas de racks y contención de pasillo caliente
+  const FILAS = [19.5, 21.9, 25.9, 28.3, 32.3, 34.7];
+  for (const y of FILAS) {
+    const x = 20, n = 21, d = 1.4, h = 3, z = .4;
+    let ex = '<g stroke="#0A0F16" stroke-width=".7">';
+    for (let i = 1; i < n; i++) ex += ln(P(x + i, y + d, z), P(x + i, y + d, z + h));
+    ex += `</g><g stroke="#38BDF8" stroke-width="1.1" stroke-opacity=".55" stroke-dasharray="1.2 3.5">${ln(P(x + .15, y + d, z + h * .8), P(x + n - .15, y + d, z + h * .8))}${ln(P(x + .15, y + d, z + h * .58), P(x + n - .15, y + d, z + h * .58))}</g>`;
+    caja('hall', x, y, z, n, d, h, '#222C3B', { extra: ex });
+  }
+  for (const y of [20.9, 27.3, 33.7]) caja('hall', 20, y, 3.4, 21, 1, .1, '#38BDF8', { capa: 2, op: .22 });
+
+  // 6. Enfriamiento: unidades CRAH dentro de la sala
+  for (const y of [19.5, 25.9, 32.3]) caja('fri', 16.8, y, .4, 1.4, 3.6, 3.2, '#3F5B70', {
+    extra: `<g stroke="#2A3D4C" stroke-width=".7">${[.6, 1.2, 1.8, 2.4, 3].map(t => ln(P(18.2, y + t, .9), P(18.2, y + t, 3.2))).join('')}</g>` });
+
+  // 4. Busway, derivaciones y bandejas (por encima de los racks)
+  caja('bus', 18.8, 15.5, 2.4, .4, .4, 2.5, '#F5A524', { capa: 2 });
+  caja('bus', 18.8, 15.5, 4.6, .4, 20.6, .3, '#F5A524', { capa: 2 });
+  for (const y of FILAS) {
+    caja('bus', 19.2, y + .5, 4.3, 21.8, .35, .28, '#F5A524', { capa: 2 });
+    for (let i = 0; i < 7; i++) caja('bus', 20.6 + i * 3, y + .45, 3.45, .5, .45, .85, '#C98510', { capa: 2 });
+    caja('bus', 20, y + .85, 5.05, 21, .55, .12, '#8191A7', { capa: 2, op: .9 });
+  }
+
+  // 7. Preacción: dos ramales que cruzan el busway (las interferencias de la capa «Interferencias»)
+  for (const x of [26, 34]) caja('inc', x, 18, 4.35, .3, 18.5, .3, '#F25F5C', { capa: 3, cls: 'tubo-inc' });
+
+  // Muros frontales bajos
+  caja(null, 16, 37.6, .4, 28, .4, 1.2, '#2D3A4C', { capa: 4 });
+  caja(null, 43.6, 10, .4, .4, 27.6, 1.2, '#2D3A4C', { capa: 4 });
+  // Volumen del edificio, en línea discontinua
+  const R = 7.2, esq = [[16, 10], [44, 10], [44, 38], [16, 38]];
+  add(null, 5, 0, `<g fill="none" stroke="#6B7B91" stroke-width=".9" stroke-dasharray="4 5" opacity=".55"><polygon points="${pts(esq.map(([x, y]) => P(x, y, R)))}"/>${[[44, 10], [44, 38], [16, 38]].map(([x, y]) => ln(P(x, y, 1.6), P(x, y, R))).join('')}</g>`);
+
+  // 6. Planta de enfriamiento exterior
+  caja('fri', 1, 17, 0, 13, 25, .2, '#222C3A', { capa: 0 });
+  const CHILLERS = [18, 23.8, 29.6, 35.4];
+  for (const y0 of CHILLERS) {
+    let fans = '';
+    for (const fx of [3.15, 5.25, 7.35]) for (const fy of [1.15, 3.45]) fans += ventilador(fx, y0 + fy, 2.8, .82);
+    caja('fri', 2, y0, .2, 6.5, 4.6, 2.6, '#4D6478', { extra: fans });
+  }
+  for (let i = 0; i < 3; i++) caja('fri', 10.2, 19.6 + i * 3.1, .2, 2.2, 1.8, 1.4, '#3B5266');
+  caja('fri', 9.6, 24, 1, 6.8, .5, .5, '#38BDF8');
+  caja('fri', 9.6, 30.5, 1, 6.8, .5, .5, '#D46BE8');
+
+  // 2. Generadores
+  caja('gen', 47, 5, 0, 15, 27, .2, '#222C3A', { capa: 0 });
+  const GENS = [6, 10.3, 14.6, 18.9, 23.2, 27.5];
+  for (const y0 of GENS) {
+    const pt = caja('gen', 48.3, y0 - .1, .2, 8.4, 3.2, .6, '#353C47');
+    const pg = caja('gen', 48.5, y0, .8, 8, 3, 2.6, '#5E5644', { prof: pt + .01,
+      extra: `<g stroke="#3D3829" stroke-width=".7">${[1, 1.6, 2.2, 2.8, 3.4, 4, 4.6].map(t => ln(P(48.5 + t, y0 + 3, 1.2), P(48.5 + t, y0 + 3, 3))).join('')}</g>` +
+        poly(caraY(54.4, 55.6, y0 + 3, .8, 2.9), '#2E2A20') + poly(caraX(56.5, y0 + .4, y0 + 2.6, 1.1, 3.1), '#2B2E33') });
+    caja('gen', 53.6, y0 + 1.2, 3.4, .6, .6, 1.7, '#2A2B2F', { prof: pg + .01 });
+  }
+  caja('gen', 44, 12.7, 2.2, 4.5, .8, .18, '#7A8698');
+
+  // 7. Protección contra incendios
+  caja('inc', 47, 34, 0, 15, 8.5, .2, '#222C3A', { capa: 0 });
+  const pc = caja('inc', 48, 35, .2, 6, 5.5, 3, '#7A3038', { extra: poly(caraY(49, 50.3, 40.5, .2, 2.4), '#3A161B') + poly(caraX(54, 36, 39.5, 1.6, 2.4), '#C9D1DB', ' fill-opacity=".25"') });
+  caja('inc', 47.9, 34.9, 3.2, 6.2, 5.7, .22, '#8E3B44', { prof: pc + .01 });
+  cilindro('inc', 58, 38.2, .2, 5.6, 2.7, '#8E3B44', 'cil-tanque', 96.2);
+  caja('inc', 44, 36.6, 1, 4, .4, .4, '#F25F5C');
+
+  // Orden de pintado: capa y luego profundidad
+  items.sort((a, b) => a.capa - b.capa || a.prof - b.prof);
+  const $ = s => document.querySelector(s);
+  $('#escena').innerHTML = items.map(it => `<g class="${it.zona ? 'z' : 'deco'}${it.cls ? ' ' + it.cls : ''}"${it.zona ? ` data-zone="${it.zona}"` : ''}>${it.svg}</g>`).join('');
+
+  // ---------- Capas: flujos de energía y de agua ----------
+  const flujo = (arr, cls) => { const p = pts(arr.map(q => P(...q))); return `<polyline class="flujo-base ${cls}" points="${p}"/><polyline class="flujo ${cls}" points="${p}"/>`; };
+  let fe = flujo([[13, 6.5, 1.4], [15.2, 6.5, .5], [15.2, 13.7, .5], [19, 13.7, .5]], 'energia');
+  for (const y0 of GENS) fe += flujo([[48.3, y0 + 1.5, .6], [46.6, y0 + 1.5, .5]], 'energia');
+  fe += flujo([[46.6, GENS[0] + 1.5, .5], [46.6, 13.7, .5]], 'energia') + flujo([[46.6, GENS[5] + 1.5, .5], [46.6, 13.7, .5]], 'energia');
+  fe += flujo([[46.6, 13.7, .5], [19, 13.7, .5]], 'energia');
+  fe += flujo([[19, 13.7, .5], [19, 15.7, .5], [19, 15.7, 4.75], [19, 35.9, 4.75]], 'energia');
+  for (const y of FILAS) fe += flujo([[19, y + .68, 4.45], [41, y + .68, 4.45]], 'energia');
+  $('#flujo-energia').innerHTML = fe;
+
+  let ff = flujo([[8.5, 20.3, 1.6], [9.85, 20.3, 1.25], [9.85, 24.25, 1.25], [16.6, 24.25, 1.25]], 'frio');
+  ff += flujo([[8.5, 26.1, 1.6], [9.85, 26.1, 1.25], [9.85, 24.25, 1.25]], 'frio');
+  ff += flujo([[16.6, 24.25, 1.25], [16.6, 21.3, 1.25], [17.4, 21.3, 1.8]], 'frio');
+  ff += flujo([[16.6, 24.25, 1.25], [16.6, 27.7, 1.25], [17.4, 27.7, 1.8]], 'frio');
+  ff += flujo([[16.6, 27.7, 1.25], [16.6, 34.1, 1.25], [17.4, 34.1, 1.8]], 'frio');
+  for (const y of [21.4, 27.8, 34.2]) ff += flujo([[40, y, 3.6], [26, y, 3.9], [18.2, y, 3.6]], 'retorno');
+  ff += flujo([[17.4, 30.75, 2.4], [16.6, 30.75, 1.25], [9.85, 30.75, 1.25], [9.85, 37.7, 1.25], [8.5, 37.7, 1.6]], 'retorno');
+  ff += flujo([[9.85, 31.9, 1.25], [8.5, 31.9, 1.6]], 'retorno');
+  $('#flujo-frio').innerHTML = ff;
+
+  // ---------- Interferencias ----------
+  const CHOQUES = [[26.15, 20.18, 4.45], [34.15, 26.58, 4.45], [26.15, 35.38, 4.45]];
+  $('#choques').innerHTML = CHOQUES.map(q => {
+    const [x, y] = P(...q);
+    return `<g class="choque" transform="translate(${f1(x)},${f1(y)})"><circle class="anillo" r="7"/><circle class="punto" r="7"/>` +
+      `<path class="ex" d="M0,-3.6V0.8M0,2.6V3.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>` +
+      `<path class="ok" d="M-3.2,0.2L-1,2.4L3.4,-2.2" fill="none" stroke="#06261A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  }).join('');
+
+  // ---------- Estado e interfaz ----------
+  const plano = $('#plano'), escenario = $('#escenario'), panel = $('#panel'), tip = $('#tip');
+  const tactil = !matchMedia('(any-hover: hover)').matches;
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es';
+  let sel = null, filtro = 'todas', hov = null, pendientes = CHOQUES.length, resolviendo = false;
+  const capas = { energia: true, frio: false, choques: false };
+
+  // Ajuste del viewBox al dibujo
+  const caja0 = $('#escena').getBBox();
+  const pad = 26;
+  plano.setAttribute('viewBox', `${f1(caja0.x - pad)} ${f1(caja0.y - pad - 30)} ${f1(caja0.width + pad * 2)} ${f1(caja0.height + pad * 2 + 30)}`);
+  const anchoVB = caja0.width + pad * 2;
+
+  function pintarPines() {
+    $('#pines').innerHTML = ZONAS.map(z => {
+      const [x, y] = P(...z.pin);
+      return `<g class="pin" data-zone="${z.id}" data-x="${f1(x)}" data-y="${f1(y)}" tabindex="0" role="button" aria-label="${Z[z.id].n}. ${z[lang].t}" style="--c:${Z[z.id].color}">` +
+        `<line x1="0" y1="11" x2="0" y2="24"/><circle r="11"/><text y=".5">${Z[z.id].n}</text></g>`;
+    }).join('');
+    escalarPines();
+  }
+  // Los números conservan un tamaño cómodo de tocar aunque el plano se reduzca en móvil
+  function escalarPines() {
+    const s = plano.clientWidth / anchoVB || 1;
+    const k = Math.max(1, (plano.clientWidth < 600 ? 12 : 11.5) / (11 * s)); // 24 px de diámetro mínimo en móvil
+    document.querySelectorAll('.pin').forEach(p => p.setAttribute('transform', `translate(${p.dataset.x},${p.dataset.y}) scale(${f1(k * 100) / 100})`));
+  }
+
+  function aplicar() {
+    plano.toggleAttribute('data-sel', !!sel);
+    document.querySelectorAll('#plano [data-zone]').forEach(el => {
+      const z = el.dataset.zone;
+      el.classList.toggle('on', z === sel);
+      el.classList.toggle('hov', z === hov && z !== sel);
+      el.classList.toggle('off', filtro !== 'todas' && !Z[z].disc.includes(filtro));
+    });
+    document.querySelectorAll('.lista button').forEach(b => {
+      b.classList.toggle('hov', b.dataset.zone === hov);
+      b.classList.toggle('off', filtro !== 'todas' && !Z[b.dataset.zone].disc.includes(filtro));
+    });
+  }
+
+  function elegir(id) {
+    sel = id;
+    aplicar();
+    pintarPanel();
+    // En pantallas de una columna el panel queda debajo del plano: se acerca si no está a la vista
+    if (id && window.innerWidth < 1060) {
+      const r = panel.getBoundingClientRect();
+      if (r.top > window.innerHeight * .75) panel.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function pintarPanel() {
+    const t = T[lang];
+    if (!sel) {
+      panel.innerHTML = `<div class="kicker">${t.panelKicker}</div><h2>${t.panelTit}</h2><p class="intro">${t.panelIntro}</p><ul class="lista">` +
+        ZONAS.map(z => `<li><button type="button" data-zone="${z.id}" style="--c:${Z[z.id].color}"><span class="num">${Z[z.id].n}</span><span>${esc(z[lang].t)}<small>${z.disc.map(d => t.disc[d]).join(' · ')}</small></span></button></li>`).join('') + '</ul>';
+      return;
+    }
+    const z = Z[sel], c = z[lang], i = ZONAS.findIndex(q => q.id === sel);
+    panel.innerHTML = `<div class="cab" style="--c:${z.color}"><span class="num">${z.n}</span><div class="etq">${z.disc.map(d => `<span style="--c:${COLOR[d]}">${t.disc[d]}</span>`).join('')}</div></div>` +
+      `<h2 tabindex="-1" id="panel-tit">${esc(c.t)}</h2><p class="desc">${esc(c.d)}</p>` +
+      `<h3>${t.servicios}</h3><ul class="servicios" style="--c:${z.color}">${c.s.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` +
+      `<h3>${t.entregables}</h3><div class="entregables">${c.e.map(s => `<span>${esc(s)}</span>`).join('')}</div>` +
+      `<h3>${t.dato}</h3><div class="dato" style="--c:${z.color}">${esc(c.x)}</div>` +
+      `<h3>${t.herramientas}</h3><div class="herr">${z.herr}</div>` +
+      `<p class="nota">${t.nota}</p>` +
+      `<div class="nav"><button type="button" data-ir="${ZONAS[(i + ZONAS.length - 1) % ZONAS.length].id}">${t.ant}</button><button type="button" class="todas" data-ir="">${t.todas}</button><button type="button" data-ir="${ZONAS[(i + 1) % ZONAS.length].id}">${t.sig}</button></div>`;
+  }
+
+  function pintarBarra() {
+    const t = T[lang];
+    $('#filtros').innerHTML = `<span>${t.disciplina}</span>` + ['todas', 'e', 'm', 'f', 'a', 'p'].map(d =>
+      `<button type="button" class="chip" data-filtro="${d}" aria-pressed="${filtro === d}"${d !== 'todas' ? ` style="--c:${COLOR[d]}"` : ''}>${d !== 'todas' ? '<i></i>' : ''}${t.disc[d]}</button>`).join('');
+    const cc = { energia: '#FFC54D', frio: '#63D0FF', choques: '#F25F5C' };
+    $('#capas').innerHTML = `<span>${t.capas}</span>` + Object.keys(capas).map(k =>
+      `<button type="button" class="chip capa" data-capa="${k}" aria-pressed="${capas[k]}" style="--c:${cc[k]}"><i></i>${t.capa[k]}</button>`).join('');
+  }
+
+  function pintarChoques() {
+    const t = T[lang], card = $('#tarjeta-choques');
+    card.hidden = !capas.choques;
+    card.classList.toggle('ok', pendientes === 0);
+    $('#choques-tit').textContent = pendientes ? t.choques(pendientes) : t.coordinado;
+    $('#choques-sub').textContent = pendientes ? t.choquesSub : t.coordinadoSub;
+    const btn = $('#choques-btn');
+    btn.textContent = pendientes ? t.resolver : t.repetir;
+    btn.disabled = resolviendo;
+  }
+
+  function idioma(l) {
+    lang = l;
+    const t = T[l];
+    document.documentElement.lang = l;
+    document.title = t.titulo;
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    $('#cifras').innerHTML = t.cifras.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+    $('#cards').innerHTML = t.cards.map(([a, b]) => `<div class="card"><b>${a}</b><p>${b}</p></div>`).join('');
+    $('#plano-tit').textContent = t.plano;
+    $('#pista').textContent = tactil ? t.pistaTactil : t.pista;
+    pintarBarra(); pintarPines(); pintarPanel(); pintarChoques(); aplicar();
+    const u = new URL(location.href);
+    if (l === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+    history.replaceState(null, '', u);
+  }
+
+  // ---------- Eventos ----------
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => idioma(b.dataset.lang)));
+
+  plano.addEventListener('click', e => {
+    const z = e.target.closest('[data-zone]');
+    elegir(z ? (z.dataset.zone === sel && !z.classList.contains('pin') ? null : z.dataset.zone) : null);
+  });
+  plano.addEventListener('keydown', e => {
+    const z = e.target.closest('.pin');
+    if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); elegir(z.dataset.zone); $('#panel-tit')?.focus({ preventScroll: true }); }
+  });
+  plano.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const z = e.target.closest('[data-zone]');
+    const id = z ? z.dataset.zone : null;
+    if (id !== hov) { hov = id; aplicar(); }
+    if (id) {
+      const r = escenario.getBoundingClientRect();
+      tip.textContent = `${Z[id].n}. ${Z[id][lang].t}`;
+      tip.style.left = (e.clientX - r.left) + 'px';
+      tip.style.top = (e.clientY - r.top) + 'px';
+      tip.classList.add('ver');
+    } else tip.classList.remove('ver');
+  });
+  plano.addEventListener('pointerleave', () => { hov = null; aplicar(); tip.classList.remove('ver'); });
+
+  panel.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.zone) { elegir(b.dataset.zone); $('#panel-tit')?.focus({ preventScroll: true }); }
+    else if ('ir' in b.dataset) { elegir(b.dataset.ir || null); (b.dataset.ir ? $('#panel-tit') : panel.querySelector('.lista button'))?.focus({ preventScroll: true }); }
+  });
+  panel.addEventListener('pointerover', e => {
+    const b = e.target.closest('.lista button');
+    const id = b ? b.dataset.zone : null;
+    if (id !== hov) { hov = id; aplicar(); }
+  });
+  panel.addEventListener('pointerleave', () => { if (hov) { hov = null; aplicar(); } });
+
+  $('#filtros').addEventListener('click', e => {
+    const b = e.target.closest('[data-filtro]');
+    if (!b) return;
+    filtro = b.dataset.filtro;
+    pintarBarra(); aplicar();
+  });
+  $('#capas').addEventListener('click', e => {
+    const b = e.target.closest('[data-capa]');
+    if (!b) return;
+    const k = b.dataset.capa;
+    capas[k] = !capas[k];
+    plano.classList.toggle('ver-' + k, capas[k]);
+    pintarBarra(); pintarChoques();
+  });
+
+  $('#choques-btn').addEventListener('click', () => {
+    const marcas = [...document.querySelectorAll('.choque')];
+    if (pendientes === 0) {
+      plano.classList.remove('resuelto');
+      marcas.forEach(m => m.classList.remove('resuelta'));
+      pendientes = marcas.length;
+      pintarChoques();
+      return;
+    }
+    resolviendo = true;
+    plano.classList.add('resuelto');
+    pintarChoques();
+    marcas.forEach((m, i) => setTimeout(() => {
+      m.classList.add('resuelta');
+      pendientes--;
+      if (pendientes === 0) resolviendo = false;
+      pintarChoques();
+    }, (reducir ? 0 : 500) + i * (reducir ? 0 : 380)));
+  });
+
+  // Escape vuelve a la lista y deja el foco en el área que estaba abierta (no se pierde en <body>)
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !sel) return;
+    const prev = sel;
+    elegir(null);
+    panel.querySelector(`.lista button[data-zone="${prev}"]`)?.focus({ preventScroll: true });
+  });
+  let rz;
+  addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(escalarPines); });
+
+  idioma(lang);
+})();
+</script>
+</body>
+</html>
