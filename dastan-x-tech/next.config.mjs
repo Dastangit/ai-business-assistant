@@ -58,6 +58,9 @@ const nextConfig = {
       { source: '/.well-known/agent-skills/:skill/SKILL.md', headers: markdown },
       // Las muestras para clientes usan un negocio ficticio: fuera de Google, como sus dos ejemplos
       ...['/muestras', '/muestras.html'].map((source) => ({ source, headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }] })),
+      // Prototipo del data center interactivo para la propuesta a Built Better Studios (13-dic-2026):
+      // página oculta, fuera de Google y sin enlaces desde el sitio
+      ...['/demo/built-better-data-center', '/demo-bbs-data-center.html'].map((source) => ({ source, headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] })),
       // El informe AEO real sí se indexa (está en el sitemap). El HTML lo genera el auditor y se
       // reemplaza entero al actualizarlo, así que el canonical va en cabecera y no en el archivo
       ...['/ejemplo-informe-aeo', '/ejemplo-informe-aeo.html'].map((source) => ({
@@ -78,6 +81,7 @@ const nextConfig = {
       { source: '/muestras', destination: '/muestras.html' },
       { source: '/ejemplo-diagnostico-seo', destination: '/ejemplo-diagnostico-seo.html' },
       { source: '/ejemplo-auditoria-completa', destination: '/ejemplo-auditoria-completa.html' },
+      { source: '/demo/built-better-data-center', destination: '/demo-bbs-data-center.html' },
     ];
   },
   // Páginas que cambiaron de dirección: los enlaces antiguos (Instagram, Google) siguen funcionando
