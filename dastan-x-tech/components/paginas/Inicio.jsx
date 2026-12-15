@@ -193,7 +193,7 @@ export default function Inicio({ t, lang }) {
               <span className="label-mono ed-revela">{t.pruebas.etiqueta}</span>
               <h2 id="ed-pruebas" className="ed-h2 ed-revela">{tituloEnPalabras(t.pruebas.titulo)}</h2>
             </div>
-            <div className="ed-cifras" style={{ '--n': t.pruebas.items.length }}>
+            <div className="ed-cifras">
               {t.pruebas.items.map((p, i) => (
                 <Link key={p.clave} href={ruta(p.clave, lang)} className="ed-cifra ed-revela" style={{ '--r': i }}>
                   <span className="label-mono">{p.etiqueta}</span>

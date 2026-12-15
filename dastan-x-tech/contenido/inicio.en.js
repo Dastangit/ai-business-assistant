@@ -102,6 +102,7 @@ const t = {
     items: [
       { clave: 'blogDiagnosticoSeo', etiqueta: 'SEO report', antes: 77, despues: 91, texto: 'We ran our website through the same report we send you for free, and fixed what it found.', enlace: 'Read the case →' },
       { clave: 'blogAuditorAeo', etiqueta: 'AEO auditor', antes: 94, despues: 97, texto: 'We measured whether AI understands and can quote our website, and tuned it up to 97 out of 100.', enlace: 'See how we measured it →' },
+      { clave: 'blogConsultorAeo', etiqueta: 'Is It Agent Ready · level', antes: 4, despues: 5, texto: 'Cloudflare’s test for AI agents: we moved up to level 5, “Agent-Native”, the highest.', enlace: 'See the result →' },
     ],
   },
   pasos: {
