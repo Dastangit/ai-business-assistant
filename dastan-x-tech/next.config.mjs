@@ -10,7 +10,7 @@ const nextConfig = {
     const enlaces = [
       '</llms.txt>; rel="describedby"; type="text/markdown"',
       '</sitemap.xml>; rel="sitemap"; type="application/xml"',
-      // Descubrimiento para agentes (nivel 5 de Is It Agent Ready): catálogo de APIs (RFC 9727),
+      // Descubrimiento para agentes (Is It Agent Ready; nivel 4 desde que endureció el 5, dic-2026): catálogo de APIs (RFC 9727),
       // tarjeta del servidor MCP y descripción OpenAPI
       '</.well-known/api-catalog>; rel="api-catalog"',
       '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',

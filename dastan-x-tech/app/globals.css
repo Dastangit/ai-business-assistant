@@ -1129,7 +1129,7 @@ html, body { overflow-x: clip; width: 100%; }
 .ed-oscuro .ed-texto { color: var(--text-2); }
 .ed .ed-oscuro :where(a, button):focus-visible { outline-color: var(--action); }
 .ed-cifras { display: grid; gap: 16px; }
-@media (min-width: 760px) { .ed-cifras { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 760px) { .ed-cifras { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); } }
 .ed-cifra {
   display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 2.2vw, 28px);
   border: 1px solid var(--border-strong); border-radius: var(--radius-card);

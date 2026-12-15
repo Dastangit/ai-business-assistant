@@ -104,7 +104,6 @@ const t = {
     items: [
       { clave: 'blogDiagnosticoSeo', etiqueta: 'Diagnóstico SEO', antes: 77, despues: 91, texto: 'Pasamos nuestra web por el mismo diagnóstico que te mandamos gratis y corregimos lo que encontró.', enlace: 'Leer el caso →' },
       { clave: 'blogAuditorAeo', etiqueta: 'Auditor AEO', antes: 94, despues: 97, texto: 'Medimos si la IA entiende y puede citar nuestra web, y la ajustamos hasta 97 sobre 100.', enlace: 'Ver cómo lo medimos →' },
-      { clave: 'blogConsultorAeo', etiqueta: 'Is It Agent Ready · nivel', antes: 4, despues: 5, texto: 'La prueba de Cloudflare para agentes de IA: subimos al nivel 5, «Agent-Native», el más alto.', enlace: 'Ver el resultado →' },
     ],
   },
   pasos: {
