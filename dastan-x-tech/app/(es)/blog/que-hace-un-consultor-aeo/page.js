@@ -8,10 +8,10 @@ import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
 // Guía para la búsqueda «consultor aeo» (la que ya nos trae impresiones en Search Console, oct. 2026).
-// El resultado de Is It Agent Ready es el de isitagentready.com/dastanxtech.com del 19 de noviembre de 2026:
-// nivel 5 «Agent-Native», 60 puntos: Contenido 100, Control de acceso de bots 100, Descubrimiento 3/4,
-// APIs/Auth/MCP/Skills 3/8 (catálogo de APIs, MCP Server Card y Agent Skills; auth.md y OAuth no).
-// El 29 de octubre era nivel 4 «Agent-Integrated», 40 puntos, con APIs/MCP en 0/8.
+// Is It Agent Ready (isitagentready.com/dastanxtech.com): 29-oct nivel 4; 19-nov nivel 5 «Agent-Native».
+// Después el escáner endureció el nivel 5 (exige auth.md con registro real de agentes y una A2A Agent Card
+// con un servicio A2A real). 15-dic: nivel 4 «Agent-Integrated». Decidido no implementar el 5 por ahora.
+// Pasan: robots.txt, sitemap, cabeceras Link, Markdown, Content-Signal, catálogo de APIs, MCP Server Card, Agent Skills.
 // Si cambias algo aquí, cambia lo mismo en la versión en inglés.
 const articleJsonLd = {
   '@context': 'https://schema.org',
@@ -21,7 +21,7 @@ const articleJsonLd = {
   publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' },
   datePublished: '2026-10-29',
   dateModified: REVISIONES['/blog/que-hace-un-consultor-aeo'],
-  description: 'Qué revisa un consultor AEO para que ChatGPT, Gemini y Perplexity recomienden tu negocio, con nuestra web de ejemplo: nivel 5 en Is It Agent Ready.',
+  description: 'Qué revisa un consultor AEO para que ChatGPT, Gemini y Perplexity recomienden tu negocio, con nuestra web de ejemplo: nivel 4 de 5 en Is It Agent Ready.',
   mainEntityOfPage: 'https://dastanxtech.com/blog/que-hace-un-consultor-aeo',
   image: 'https://dastanxtech.com/opengraph-image',
 };
@@ -82,16 +82,16 @@ export default function BlogPost() {
           Antes de hacerlo con ningún cliente, lo hicimos con nuestra web. En nuestro auditor AEO, que responde a las 8 preguntas que se hace la IA antes de recomendar un negocio, pasamos de 94 a 97 sobre 100; lo contamos en <a href={ruta('blogAuditorAeo', 'es')} className="text-link">perfeccionamos nuestra web con nuestro auditor AEO</a>.
         </p>
         <p className="art-p">
-          En Is It Agent Ready, la web está hoy en el <strong>nivel 5, «Agent-Native»</strong>, el más alto, con 60 puntos (el 29 de octubre era nivel 4, con 40):
+          En Is It Agent Ready, la web está hoy en el <strong>nivel 4 de 5, «Agent-Integrated»</strong>. Esto es lo que ya cumple:
         </p>
         <ul className="art-lista-mb">
-          <li><strong>Contenido: 100.</strong> Cualquier página se puede pedir en Markdown, el formato de texto que prefieren los agentes de IA.</li>
-          <li><strong>Control de acceso de bots: 100.</strong> El robots.txt tiene reglas para los bots de IA y dice cómo pueden usar el contenido (Content-Signal).</li>
-          <li><strong>Descubrimiento: 3 de 4.</strong> robots.txt, sitemap y cabeceras que indican a los agentes dónde está la descripción de la web.</li>
-          <li><strong>APIs, MCP y skills: 3 de 8.</strong> Un servidor MCP público y de solo lectura con nuestros servicios, precios y páginas; su tarjeta de descubrimiento; una «skill» que explica a los agentes cómo responder sobre nosotros, y un catálogo de APIs.</li>
+          <li><strong>Contenido.</strong> Cualquier página se puede pedir en Markdown, el formato de texto que prefieren los agentes de IA.</li>
+          <li><strong>Control de acceso de bots.</strong> El robots.txt deja entrar a los bots de IA y dice cómo pueden usar el contenido (Content-Signal).</li>
+          <li><strong>Descubrimiento.</strong> robots.txt, sitemap y cabeceras que indican a los agentes dónde está la descripción de la web.</li>
+          <li><strong>APIs, MCP y skills.</strong> Un servidor MCP público y de solo lectura con nuestros servicios, precios y páginas; su tarjeta de descubrimiento; una «skill» que explica a los agentes cómo responder sobre nosotros, y un catálogo de APIs.</li>
         </ul>
         <p className="art-p">
-          Lo que falta lo dejamos así a propósito: el registro de agentes con OAuth y auth.md es para webs donde un agente entra en una cuenta privada —reservar, comprar, ver datos de un cliente—, y la nuestra solo ofrece información pública. Preferimos decirlo a montar un registro que nadie necesita para subir la nota.
+          El 19 de noviembre llegó al nivel 5. Después, Is It Agent Ready endureció ese nivel: ahora pide un registro de agentes con OAuth y auth.md, y una tarjeta A2A que apunte a un agente con el que otros agentes puedan conversar. Lo dejamos así a propósito: ese registro es para webs donde un agente entra en una cuenta privada —reservar, comprar, ver datos de un cliente—, y la nuestra solo ofrece información pública. Preferimos quedarnos en el 4 y decirlo a montar un registro que nadie necesita para subir la nota.
         </p>
         <p className="art-p">
           <a href="https://isitagentready.com/dastanxtech.com" target="_blank" rel="noopener noreferrer" className="text-link">Ver el resultado de dastanxtech.com en Is It Agent Ready →</a>
