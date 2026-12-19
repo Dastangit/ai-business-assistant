@@ -54,6 +54,8 @@ const nextConfig = {
         ],
       },
       { source: '/.well-known/:ruta*', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }] },
+      // llms.txt es Markdown (llmstxt.org) y la cabecera Link lo anuncia como text/markdown
+      { source: '/llms.txt', headers: markdown },
       { source: '/auth.md', headers: markdown },
       { source: '/.well-known/agent-skills/:skill/SKILL.md', headers: markdown },
       // Las muestras para clientes usan un negocio ficticio: fuera de Google, como sus dos ejemplos
