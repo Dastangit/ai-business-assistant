@@ -105,10 +105,13 @@ export default function BlogPost() {
           One minor warning remains: a double redirect from <code>http://www</code>, which depends on the hosting and has almost no impact. What&apos;s really missing isn&apos;t on the website but outside it: links from other sites and client reviews. The report tells you whether Google can understand your website; whether it picks you over the competition also depends on what the internet says about you. That&apos;s why, after the report, comes <a href={ruta('aeo', 'en')} className="text-link">AI Search Optimization</a>.
         </p>
         <p className="art-p">
-          Want to see what the report looks like inside? Here is an example with a fictional business (in Spanish):
+          Want to see what the report looks like inside? Here is the latest report on our own website, the same one a client receives (in Spanish):
         </p>
         <p className="art-p">
-          <a href="/ejemplo-diagnostico-seo" className="text-link" target="_blank" rel="noopener">See an example SEO report →</a>
+          <a href="/diagnostico-seo-dastanxtech" className="text-link" target="_blank" rel="noopener">See our full SEO report →</a>
+        </p>
+        <p className="art-p">
+          And to see how it looks for a website with more problems, here is <a href="/ejemplo-diagnostico-seo" className="text-link" target="_blank" rel="noopener">an example with a fictional business</a> (also in Spanish).
         </p>
 
         <div className="art-cta-claro">
