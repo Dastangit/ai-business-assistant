@@ -19,7 +19,7 @@ export const REVISIONES = {
   '/blog/5-senales-web-cuesta-clientes': '2026-12-02',
   '/blog/que-es-aeo': '2026-12-02',
   '/blog/perfeccionamos-nuestra-web-auditor-aeo': '2026-10-03',
-  '/blog/cuanto-cuesta-una-pagina-web': '2026-12-05',
+  '/blog/cuanto-cuesta-una-pagina-web': '2026-12-19',
   '/blog/que-hace-un-consultor-aeo': '2026-12-15',
   '/blog/como-aparecer-en-chatgpt': '2026-11-19',
   '/blog/como-aparecer-en-google-maps': '2026-11-26',
