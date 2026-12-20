@@ -69,6 +69,11 @@ const nextConfig = {
         source,
         headers: [{ key: 'Link', value: '<https://dastanxtech.com/ejemplo-informe-aeo>; rel="canonical"' }],
       })),
+      // Lo mismo con el diagnóstico SEO real de nuestra web (public/diagnostico-seo-dastanxtech.html), que genera el kit
+      ...['/diagnostico-seo-dastanxtech', '/diagnostico-seo-dastanxtech.html'].map((source) => ({
+        source,
+        headers: [{ key: 'Link', value: '<https://dastanxtech.com/diagnostico-seo-dastanxtech>; rel="canonical"' }],
+      })),
     ];
   },
   // El informe AEO de ejemplo es el HTML que genera el auditor, tal cual (public/ejemplo-informe-aeo.html),
@@ -80,6 +85,7 @@ const nextConfig = {
       // Servidor MCP para agentes de IA (app/api/mcp/route.js)
       { source: '/mcp', destination: '/api/mcp' },
       { source: '/ejemplo-informe-aeo', destination: '/ejemplo-informe-aeo.html' },
+      { source: '/diagnostico-seo-dastanxtech', destination: '/diagnostico-seo-dastanxtech.html' },
       { source: '/muestras', destination: '/muestras.html' },
       { source: '/ejemplo-diagnostico-seo', destination: '/ejemplo-diagnostico-seo.html' },
       { source: '/ejemplo-auditoria-completa', destination: '/ejemplo-auditoria-completa.html' },

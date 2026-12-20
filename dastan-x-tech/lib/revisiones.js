@@ -24,12 +24,14 @@ export const REVISIONES = {
   '/blog/como-aparecer-en-chatgpt': '2026-11-19',
   '/blog/como-aparecer-en-google-maps': '2026-11-26',
   '/blog/como-aparecer-en-resultados-de-ia': '2026-12-02',
-  '/blog/nuestra-web-diagnostico-seo': '2026-11-18',
+  '/blog/nuestra-web-diagnostico-seo': '2026-12-20',
   '/nuestra-historia': '2026-12-02',
   '/privacidad': '2026-12-03',
   '/condiciones': '2026-12-09',
   // Informe AEO real (public/ejemplo-informe-aeo.html): fecha en que se generó
   '/ejemplo-informe-aeo': '2026-10-03',
+  // Diagnóstico SEO real (public/diagnostico-seo-dastanxtech.html): fecha en que se generó
+  '/diagnostico-seo-dastanxtech': '2026-12-19',
   // Versión en inglés: fecha en que se escribió su texto
   '/en': '2026-12-05',
   '/en/services': '2026-12-09',
@@ -47,7 +49,7 @@ export const REVISIONES = {
   '/en/blog/what-does-an-aeo-consultant-do': '2026-12-15',
   '/en/blog/how-to-show-up-in-chatgpt': '2026-11-19',
   '/en/blog/how-to-appear-in-ai-search-results': '2026-12-02',
-  '/en/blog/our-website-seo-report': '2026-11-18',
+  '/en/blog/our-website-seo-report': '2026-12-20',
   '/en/our-story': '2026-12-02',
   '/en/privacy': '2026-12-03',
   '/en/terms': '2026-12-09',

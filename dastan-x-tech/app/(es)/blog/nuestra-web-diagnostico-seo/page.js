@@ -105,10 +105,13 @@ export default function BlogPost() {
           Queda un aviso menor: una doble redirección desde <code>http://www</code>, que depende del alojamiento y casi no influye. Lo que de verdad falta no está en la web, sino fuera: enlaces desde otros sitios y reseñas de clientes. El diagnóstico dice si Google puede entender tu web; que te elija antes que a la competencia depende también de lo que se dice de ti en internet. Por eso, después del diagnóstico, viene el <a href={ruta('aeo', 'es')} className="text-link">Posicionamiento AEO</a>.
         </p>
         <p className="art-p">
-          ¿Quieres ver cómo es el informe por dentro? Este es un ejemplo con un negocio ficticio:
+          ¿Quieres ver cómo es el informe por dentro? Este es el diagnóstico más reciente de nuestra propia web, el mismo que recibe un cliente:
         </p>
         <p className="art-p">
-          <a href="/ejemplo-diagnostico-seo" className="text-link" target="_blank" rel="noopener">Ver un ejemplo del diagnóstico SEO →</a>
+          <a href="/diagnostico-seo-dastanxtech" className="text-link" target="_blank" rel="noopener">Ver nuestro diagnóstico SEO completo →</a>
+        </p>
+        <p className="art-p">
+          Y si quieres ver cómo queda en una web con más problemas, aquí tienes <a href="/ejemplo-diagnostico-seo" className="text-link" target="_blank" rel="noopener">un ejemplo con un negocio ficticio</a>.
         </p>
 
         <div className="art-cta-claro">
