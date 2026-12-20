@@ -61,12 +61,12 @@ const contactLinks = [
 const TEXTOS = {
   es: {
     lema: 'Consultoría digital de alto nivel para negocios privados y pymes. En remoto, para Colombia, México, Estados Unidos y el resto del mundo.',
-    servicios: 'Servicios', auditoriaGratis: 'Auditoría web gratis', secciones: 'Secciones', privacidad: 'Aviso legal y de privacidad', condiciones: 'Condiciones de compra',
+    servicios: 'Servicios', historia: 'Nuestra historia', auditoriaGratis: 'Auditoría web gratis', secciones: 'Secciones', privacidad: 'Aviso legal y de privacidad', condiciones: 'Condiciones de compra',
     perfiles: 'Opiniones y perfiles',
   },
   en: {
     lema: 'High-level digital consulting for small businesses. Fully remote, serving the United States, Mexico, Colombia and the rest of the world.',
-    servicios: 'Services', auditoriaGratis: 'Free website audit', secciones: 'Sections', privacidad: 'Legal and privacy notice', condiciones: 'Terms of purchase',
+    servicios: 'Services', historia: 'Our story', auditoriaGratis: 'Free website audit', secciones: 'Sections', privacidad: 'Legal and privacy notice', condiciones: 'Terms of purchase',
     perfiles: 'Reviews and profiles',
   },
 };
@@ -85,6 +85,7 @@ export default function SiteFooter({ tone = 'light', lang = 'es' }) {
             <a href={ruta('servicios', lang)}>{t.servicios}</a>
             <a href={ruta('auditoriaGratis', lang)}>{t.auditoriaGratis}</a>
             <a href={ruta('blog', lang)}>Blog</a>
+            <a href={ruta('historia', lang)}>{t.historia}</a>
           </nav>
         </div>
         <ul className="site-footer-links">

@@ -139,7 +139,7 @@ export default function BlogPost() {
           <li><strong>Respaldo de otros sitios.</strong> Reseñas, directorios y menciones que confirman lo que dice tu web. La IA se fía de lo que puede comprobar en varios lugares.</li>
         </ul>
         <p className="art-p">
-          Explicamos el proceso completo en <a href={ruta('blogChatgpt', 'es')} className="text-link">los 7 pasos para que tu negocio aparezca en ChatGPT</a>; sirven igual para los demás buscadores con IA. Si el tema es nuevo para ti, empieza por <a href={ruta('blogAeo', 'es')} className="text-link">qué es AEO (y GEO)</a>.
+          Explicamos el proceso completo en <a href={ruta('blogChatgpt', 'es')} className="text-link">los 7 pasos para que tu negocio aparezca en ChatGPT</a>; sirven igual para los demás buscadores con IA. Si el tema es nuevo para ti, empieza por <a href={ruta('blogAeo', 'es')} className="text-link">qué es AEO (y GEO)</a>. Y si atiendes en un local, revisa también <a href={ruta('blogGoogleMaps', 'es')} className="text-link">cómo aparecer en Google Maps</a>: tu ficha de Google es una de las fuentes que usan las IA para recomendar negocios cercanos.
         </p>
 
         <h2 className="art-h2">Preguntas frecuentes</h2>

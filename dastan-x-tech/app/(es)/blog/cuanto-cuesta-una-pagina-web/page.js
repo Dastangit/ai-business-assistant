@@ -165,7 +165,7 @@ export default function BlogPost() {
           Si ya tienes web, depende de lo que diga el diagnóstico. Si ya explica bien lo que haces y solo tiene fallos puntuales (un título mal puesto, una página lenta, el WhatsApp escondido), el Arreglo exprés suele bastar. Si no se ve bien en el móvil, no explica tus servicios o nadie sabe cómo contactarte, sale más a cuenta renovarla.
         </p>
         <p className="art-p">
-          Si no sabes en qué caso estás, empieza por las <a href={ruta('blog5Senales', 'es')} className="text-link">5 señales de que tu web te está costando clientes</a>, o mira el <a href={ruta('disenoWeb', 'es')} className="text-link">servicio de Diseño web</a> con una web de ejemplo hecha a partir del Instagram de un negocio.
+          Si no sabes en qué caso estás, empieza por las <a href={ruta('blog5Senales', 'es')} className="text-link">5 señales de que tu web te está costando clientes</a>, o mira el <a href={ruta('disenoWeb', 'es')} className="text-link">servicio de Diseño web</a> con una web de ejemplo hecha a partir del Instagram de un negocio. Si tienes consultorio o despacho, también hay páginas por sector: <a href={ruta('disenoWebDentistas', 'es')} className="text-link">diseño web para clínicas dentales</a>, <a href={ruta('disenoWebTerapeutas', 'es')} className="text-link">para psicólogos</a> y <a href={ruta('disenoWebAbogados', 'es')} className="text-link">para abogados</a>.
         </p>
 
         <h2 className="art-h2">Preguntas frecuentes</h2>
