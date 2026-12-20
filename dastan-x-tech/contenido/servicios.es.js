@@ -20,23 +20,23 @@ const t = {
   // Deben coincidir con el chat (app/api/chat/route.js) y public/llms.txt
   extras: {
     etiqueta: 'Bajo pedido',
-    titulo: 'También ofrecemos',
+    titulo: 'Problemas que también resolvemos',
     // Agrupados como en la carta de servicios. Lo que ya tiene precio en otra parte (Recepcionista, Instagram a Web) no va aquí
     grupos: [
       {
         titulo: 'Automatización e IA',
         items: [
-          { title: 'Automatizaciones con n8n y Make', text: 'conectamos tus herramientas para que las tareas repetidas (avisos, registros, seguimientos) se hagan solas.' },
-          { title: 'Chatbots y agentes de IA', text: 'asistentes para tu web o tu equipo que responden y ejecutan tareas con tu información.' },
-          { title: 'CRM y prospección', text: 'ordenamos tus contactos en un CRM y montamos la búsqueda de clientes nuevos.' },
-          { title: 'Dashboard de facturas', text: 'leemos tus facturas en PDF y te damos un panel con ingresos, gastos, impuestos, balance y tus mejores clientes.' },
+          { title: 'Que las tareas repetidas se hagan solas', text: 'avisos, registros y seguimientos sin que nadie los toque. Son automatizaciones con n8n y Make que conectan tus herramientas.' },
+          { title: 'Que ninguna pregunta se quede sin respuesta', text: 'chatbots y agentes de IA con la información de tu negocio que contestan, guardan el contacto y te avisan cuando hay un cliente interesado.' },
+          { title: 'Que no se te olvide ningún cliente', text: 'tus contactos y seguimientos ordenados en un CRM, y la prospección de clientes nuevos en marcha.' },
+          { title: 'Saber cuánto ganas de verdad', text: 'un dashboard que lee tus facturas en PDF y te muestra ingresos, gastos, impuestos, balance y tus mejores clientes.' },
         ],
       },
       {
         titulo: 'Redes y contenido',
         items: [
           { title: 'Análisis de marca personal', text: 'revisamos tu marca en cuatro fases (¿te encuentran, te entienden, te creen, te contratan?), te decimos dónde se te escapa la gente y qué hacer los próximos 30 días.' },
-          { title: 'Auditoría de Meta Ads', text: 'revisamos tus anuncios activos de Facebook e Instagram y las páginas a las que llevan, y te damos correcciones concretas de texto, oferta y seguimiento.' },
+          { title: 'Que tus anuncios no tiren el dinero', text: 'auditoría de Meta Ads: revisamos tus anuncios activos de Facebook e Instagram y las páginas a las que llevan, y te damos correcciones concretas de texto, oferta y seguimiento.' },
           { title: 'Edición de video', text: 'editamos tus vídeos para redes sociales, con subtítulos y animaciones, listos para publicar.' },
           { title: 'Análisis de canal de YouTube', text: 'miniaturas, títulos, ganchos y los vídeos que mejor te funcionan; te decimos dónde se va la gente y qué grabar después.' },
         ],

@@ -20,7 +20,7 @@ const t = {
   hero: {
     etiqueta: 'Servicio · Diseño web para clínicas dentales',
     titulo: <>Diseño web para clínicas dentales en México, con la <span className="accent-light">cita</span> a un toque.</>,
-    texto: 'Los pacientes comparan clínicas dentales en el móvil antes de llamar. Hacemos la web de tu clínica con tus tratamientos explicados, tu equipo y tus reseñas, y el WhatsApp o el teléfono a un toque para pedir cita.',
+    texto: 'Los pacientes comparan clínicas dentales en el móvil antes de llamar, y cada uno que no te encuentra o no confirma su cita es un hueco en tu agenda. Hacemos la web de tu clínica con tus tratamientos explicados, tu equipo y tus reseñas, y el WhatsApp o el teléfono a un toque para pedir cita.',
     mensajeChat: 'Quiero información sobre una web para mi clínica dental',
     boton: 'Consultar la web de mi clínica',
     tarjetaTitulo: 'Qué recibes',
@@ -62,10 +62,12 @@ const t = {
     ],
   },
   caminos: {
-    titulo: <>Dos formas de empezar la web de tu <span className="accent-light">clínica dental</span></>,
+    titulo: <>Tres formas de empezar la web de tu <span className="accent-light">clínica dental</span></>,
     items: [
       { etiqueta: 'Web nueva', titulo: 'Renovamos la web de tu clínica o te la creamos desde cero', texto: 'Con tu marca real, tus tratamientos explicados y la cita a un toque. Lista en menos de 48 horas desde que tenemos tu marca y tus contenidos.', boton: 'Quiero una web nueva', mensajeChat: 'Quiero una web nueva para mi clínica dental', estilo: 'btn btn-suave' },
       { etiqueta: 'Arreglo exprés', titulo: '¿Ya tienes web? Arreglamos lo urgente', texto: 'Aplicamos en 48 horas las 5 correcciones más urgentes de tu diagnóstico SEO. Si después haces la web nueva, te lo descontamos.', boton: 'Quiero el arreglo exprés', mensajeChat: 'Quiero el Arreglo exprés para la web de mi clínica dental', estilo: 'btn btn-outline-light' },
+      // Paquete (19-dic-2026): los mismos productos con su precio de siempre (web 100 + automatización desde 70 + mantenimiento 35/mes)
+      { etiqueta: 'Agenda llena', titulo: 'Menos huecos en tu agenda', texto: 'Tu web con la cita a un toque y un recordatorio automático por WhatsApp el día antes, para que el paciente confirme o cambie la hora. Cada mes te decimos cuántas citas se pidieron desde la web y cuántas se confirmaron. Desde 170 USD + 35 USD al mes; los mensajes de WhatsApp los cobra Meta aparte, en tu tarjeta.', boton: 'Quiero la agenda llena', mensajeChat: 'Quiero la web con recordatorios de citas por WhatsApp para mi clínica dental', estilo: 'btn btn-outline-light' },
     ],
   },
   faqTitulo: 'Preguntas frecuentes sobre el diseño web para dentistas',

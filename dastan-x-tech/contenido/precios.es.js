@@ -22,7 +22,7 @@ const t = {
         { nombre: 'Diseño web Profesional', clave: 'disenoWeb', precio: '{webProfesional}', texto: 'Hasta 5 páginas, en 5 días hábiles.' },
         { nombre: 'Diseño web Ampliada', clave: 'disenoWeb', precio: 'desde {webAmpliada}', texto: 'De 6 a 12 páginas, con blog o en dos idiomas, de 7 a 10 días hábiles.' },
         { nombre: 'Posicionamiento AEO', clave: 'aeo', precio: '{aeo}', texto: 'Preparamos tu negocio para que ChatGPT y Gemini lo recomienden: ficha de Google, contenido citable y reseñas. De 5 a 7 días.' },
-        { nombre: 'Mantenimiento web', clave: 'disenoWeb', precio: '{mantenimiento}/mes', texto: 'Cada mes revisamos tu web en Search Console y PageSpeed, corregimos errores, hacemos pequeños cambios y te mandamos un informe.' },
+        { nombre: 'Mantenimiento web', clave: 'disenoWeb', precio: '{mantenimiento}/mes', texto: 'Cada mes revisamos tu web en Search Console y PageSpeed, corregimos errores, hacemos pequeños cambios y te mandamos un informe con tus visitas y cómo te encuentran en Google.' },
       ],
     },
     {

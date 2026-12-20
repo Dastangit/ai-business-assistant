@@ -112,7 +112,7 @@ const t = {
       { titulo: 'We start with a free report', texto: 'Before we sell you any service, we review your website and send you your SEO score from 0 to 100 and the 5 most urgent fixes, as a PDF. No website yet? We start by building one.' },
       { titulo: 'We use data to pick the searches worth targeting', texto: 'With Semrush’s tools we see how people search for what you offer and pick the phrases you can really compete for. We build your website, your Google Business Profile and your content around them.' },
       { titulo: 'We make the changes and check them', texto: 'Search Console tells us whether Google already sees your website; PageSpeed, whether it loads fast on mobile and desktop; Is It Agent Ready, whether AI assistants can read it. Nothing is taken for granted until we measure it and show you the proof.' },
-      { titulo: 'We follow up', texto: 'With website maintenance or the Monthly Implementation Plan, we review your data every month and tell you what improved, what didn’t and what to adjust next. No promises of top rankings: just data.' },
+      { titulo: 'Every month, we show you what changed', texto: 'With website maintenance or the Monthly Implementation Plan, we review your data every month and tell you what improved, what didn’t and what to adjust next. No promises of top rankings: just data.' },
     ],
     herramientas: 'Tools we use: Google Search Console · PageSpeed Insights · Semrush · Is It Agent Ready',
   },

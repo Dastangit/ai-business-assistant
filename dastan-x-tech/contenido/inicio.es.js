@@ -114,7 +114,7 @@ const t = {
       { titulo: 'Empezamos con un diagnóstico gratis', texto: 'Antes de venderte algún servicio, revisamos tu web y te mandamos tu puntuación SEO de 0 a 100 y las 5 correcciones más urgentes, en PDF. ¿No tienes web? Empezamos por crearla.' },
       { titulo: 'Elegimos con datos las búsquedas que te convienen', texto: 'Con las herramientas de Semrush vemos cómo busca la gente lo que ofreces y elegimos las frases en las que de verdad puedes competir. Sobre ellas construimos tu web, tu ficha de Google y tu contenido.' },
       { titulo: 'Aplicamos los cambios y los comprobamos', texto: 'Search Console nos dice si Google ya ve tu web; PageSpeed, si carga rápido en el móvil y en el escritorio; Is It Agent Ready, si los asistentes de IA pueden leerla. Nada se da por hecho sin medirlo y presentarte las pruebas.' },
-      { titulo: 'Le damos seguimiento', texto: 'Con el mantenimiento web o la Membresía de Implementación revisamos tus datos cada mes y te contamos qué mejoró, qué no y qué toca ajustar. Sin prometer primeros puestos: con datos.' },
+      { titulo: 'Cada mes, te enseñamos qué cambió', texto: 'Con el mantenimiento web o la Membresía de Implementación revisamos tus datos cada mes y te contamos qué mejoró, qué no y qué toca ajustar. Sin prometer primeros puestos: con datos.' },
     ],
     herramientas: 'Herramientas que usamos: Google Search Console · PageSpeed Insights · Semrush · Is It Agent Ready',
   },
