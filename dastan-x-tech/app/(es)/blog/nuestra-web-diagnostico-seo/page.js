@@ -111,7 +111,7 @@ export default function BlogPost() {
           <a href="/diagnostico-seo-dastanxtech" className="text-link" target="_blank" rel="noopener">Ver nuestro diagnóstico SEO completo →</a>
         </p>
         <p className="art-p">
-          Y si quieres ver cómo queda en una web con más problemas, aquí tienes <a href="/ejemplo-diagnostico-seo" className="text-link" target="_blank" rel="noopener">un ejemplo con un negocio ficticio</a>.
+          Y si quieres ver cómo queda en una web con más problemas, aquí tienes <a href="/ejemplo-diagnostico-seo" className="text-link" target="_blank" rel="noopener">un ejemplo con un negocio ficticio</a>. Y si te interesa la primera revisión que hicimos de nuestra web, la contamos en <a href={ruta('blogAuditamos', 'es')} className="text-link">auditamos nuestra propia web</a>.
         </p>
 
         <div className="art-cta-claro">
