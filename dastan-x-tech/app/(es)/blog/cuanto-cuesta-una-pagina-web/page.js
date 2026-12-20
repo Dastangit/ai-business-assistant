@@ -18,7 +18,7 @@ const DESCRIPCION = 'Cuánto cuesta hacer una página web en 2026 en México (pe
 
 const faq = [
   { q: '¿Cuánto cuesta una página web para un negocio pequeño?', a: 'Depende de quién la haga y de lo que necesite. En DASTAN X-TECH, una web de una página cuesta 100 USD (1,970 MXN en México), precio cerrado, y está lista en menos de 48 horas. Si necesitas algo que no está incluido, como una tienda online, te lo decimos antes de empezar.' },
-  { q: '¿Cuánto cuesta hacer una página web en México?', a: 'Con nosotros, 1,970 MXN por transferencia SPEI. En el mercado, una web sencilla suele costar desde unos pocos miles de pesos, y una tienda online con plantilla puede ir de 18,000 a 40,000 MXN.' },
+  { q: '¿Cuánto cuesta hacer una página web en México?', a: 'Con nosotros, 1,970 MXN por transferencia SPEI. En el mercado, una web sencilla suele costar desde unos pocos miles de pesos, y una plataforma compleja puede llegar a cientos de miles.' },
   { q: '¿Cuánto cuesta una página web en España?', a: 'Con nosotros, 100 USD (menos de 100 € al cambio), pagados con PayPal o por transferencia. En el mercado español, un diseñador independiente suele cobrar entre 300 y 600 € por una web sencilla, y una web corporativa en WordPress ronda los 1.500 a 2.000 €.' },
   { q: '¿Cuánto cuesta renovar la web que ya tengo?', a: 'Lo mismo que crearla: 100 USD. Si solo quieres arreglar lo más urgente, el Arreglo exprés cuesta 49 USD (970 MXN) y aplica en 48 horas las 5 correcciones más urgentes de tu diagnóstico SEO.' },
   { q: '¿Cuánto tarda la web nueva?', a: 'Menos de 48 horas desde que nos das tu marca y tus contenidos: logo, textos, servicios y precios.' },
@@ -95,13 +95,12 @@ export default function BlogPost() {
 
         <h2 className="art-h2">Cuánto cuesta una página web en México</h2>
         <p className="art-p">
-          En México, una web sencilla suele costar desde unos pocos miles de pesos, y una plataforma empresarial compleja puede llegar a cientos de miles. Una tienda online básica con plantilla se mueve, según GoDaddy, entre <strong>18,000 y 40,000 MXN</strong>, más el mantenimiento.
-        </p>
+          En México, una web sencilla suele costar desde unos pocos miles de pesos, y una plataforma empresarial compleja puede llegar a cientos de miles.        </p>
         <p className="art-p">
           Con nosotros, la web de tu negocio cuesta <strong>1,970 MXN</strong>, que pagas en pesos por transferencia SPEI. Si solo quieres arreglar lo más urgente de la web que ya tienes, el Arreglo exprés cuesta <strong>970 MXN</strong>.
         </p>
         <p className="art-fuente">
-          Fuentes: <a href="https://www.godaddy.com/resources/latam/clientes/cuanto-cuesta-una-pagina-web-mexico" className="text-link" rel="noopener" target="_blank">GoDaddy, cuánto cuesta una página web en México</a> y <a href="https://blog.mercately.com/es/cuanto-cuesta-una-pagina-web-guia-de-precios-actualizada-year" className="text-link" rel="noopener" target="_blank">Mercately, guía de precios</a> (consultadas en noviembre de 2026).
+          Fuente: <a href="https://blog.mercately.com/es/cuanto-cuesta-una-pagina-web-guia-de-precios-actualizada-year" className="text-link" rel="noopener" target="_blank">Mercately, guía de precios</a> (consultadas en noviembre de 2026).
         </p>
 
         <h2 className="art-h2">Cuánto cuesta una página web en España</h2>
@@ -146,7 +145,7 @@ export default function BlogPost() {
         <ul className="art-lista-mb">
           <li><strong>Un diagnóstico honesto antes de tocar nada:</strong> si ya tienes web, la analizamos primero y te decimos qué falla y por qué te cuesta clientes.</li>
           <li><strong>Tu marca real:</strong> tu logo, tus colores, tus textos, tus precios y tus reseñas. Nunca inventamos contenido que no sea tuyo.</li>
-          <li><strong>El WhatsApp y el teléfono a un toque</strong>, visibles desde el primer segundo y en el móvil.</li>
+          <li><strong>El WhatsApp y el teléfono a un toque</strong>, visibles desde el primer segundo y en el móvil. Si ya te llegan muchos mensajes, en la <a href="/blog/crm-para-whatsapp" className="text-link">guía de CRM para WhatsApp</a> te contamos cómo organizarlos sin perder clientes.</li>
           <li><strong>Una estructura que Google y la IA entienden:</strong> qué ofreces, dónde y a qué precio, la base para que te encuentren y te recomienden.</li>
         </ul>
 
