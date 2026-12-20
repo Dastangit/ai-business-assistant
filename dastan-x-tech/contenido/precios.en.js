@@ -20,7 +20,7 @@ const t = {
         { nombre: 'Professional Web Design', clave: 'disenoWeb', precio: '{webProfesional}', texto: 'Up to 5 pages, in 5 business days.' },
         { nombre: 'Extended Web Design', clave: 'disenoWeb', precio: 'from {webAmpliada}', texto: '6 to 12 pages, with a blog or in two languages, in 7 to 10 business days.' },
         { nombre: 'AI Search Optimization (AEO)', clave: 'aeo', precio: '{aeo}', texto: 'We get your business ready for ChatGPT and Gemini to recommend it: Google profile, quotable content and reviews. 5 to 7 days.' },
-        { nombre: 'Website maintenance', clave: 'disenoWeb', precio: '{mantenimiento}/month', texto: 'Every month we check your website in Search Console and PageSpeed, fix errors, make small changes and send you a report.' },
+        { nombre: 'Website maintenance', clave: 'disenoWeb', precio: '{mantenimiento}/month', texto: 'Every month we check your website in Search Console and PageSpeed, fix errors, make small changes and send you a report with your visits and how people find you on Google.' },
       ],
     },
     {

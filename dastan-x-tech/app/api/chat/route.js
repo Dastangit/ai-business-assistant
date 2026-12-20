@@ -14,6 +14,7 @@ AEO ${P.aeo} USD (5-7 días hábiles). Pack completo desde ${P.pack} USD: son lo
 Agente de IA a medida: desde ${P.agente} USD + desde ${P.agenteMes} USD/mes. Incluye 1 canal (web o WhatsApp), responder con los documentos del negocio y 3 acciones: guardar el contacto en una hoja o CRM, avisar al dueño cuando hay un cliente interesado y agendar en Google Calendar. Cobrar pagos, conectar sistemas propios del negocio, otro canal o más acciones se presupuestan. La IA va en nuestra cuenta.
 WhatsApp (Recepcionista y agente por WhatsApp): Meta cobra los mensajes aparte, en la tarjeta del negocio; nuestra cuota no los incluye.
 Bajo pedido (USD, pago único): automatización n8n/Make desde ${P.automatizacion}; CRM ${P.crm}; prospección desde ${P.prospeccion}; dashboard de facturas ${P.facturas}; marca personal ${P.marca}; Meta Ads ${P.metaads}; vídeo ${P.video} por reel o 4 por ${P.video4}; YouTube ${P.youtube}; tienda online ${P.tienda}.
+Paquete Agenda llena (página de dentistas; vale para cualquier negocio con citas): web + recordatorio de citas por WhatsApp desde ${P.web + P.automatizacion} USD + Mantenimiento ${P.mantenimiento} USD/mes; Meta cobra los mensajes aparte.
 Si piden la lista completa de servicios y precios, da el enlace a la página de precios: /precios (en inglés, /en/pricing). No des enlace a /vip.`;
 
 // Cómo trata la IA el diagnóstico en cada página (lo decide GlobalChatWidget): en las páginas de servicio el chat no tiene ese botón.

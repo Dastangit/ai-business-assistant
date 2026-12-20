@@ -20,23 +20,23 @@ const t = {
   // Must match the chat (app/api/chat/route.js) and public/llms.txt
   extras: {
     etiqueta: 'On request',
-    titulo: 'We also offer',
+    titulo: 'Other problems we solve',
     // Grouped as in the service menu. Anything already priced elsewhere (Receptionist, Instagram to Website) doesn't go here
     grupos: [
       {
         titulo: 'Automation and AI',
         items: [
-          { title: 'Automations with n8n and Make', text: 'we connect your tools so repetitive tasks (notifications, records, follow-ups) run on their own.' },
-          { title: 'AI chatbots and agents', text: 'assistants for your website or your team that answer and carry out tasks with your information.' },
-          { title: 'CRM and prospecting', text: 'we organize your contacts in a CRM and set up the search for new customers.' },
-          { title: 'Invoice dashboard', text: 'we read your PDF invoices and give you a dashboard with income, expenses, taxes, balance and your best customers.' },
+          { title: 'Repetitive tasks that run on their own', text: 'notifications, records and follow-ups that nobody has to touch. Automations with n8n and Make that connect your tools.' },
+          { title: 'No question left unanswered', text: 'AI chatbots and agents with your business information that answer, save the contact and let you know when a customer is interested.' },
+          { title: 'Never forget a customer', text: 'your contacts and follow-ups organized in a CRM, and prospecting for new customers up and running.' },
+          { title: 'Know what you really earn', text: 'an invoice dashboard that reads your PDF invoices and shows income, expenses, taxes, balance and your best customers.' },
         ],
       },
       {
         titulo: 'Social media and content',
         items: [
           { title: 'Personal brand analysis', text: 'we review your brand in four stages (are you found, understood, trusted, hired?), show you where people drop off and what to do over the next 30 days.' },
-          { title: 'Meta Ads audit', text: 'we review your active Facebook and Instagram ads and the pages they lead to, and give you concrete fixes for copy, offer and tracking.' },
+          { title: 'Ads that don’t waste your money', text: 'a Meta Ads audit: we review your active Facebook and Instagram ads and the pages they lead to, and give you concrete fixes for copy, offer and tracking.' },
           { title: 'Video editing', text: 'we edit your videos for social media, with captions and animations, ready to publish.' },
           { title: 'YouTube channel analysis', text: 'thumbnails, titles, hooks and your best-performing videos; we show you where viewers drop off and what to film next.' },
         ],
