@@ -1,0 +1,261 @@
+/* Tarjeta digital. Las medidas de la tarjeta van en «milímetros de diseño» (--m): la tarjeta mide
+   90 de ancho, como la impresa, y escala con la pantalla. La proporción es la de una tarjeta de pago. */
+
+.pagina {
+  min-height: 100svh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 32px 16px 40px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, 0.22), transparent 60%),
+    #0A090E;
+  color: #F5F4EF;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.escena {
+  width: min(92vw, 470px);
+  container-type: inline-size;
+  perspective: 1400px;
+}
+
+.tarjeta {
+  --m: calc(100cqw / 90);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 85.6 / 54;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.25, 1);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.tarjeta.arrastrando { transition: none; cursor: grabbing; }
+.tarjeta:focus-visible .cara { box-shadow: 0 0 0 3px #2DD4BF, 0 18px 50px rgba(0, 0, 0, 0.55); }
+
+.cara {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: calc(var(--m) * 3.6);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.cara img { display: block; pointer-events: none; -webkit-user-drag: none; }
+.cara h1, .cara h2, .cara h3, .cara p, .cara ul { margin: 0; padding: 0; }
+
+/* Reflejo que sigue al puntero o al arrastre */
+.brillo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--bx) var(--by), rgba(255, 255, 255, 0.16), transparent 45%);
+  mix-blend-mode: soft-light;
+}
+
+/* ---------- Frente ---------- */
+.frente {
+  background: #0A090E;
+  padding: calc(var(--m) * 5) calc(var(--m) * 5) calc(var(--m) * 4.6) calc(var(--m) * 6.4);
+  border: 1px solid rgba(245, 244, 239, 0.08);
+}
+.frente::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--m) * 1.5);
+  background: #A855F7;
+}
+.glow {
+  position: absolute;
+  right: calc(var(--m) * -14);
+  top: calc(var(--m) * -18);
+  width: calc(var(--m) * 52);
+  height: calc(var(--m) * 52);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.3), rgba(168, 85, 247, 0) 68%);
+}
+.marca { position: relative; display: flex; align-items: center; gap: calc(var(--m) * 2); }
+.marca img { height: calc(var(--m) * 5.2); width: auto; }
+.marca span { font-size: calc(var(--m) * 2.35); font-weight: 700; letter-spacing: 0.2em; }
+
+/* Chip de tarjeta de pago, en los colores de la marca */
+.chip {
+  position: absolute;
+  right: calc(var(--m) * 6);
+  top: calc(var(--m) * 5);
+  width: calc(var(--m) * 9.5);
+  height: calc(var(--m) * 7.2);
+  border-radius: calc(var(--m) * 1.4);
+  background: linear-gradient(135deg, #E9D5FF, #A855F7 55%, #7C3AED);
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  padding: calc(var(--m) * 1) calc(var(--m) * 1.2);
+  box-sizing: border-box;
+  gap: calc(var(--m) * 0.5);
+  opacity: 0.9;
+}
+.chip i { border: 1px solid rgba(26, 23, 34, 0.35); border-radius: calc(var(--m) * 0.5); }
+
+.nombre {
+  position: relative;
+  margin-top: calc(var(--m) * 6) !important;
+  font-size: calc(var(--m) * 5);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.cargo {
+  position: relative;
+  margin-top: calc(var(--m) * 1) !important;
+  font-size: calc(var(--m) * 2.5);
+  font-weight: 500;
+  color: #DDD8E8;
+  line-height: 1.3;
+}
+.ed, .titulo em {
+  font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.cargo .ed { color: #F5F4EF; font-size: 1.1em; }
+.cargo b { display: block; color: #C084FC; font-weight: 600; }
+
+.datos {
+  position: absolute;
+  left: calc(var(--m) * 6.4);
+  bottom: calc(var(--m) * 4.6);
+  list-style: none;
+  display: grid;
+  gap: calc(var(--m) * 1.2);
+  font-size: calc(var(--m) * 2.5);
+  font-weight: 500;
+}
+.datos li { display: flex; align-items: center; gap: calc(var(--m) * 1.6); white-space: nowrap; }
+.datos svg, .acciones svg, .pista svg {
+  flex: none;
+  fill: none;
+  stroke: #2DD4BF;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.datos svg { width: calc(var(--m) * 3.3); height: calc(var(--m) * 3.3); }
+
+.qrbox { position: absolute; right: calc(var(--m) * 5); bottom: calc(var(--m) * 4.6); width: calc(var(--m) * 19); text-align: center; }
+.qr { background: #fff; border-radius: calc(var(--m) * 1.4); padding: calc(var(--m) * 1.3); }
+.qr img, .qrWeb img { width: 100%; height: auto; }
+.qrbox p { margin-top: calc(var(--m) * 1) !important; font-size: calc(var(--m) * 2.15); font-weight: 500; color: #DDD8E8; line-height: 1.2; }
+.qrbox p b { color: #2DD4BF; font-weight: 700; }
+
+/* ---------- Reverso ---------- */
+.reverso {
+  transform: rotateY(180deg);
+  background: #F5F4EF;
+  color: #1A1722;
+  padding: calc(var(--m) * 4.4) calc(var(--m) * 4.6) 0 calc(var(--m) * 4.8);
+}
+.cabecera { display: flex; justify-content: space-between; gap: calc(var(--m) * 2.4); }
+.titulo { font-size: calc(var(--m) * 3.3); font-weight: 700; letter-spacing: -0.01em; line-height: 1.12; }
+.titulo em { color: #7C3AED; font-size: 1.08em; }
+.sub { margin-top: calc(var(--m) * 1) !important; font-size: calc(var(--m) * 2.2); font-weight: 500; color: #4A4458; line-height: 1.25; }
+.qrWeb {
+  flex: none;
+  width: calc(var(--m) * 12);
+  height: calc(var(--m) * 12);
+  box-sizing: border-box;
+  padding: calc(var(--m) * 0.8);
+  border-radius: calc(var(--m) * 0.9);
+  border: 1px solid #CFCBD6;
+  background: #fff;
+}
+.servicios {
+  margin-top: calc(var(--m) * 2.6);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(var(--m) * 3);
+  row-gap: calc(var(--m) * 1.9);
+}
+.servicios div { border-left: calc(var(--m) * 0.6) solid #A855F7; padding-left: calc(var(--m) * 1.4); }
+.servicios h3 { font-size: calc(var(--m) * 2.5); font-weight: 700; line-height: 1.15; white-space: nowrap; }
+.servicios p { margin-top: calc(var(--m) * 0.3) !important; font-size: calc(var(--m) * 2.2); font-weight: 500; line-height: 1.2; color: #2E2A38; white-space: nowrap; }
+.pie {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--m) * 10.6);
+  box-sizing: border-box;
+  background: #1A1722;
+  color: #F5F4EF;
+  padding: calc(var(--m) * 1.8) calc(var(--m) * 4.6) 0 calc(var(--m) * 4.8);
+}
+.pie p { font-size: calc(var(--m) * 2.35); font-weight: 500; line-height: 1.3; white-space: nowrap; }
+.pie b { color: #2DD4BF; font-weight: 700; }
+.pie span { color: #DDD8E8; font-size: calc(var(--m) * 2.15); }
+
+/* ---------- Debajo de la tarjeta ---------- */
+.pista {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #C9C4D6;
+}
+.pista svg { width: 18px; height: 18px; }
+
+.acciones {
+  width: min(92vw, 470px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.acciones a, .acciones button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid #322C3D;
+  background: #14121A;
+  color: #F5F4EF;
+  font: 600 15px/1.2 var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+.acciones svg { width: 18px; height: 18px; }
+.acciones a:not(.principal), .acciones button { flex-direction: column; gap: 6px; font-size: 13px; padding: 10px 6px; }
+.acciones .principal { font-size: 16px; min-height: 52px; }
+.acciones a:hover, .acciones button:hover { border-color: #2DD4BF; }
+.acciones a:focus-visible, .acciones button:focus-visible { outline: 3px solid #2DD4BF; outline-offset: 2px; }
+.acciones .principal {
+  grid-column: 1 / -1;
+  background: #2DD4BF;
+  border-color: #2DD4BF;
+  color: #0A090E;
+}
+.acciones .principal svg { stroke: #0A090E; }
+.acciones .principal:hover { background: #5EEAD4; }
+
+.aviso { margin: 0; min-height: 20px; font-size: 14px; color: #2DD4BF; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta { transition: none; }
+}
