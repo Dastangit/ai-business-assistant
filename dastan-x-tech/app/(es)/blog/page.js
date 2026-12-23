@@ -1,3 +1,4 @@
+import MigasJsonLd from '@/components/MigasJsonLd';
 import Pagina from './Pagina';
 import t from '@/contenido/blog.es';
 import { alternates } from '@/lib/i18n';
@@ -20,5 +21,10 @@ const metadata = {
 export const generateMetadata = conImagenHeredada(metadata);
 
 export default function BlogIndexPage() {
-  return <Pagina />;
+  return (
+    <>
+      <MigasJsonLd lang="es" ruta="/blog" titulo="Blog" />
+      <Pagina />
+    </>
+  );
 }

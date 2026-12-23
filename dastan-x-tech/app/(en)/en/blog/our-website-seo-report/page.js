@@ -103,6 +103,11 @@ export default function BlogPost() {
           Finally, we measured speed with PageSpeed Insights, Google&apos;s tool: <strong>98 to 100 for performance on mobile, 100 on desktop</strong>, and 100 for accessibility, best practices and SEO.
         </p>
 
+        <h2 className="art-h2">December 19: 92 out of 100</h2>
+        <p className="art-p">
+          A month later we ran it across all 50 pages of the site, by then with 21 blog posts, and it scored 92. Nothing was stopping Google from indexing or ranking it. The two errors were small: 6 posts were shared on social media with the home page card instead of their own, and the pricing post linked to a source that no longer existed. We fixed both that same night.
+        </p>
+
         <h2 className="art-h2">What code can&apos;t fix</h2>
         <p className="art-p">
           One minor warning remains: a double redirect from <code>http://www</code>, which depends on the hosting and has almost no impact. What&apos;s really missing isn&apos;t on the website but outside it: links from other sites and client reviews. The report tells you whether Google can understand your website; whether it picks you over the competition also depends on what the internet says about you. That&apos;s why, after the report, comes <a href={ruta('aeo', 'en')} className="text-link">AI Search Optimization</a>.

@@ -1,5 +1,6 @@
 // BreadcrumbList para Google y la IA: Inicio › Sección › Página. Solo datos estructurados: no se ve en la página.
 // ruta: canonical relativo de la página (el de alternates()). titulo: su title; se quita el sufijo de la marca.
+// Sin seccion, dos niveles (Inicio › Página): para las páginas de primer nivel, como /precios.
 const BASE = 'https://dastanxtech.com';
 
 const SECCIONES = {
@@ -9,7 +10,8 @@ const SECCIONES = {
 
 export default function MigasJsonLd({ lang, seccion, ruta, titulo }) {
   const s = SECCIONES[lang];
-  const pasos = [s.inicio, s[seccion], [titulo.replace(/\s*\|\s*DASTAN X-TECH$/, ''), ruta]];
+  const pagina = [titulo.replace(/\s*\|\s*DASTAN X-TECH$/, ''), ruta];
+  const pasos = seccion ? [s.inicio, s[seccion], pagina] : [s.inicio, pagina];
   const json = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

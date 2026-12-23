@@ -1,3 +1,4 @@
+import MigasJsonLd from '@/components/MigasJsonLd';
 import t from '@/contenido/historia.es';
 import { alternates } from '@/lib/i18n';
 import { conImagenHeredada } from '@/lib/metadatos';
@@ -18,5 +19,10 @@ const metadata = {
 export const generateMetadata = conImagenHeredada(metadata);
 
 export default function HistoriaLayout({ children }) {
-  return children;
+  return (
+    <>
+      <MigasJsonLd lang="es" ruta="/nuestra-historia" titulo="Nuestra historia" />
+      {children}
+    </>
+  );
 }

@@ -1,3 +1,4 @@
+import MigasJsonLd from '@/components/MigasJsonLd';
 import Pagina from './Pagina';
 import t from '@/contenido/servicios.en';
 import { alternates } from '@/lib/i18n';
@@ -20,5 +21,10 @@ export const generateMetadata = conImagenHeredada(metadata);
 
 // /en/services: same layout as /servicios (components/paginas/Servicios.jsx), copy in contenido/servicios.en.js
 export default function ServicesPage() {
-  return <Pagina />;
+  return (
+    <>
+      <MigasJsonLd lang="en" ruta="/en/services" titulo="Services" />
+      <Pagina />
+    </>
+  );
 }

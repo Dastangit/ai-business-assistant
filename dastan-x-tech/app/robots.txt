@@ -4,8 +4,6 @@
 User-Agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
-Disallow: /vip
-Disallow: /en/vip
 Disallow: /api
 Disallow: /admin
 
