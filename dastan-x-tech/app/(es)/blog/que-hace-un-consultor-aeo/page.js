@@ -4,6 +4,7 @@ import { respuestaAeo } from '@/lib/lexRespuestas';
 import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -25,7 +26,7 @@ const articleJsonLd = {
   dateModified: REVISIONES['/blog/que-hace-un-consultor-aeo'],
   description: 'Qué revisa un consultor AEO para que ChatGPT, Gemini y Perplexity recomienden tu negocio, con nuestra web de ejemplo: nivel 5 en Is It Agent Ready.',
   mainEntityOfPage: 'https://dastanxtech.com/blog/que-hace-un-consultor-aeo',
-  image: 'https://dastanxtech.com/opengraph-image',
+  image: 'https://dastanxtech.com/portadas/que-hace-un-consultor-aeo.png',
 };
 
 const h2 = { fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' };
@@ -57,6 +58,8 @@ export default function BlogPost() {
             Fundador de DASTAN X-TECH · 5 min de lectura
           </p>
         </div>
+
+        <PortadaArticulo slug="que-hace-un-consultor-aeo" />
 
         <p className="art-entrada">
           Un consultor AEO prepara tu negocio para que los asistentes de IA —ChatGPT, Gemini, Perplexity o Claude— lo entiendan, se fíen de él y lo recomienden cuando alguien les pregunta por un servicio como el tuyo. Es el trabajo que hacemos en DASTAN X-TECH. Aquí lo contamos paso a paso, con nuestra propia web como ejemplo.

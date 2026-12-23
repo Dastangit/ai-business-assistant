@@ -2,6 +2,7 @@
 import React from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 
 // English version of /blog/5-senales-web-cuesta-clientes. If the Spanish article changes, change this one too.
@@ -16,7 +17,7 @@ const articleJsonLd = {
   dateModified: REVISIONES['/en/blog/5-signs-your-website-is-losing-customers'],
   description: 'The 5 most common signs that make a visitor leave without booking or buying, and what they look like fixed on our own website.',
   mainEntityOfPage: 'https://dastanxtech.com/en/blog/5-signs-your-website-is-losing-customers',
-  image: 'https://dastanxtech.com/opengraph-image',
+  image: 'https://dastanxtech.com/portadas/5-signs-your-website-is-losing-customers.png',
 };
 
 const h2 = { fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' };
@@ -48,6 +49,8 @@ export default function BlogPost() {
             Founder of DASTAN X-TECH · 5 min read
           </p>
         </div>
+
+        <PortadaArticulo slug="5-signs-your-website-is-losing-customers" />
 
         <p className="art-entrada">
           Before we propose a Digital Business Audit, the first thing we review is the website. These five signs are the ones we see most often. We find them again and again on local business websites, and every one of them can be fixed.

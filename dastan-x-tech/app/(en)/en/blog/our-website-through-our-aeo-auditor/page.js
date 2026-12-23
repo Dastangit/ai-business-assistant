@@ -3,6 +3,7 @@ import React from 'react';
 import { respuestaAeo } from '@/lib/lexRespuestas';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -19,7 +20,7 @@ const articleJsonLd = {
   dateModified: REVISIONES['/en/blog/our-website-through-our-aeo-auditor'],
   description: 'We ran dastanxtech.com through our own AEO auditor: what it measures, what it found, what we fixed and how we went from 94 to 97 out of 100.',
   mainEntityOfPage: 'https://dastanxtech.com/en/blog/our-website-through-our-aeo-auditor',
-  image: 'https://dastanxtech.com/opengraph-image',
+  image: 'https://dastanxtech.com/portadas/our-website-through-our-aeo-auditor.png',
 };
 
 const h2 = { fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' };
@@ -51,6 +52,8 @@ export default function BlogPost() {
             Founder of DASTAN X-TECH · 4 min read
           </p>
         </div>
+
+        <PortadaArticulo slug="our-website-through-our-aeo-auditor" />
 
         <p className="art-entrada">
           For our AI Search Optimization service we built our own auditor: a tool that measures whether ChatGPT, Perplexity, Claude and Gemini can read, understand and cite a website. Before using it with any client, we ran it on <strong>dastanxtech.com</strong>. Here’s what it found, what we fixed and the result.

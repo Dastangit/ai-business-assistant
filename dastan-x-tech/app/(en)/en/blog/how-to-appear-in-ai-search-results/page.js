@@ -4,6 +4,7 @@ import { respuestaAeo } from '@/lib/lexRespuestas';
 import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -45,7 +46,7 @@ const jsonLd = [
     dateModified: REVISIONES['/en/blog/how-to-appear-in-ai-search-results'],
     description: DESCRIPTION,
     mainEntityOfPage: 'https://dastanxtech.com/en/blog/how-to-appear-in-ai-search-results',
-    image: 'https://dastanxtech.com/opengraph-image',
+    image: 'https://dastanxtech.com/portadas/how-to-appear-in-ai-search-results.png',
   },
   {
     '@context': 'https://schema.org',
@@ -85,6 +86,8 @@ export default function BlogPost() {
             Founder of DASTAN X-TECH · 7 min read
           </p>
         </div>
+
+        <PortadaArticulo slug="how-to-appear-in-ai-search-results" />
 
         <p className="art-entrada">
           To appear in AI search results, your website has to be <strong>indexed by the search engine each AI relies on</strong>, open to that AI&apos;s crawler, and written so a sentence can be quoted as an answer. There&apos;s no single &quot;AI index&quot;: Google AI Overviews, ChatGPT, Perplexity, Copilot and Gemini each read from a different place. This guide shows where each one gets its answers and how to check whether your business is there.

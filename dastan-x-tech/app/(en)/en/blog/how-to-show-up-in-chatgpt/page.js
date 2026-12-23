@@ -4,6 +4,7 @@ import { respuestaAeo } from '@/lib/lexRespuestas';
 import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -41,7 +42,7 @@ const jsonLd = [
     dateModified: REVISIONES['/en/blog/how-to-show-up-in-chatgpt'],
     description: DESCRIPTION,
     mainEntityOfPage: 'https://dastanxtech.com/en/blog/how-to-show-up-in-chatgpt',
-    image: 'https://dastanxtech.com/opengraph-image',
+    image: 'https://dastanxtech.com/portadas/how-to-show-up-in-chatgpt.png',
   },
   {
     '@context': 'https://schema.org',
@@ -81,6 +82,8 @@ export default function BlogPost() {
             Founder of DASTAN X-TECH · 6 min read
           </p>
         </div>
+
+        <PortadaArticulo slug="how-to-show-up-in-chatgpt" />
 
         <p className="art-entrada">
           For ChatGPT to recommend your business, it has to be able to <strong>find it, read it and trust it</strong>. The answer can&apos;t be bought: AI names the businesses whose public information is clear, consistent and backed up by other sites. These are the 7 steps we follow, and they work the same for Gemini, Perplexity and Claude.

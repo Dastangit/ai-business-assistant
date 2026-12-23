@@ -4,6 +4,7 @@ import { respuestaAeo } from '@/lib/lexRespuestas';
 import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -19,7 +20,7 @@ const articleJsonLd = {
   dateModified: REVISIONES['/en/blog/what-is-aeo'],
   description: 'What AEO is, how it differs from GEO and SEO, and what the businesses AI recommends have in common, with a real example from Gemini.',
   mainEntityOfPage: 'https://dastanxtech.com/en/blog/what-is-aeo',
-  image: 'https://dastanxtech.com/opengraph-image',
+  image: 'https://dastanxtech.com/portadas/what-is-aeo.png',
 };
 
 export default function BlogPost() {
@@ -48,6 +49,8 @@ export default function BlogPost() {
             Founder of DASTAN X-TECH · 5 min read
           </p>
         </div>
+
+        <PortadaArticulo slug="what-is-aeo" />
 
         <p className="art-entrada">
           More and more people don&apos;t search on Google — they ask ChatGPT, Gemini or Perplexity directly. According to BrightLocal&apos;s 2026 Local Consumer Review Survey, 45% of people have already used this kind of AI tool to find local businesses. AEO (Answer Engine Optimization) means preparing your business so those AIs recommend you first.

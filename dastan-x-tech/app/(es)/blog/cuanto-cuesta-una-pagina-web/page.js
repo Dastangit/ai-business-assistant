@@ -4,6 +4,7 @@ import { respuestaWeb } from '@/lib/lexRespuestas';
 import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -37,7 +38,7 @@ const jsonLd = [
     dateModified: REVISIONES['/blog/cuanto-cuesta-una-pagina-web'],
     description: DESCRIPCION,
     mainEntityOfPage: URL_ARTICULO,
-    image: 'https://dastanxtech.com/opengraph-image',
+    image: 'https://dastanxtech.com/portadas/cuanto-cuesta-una-pagina-web.png',
   },
   {
     '@context': 'https://schema.org',
@@ -78,6 +79,8 @@ export default function BlogPost() {
             Fundador de DASTAN X-TECH · 5 min de lectura
           </p>
         </div>
+
+        <PortadaArticulo slug="cuanto-cuesta-una-pagina-web" />
 
         <p className="art-entrada">
           Una página web para un negocio pequeño puede costar desde unos cientos hasta varios miles de dólares: depende de quién la haga y de lo que necesite. En DASTAN X-TECH, crear o renovar la web de un negocio cuesta <strong>100 USD</strong> (<strong>1,970 MXN</strong> en México), precio cerrado, y está lista en <strong>menos de 48 horas</strong> desde que tenemos tu marca y tus contenidos. Abajo tienes lo que cobra el mercado en México y en España, para que compares.

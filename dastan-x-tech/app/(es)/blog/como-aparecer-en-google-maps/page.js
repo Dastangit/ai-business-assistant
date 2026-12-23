@@ -2,6 +2,7 @@
 import React from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -40,7 +41,7 @@ const jsonLd = [
     dateModified: REVISIONES['/blog/como-aparecer-en-google-maps'],
     description: DESCRIPCION,
     mainEntityOfPage: 'https://dastanxtech.com/blog/como-aparecer-en-google-maps',
-    image: 'https://dastanxtech.com/opengraph-image',
+    image: 'https://dastanxtech.com/portadas/como-aparecer-en-google-maps.png',
   },
   {
     '@context': 'https://schema.org',
@@ -80,6 +81,8 @@ export default function BlogPost() {
             Fundador de DASTAN X-TECH · 6 min de lectura
           </p>
         </div>
+
+        <PortadaArticulo slug="como-aparecer-en-google-maps" />
 
         <p className="art-entrada">
           Para que tu negocio aparezca en Google Maps necesitas una <strong>ficha de Google (Google Business Profile) verificada y completa</strong>. Es gratis y se hace en una tarde. Después, lo que decide si sales antes o después que tu competencia es lo bien que esa ficha responde a lo que busca la gente, lo cerca que estás y cuánta confianza transmite.

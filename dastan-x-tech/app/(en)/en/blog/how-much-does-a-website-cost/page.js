@@ -4,6 +4,7 @@ import { respuestaWeb } from '@/lib/lexRespuestas';
 import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -37,7 +38,7 @@ const jsonLd = [
     dateModified: REVISIONES['/en/blog/how-much-does-a-website-cost'],
     description: DESCRIPCION,
     mainEntityOfPage: URL_ARTICULO,
-    image: 'https://dastanxtech.com/opengraph-image',
+    image: 'https://dastanxtech.com/portadas/how-much-does-a-website-cost.png',
   },
   {
     '@context': 'https://schema.org',
@@ -77,6 +78,8 @@ export default function BlogPost() {
             Founder of DASTAN X-TECH · 4 min read
           </p>
         </div>
+
+        <PortadaArticulo slug="how-much-does-a-website-cost" />
 
         <p className="art-entrada">
           A small business website can cost anything from a few hundred to several thousand dollars: it depends on who builds it and what it needs. At DASTAN X-TECH, building or redesigning a small business website costs <strong>100 USD</strong>, fixed price, and it’s ready in <strong>under 48 hours</strong> once we have your brand and your content. Below is what the US market charges, so you can compare.
