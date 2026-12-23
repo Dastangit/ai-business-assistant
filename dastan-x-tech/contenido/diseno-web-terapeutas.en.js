@@ -46,7 +46,7 @@ const t = {
       { titulo: 'Your approach, in plain words', texto: 'What you help with (anxiety, couples, grief…), how you work and who you work with, written so people recognize themselves. AI assistants need this too, to recommend you when someone asks them for a therapist.' },
       { titulo: 'A private, simple first contact', texto: 'WhatsApp, phone or email one tap away, and a clear explanation of what happens after they write to you. No long forms asking for personal details.' },
       { titulo: 'Fees and format, clear', texto: 'Session length, fees, online or in person, and where you are: fewer back-and-forth messages before the first session.' },
-      { titulo: 'Ready for Google and AI', texto: <>We structure the code and content so Google and AI assistants understand what you offer, where and how. We did it to our own website first: <a href="/en/blog/our-website-seo-report" className="text-link">from 77 to 91 on our SEO report</a>.</> },
+      { titulo: 'Ready for Google and AI', texto: <>We structure the code and content so Google and AI assistants understand what you offer, where and how. We did it to our own website first: <a href="/en/blog/our-website-seo-report" className="text-link">from 77 to 92 on our SEO report</a>.</> },
     ],
   },
   caminos: {

@@ -47,7 +47,7 @@ const t = {
     etiqueta: 'Caso real',
     titulo: 'Se lo hicimos primero a nuestra web',
     texto: 'Pasamos dastanxtech.com por el mismo diagnóstico tres veces: empezó en 77 sobre 100 y, tras las correcciones, llegó a 91.',
-    enlace: 'Leer cómo pasamos de 77 a 91 →',
+    enlace: 'Leer cómo pasamos de 77 a 92 →',
   },
   faqTitulo: 'Preguntas frecuentes',
   faq: [

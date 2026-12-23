@@ -12,12 +12,12 @@ import { ruta } from '@/lib/i18n';
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: 'De 77 a 91: pasamos nuestra web por nuestro diagnóstico SEO',
+  headline: 'De 77 a 92: pasamos nuestra web por nuestro diagnóstico SEO',
   author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Fundador', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' } },
   publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com' },
   datePublished: '2026-11-18',
   dateModified: REVISIONES['/blog/nuestra-web-diagnostico-seo'],
-  description: 'Pasamos dastanxtech.com tres veces por nuestro diagnóstico SEO: qué encontró, qué corregimos y cómo subimos de 77 a 91 sobre 100.',
+  description: 'Pasamos dastanxtech.com tres veces por nuestro diagnóstico SEO: qué encontró, qué corregimos y cómo subimos de 77 a 92 sobre 100.',
   mainEntityOfPage: 'https://dastanxtech.com/blog/nuestra-web-diagnostico-seo',
   image: 'https://dastanxtech.com/portadas/nuestra-web-diagnostico-seo.png',
 };
@@ -42,7 +42,7 @@ export default function BlogPost() {
           Caso de estudio interno · 18 de noviembre de 2026
         </p>
         <h1 className="art-h1">
-          De 77 a 91: pasamos nuestra web por nuestro diagnóstico SEO
+          De 77 a 92: pasamos nuestra web por nuestro diagnóstico SEO
         </h1>
         <div className="byline">
           <div className="byline-avatar" aria-hidden="true">AT</div>

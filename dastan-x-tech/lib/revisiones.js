@@ -6,7 +6,7 @@ export const REVISIONES = {
   '/': '2026-12-05',
   '/servicios': '2026-12-09',
   '/precios': '2026-12-09',
-  '/servicios/diseno-web': '2026-12-05',
+  '/servicios/diseno-web': '2026-12-23',
   '/servicios/diseno-web/clinicas-dentales': '2026-12-09',
   '/servicios/diseno-web/psicologos': '2026-12-05',
   '/servicios/diseno-web/abogados': '2026-12-05',

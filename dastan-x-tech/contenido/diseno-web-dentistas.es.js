@@ -47,7 +47,7 @@ const t = {
       { titulo: 'Cada tratamiento, explicado', texto: 'Limpiezas, blanqueamiento, ortodoncia, implantes: cada tratamiento con lo que incluye y, si decides publicarlos, sus precios o precios desde. Es lo que busca el paciente antes de llamar y lo que citan los asistentes de IA cuando alguien les pide un dentista.' },
       { titulo: 'Pedir cita sin complicaciones', texto: 'WhatsApp y teléfono visibles desde el primer segundo en el móvil, con tu horario y tu dirección con mapa. Si ya usas una agenda online, la enlazamos desde todas las páginas.' },
       { titulo: 'Confianza antes de la primera visita', texto: 'Tu equipo y tu clínica con tus propias fotos, y tus reseñas reales. Nunca hacemos pasar fotos de banco de imágenes por tuyas ni inventamos testimonios.' },
-      { titulo: 'Preparada para Google y la IA', texto: <>Estructuramos el código y el contenido para que Google y los asistentes de IA entiendan qué tratamientos ofreces, dónde y a qué precio. Lo aplicamos primero a nuestra web: <a href="/blog/nuestra-web-diagnostico-seo" className="text-link">de 77 a 91 en nuestro diagnóstico SEO</a>.</> },
+      { titulo: 'Preparada para Google y la IA', texto: <>Estructuramos el código y el contenido para que Google y los asistentes de IA entiendan qué tratamientos ofreces, dónde y a qué precio. Lo aplicamos primero a nuestra web: <a href="/blog/nuestra-web-diagnostico-seo" className="text-link">de 77 a 92 en nuestro diagnóstico SEO</a>.</> },
     ],
   },
   // Bloque por país (7-dic-2026): en Google de MX, CO, ES y AR la primera página de «diseño web para clínicas dentales» son agencias pequeñas de nicho

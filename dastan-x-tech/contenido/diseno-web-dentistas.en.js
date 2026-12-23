@@ -46,7 +46,7 @@ const t = {
       { titulo: 'Every treatment explained', texto: 'Cleanings, whitening, orthodontics, implants: each treatment with what it involves and, if you choose to publish them, its prices or starting prices. That’s what patients look for before they call, and what AI assistants quote when someone asks them for a dentist.' },
       { titulo: 'Booking without friction', texto: 'WhatsApp and phone visible from the first second on mobile, plus your opening hours and your address with a map. If you already use an online booking tool, we link it from every page.' },
       { titulo: 'Trust before the first visit', texto: 'Your team and your clinic with your own photos, and your real reviews. We never pass off stock photos as yours or make up testimonials.' },
-      { titulo: 'Ready for Google and AI', texto: <>We structure the code and content so Google and AI assistants understand which treatments you offer, where and at what price. We did it to our own website first: <a href="/en/blog/our-website-seo-report" className="text-link">from 77 to 91 on our SEO report</a>.</> },
+      { titulo: 'Ready for Google and AI', texto: <>We structure the code and content so Google and AI assistants understand which treatments you offer, where and at what price. We did it to our own website first: <a href="/en/blog/our-website-seo-report" className="text-link">from 77 to 92 on our SEO report</a>.</> },
     ],
   },
   caminos: {
