@@ -2,6 +2,7 @@
 import React from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -18,7 +19,7 @@ const articleJsonLd = {
   dateModified: REVISIONES['/en/blog/we-audited-our-own-website'],
   description: 'We applied our own Digital Business Audit to dastanxtech.com. Here’s what we found, what we’ve already fixed and what’s still pending.',
   mainEntityOfPage: 'https://dastanxtech.com/en/blog/we-audited-our-own-website',
-  image: 'https://dastanxtech.com/opengraph-image',
+  image: 'https://dastanxtech.com/portadas/we-audited-our-own-website.png',
 };
 
 const h2 = { fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' };
@@ -49,6 +50,8 @@ export default function BlogPost() {
             Founder of DASTAN X-TECH · 4 min read
           </p>
         </div>
+
+        <PortadaArticulo slug="we-audited-our-own-website" />
 
         <p className="art-entrada">
           We sell a Digital Business Audit that reviews where a business is losing time and customers, with real evidence, not guesswork. It seemed fair to hold ourselves to the same standard before asking anyone else to. This is what we found on <strong>dastanxtech.com</strong>, without dressing anything up.

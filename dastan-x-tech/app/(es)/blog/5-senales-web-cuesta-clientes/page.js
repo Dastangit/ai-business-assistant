@@ -2,6 +2,7 @@
 import React from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 
 const articleJsonLd = {
@@ -14,7 +15,7 @@ const articleJsonLd = {
   dateModified: REVISIONES['/blog/5-senales-web-cuesta-clientes'],
   description: 'Las 5 señales más comunes que hacen que un visitante se vaya sin reservar ni comprar, y cómo se ven resueltas en nuestra propia web.',
   mainEntityOfPage: 'https://dastanxtech.com/blog/5-senales-web-cuesta-clientes',
-  image: 'https://dastanxtech.com/opengraph-image',
+  image: 'https://dastanxtech.com/portadas/5-senales-web-cuesta-clientes.png',
 };
 
 export default function BlogPost() {
@@ -43,6 +44,8 @@ export default function BlogPost() {
             Fundador de DASTAN X-TECH · 5 min de lectura
           </p>
         </div>
+
+        <PortadaArticulo slug="5-senales-web-cuesta-clientes" />
 
         <p className="art-entrada">
           Antes de proponer una Auditoría Completa de Negocio, lo primero que revisamos es la web. Estas cinco señales son las que más se repiten. Son las que encontramos una y otra vez en webs de negocios locales, y todas tienen arreglo.

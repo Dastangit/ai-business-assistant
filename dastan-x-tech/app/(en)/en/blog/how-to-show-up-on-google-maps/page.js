@@ -2,6 +2,7 @@
 import React from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -40,7 +41,7 @@ const jsonLd = [
     dateModified: REVISIONES['/en/blog/how-to-show-up-on-google-maps'],
     description: DESCRIPCION,
     mainEntityOfPage: 'https://dastanxtech.com/en/blog/how-to-show-up-on-google-maps',
-    image: 'https://dastanxtech.com/opengraph-image',
+    image: 'https://dastanxtech.com/portadas/how-to-show-up-on-google-maps.png',
   },
   {
     '@context': 'https://schema.org',
@@ -81,6 +82,8 @@ export default function BlogPost() {
             Founder of DASTAN X-TECH · 6 min read
           </p>
         </div>
+
+        <PortadaArticulo slug="how-to-show-up-on-google-maps" />
 
         <p className="art-entrada">
           To get your business on Google Maps you need a <strong>verified, complete Google Business Profile</strong>. It’s free and takes an afternoon. After that, whether you show up before or after your competitors depends on how well that profile matches what people search for, how close you are and how much trust it builds.

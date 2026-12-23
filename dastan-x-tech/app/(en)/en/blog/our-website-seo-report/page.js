@@ -2,6 +2,7 @@
 import React from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -18,7 +19,7 @@ const articleJsonLd = {
   dateModified: REVISIONES['/en/blog/our-website-seo-report'],
   description: 'We ran dastanxtech.com through our SEO report three times: what it found, what we fixed and how we went from 77 to 91 out of 100.',
   mainEntityOfPage: 'https://dastanxtech.com/en/blog/our-website-seo-report',
-  image: 'https://dastanxtech.com/opengraph-image',
+  image: 'https://dastanxtech.com/portadas/our-website-seo-report.png',
   inLanguage: 'en',
 };
 
@@ -50,6 +51,8 @@ export default function BlogPost() {
             Founder of DASTAN X-TECH · 4 min read
           </p>
         </div>
+
+        <PortadaArticulo slug="our-website-seo-report" />
 
         <p className="art-entrada">
           Our free SEO report gives a website a score from 0 to 100 and points out the 5 most urgent fixes. Before sending it to any business, we used it on <strong>dastanxtech.com</strong> (the Spanish home page is the one scored): three times, almost two months apart from the first to the last. These are the scores, what it found each time and what we fixed.

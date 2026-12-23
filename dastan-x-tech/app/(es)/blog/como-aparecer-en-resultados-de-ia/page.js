@@ -4,6 +4,7 @@ import { respuestaAeo } from '@/lib/lexRespuestas';
 import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -45,7 +46,7 @@ const jsonLd = [
     dateModified: REVISIONES['/blog/como-aparecer-en-resultados-de-ia'],
     description: DESCRIPCION,
     mainEntityOfPage: 'https://dastanxtech.com/blog/como-aparecer-en-resultados-de-ia',
-    image: 'https://dastanxtech.com/opengraph-image',
+    image: 'https://dastanxtech.com/portadas/como-aparecer-en-resultados-de-ia.png',
   },
   {
     '@context': 'https://schema.org',
@@ -86,6 +87,8 @@ export default function BlogPost() {
             Fundador de DASTAN X-TECH · 7 min de lectura
           </p>
         </div>
+
+        <PortadaArticulo slug="como-aparecer-en-resultados-de-ia" />
 
         <p className="art-entrada">
           Para aparecer en los resultados de búsqueda con IA, tu web tiene que estar <strong>indexada en el buscador del que tira cada IA</strong>, abierta a su robot y escrita para que una frase se pueda citar como respuesta. No existe un único «índice de la IA»: Google AI Overviews, ChatGPT, Perplexity, Copilot y Gemini leen cada uno de un sitio distinto. En esta guía de SEO para IA (lo que en España llaman GEO) verás de dónde saca sus respuestas cada uno y cómo comprobar si tu negocio está ahí.

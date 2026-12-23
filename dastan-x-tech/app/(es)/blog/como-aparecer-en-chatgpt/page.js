@@ -4,6 +4,7 @@ import { respuestaAeo } from '@/lib/lexRespuestas';
 import AvisoServicio from '@/components/AvisoServicio';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -42,7 +43,7 @@ const jsonLd = [
     dateModified: REVISIONES['/blog/como-aparecer-en-chatgpt'],
     description: DESCRIPCION,
     mainEntityOfPage: 'https://dastanxtech.com/blog/como-aparecer-en-chatgpt',
-    image: 'https://dastanxtech.com/opengraph-image',
+    image: 'https://dastanxtech.com/portadas/como-aparecer-en-chatgpt.png',
   },
   {
     '@context': 'https://schema.org',
@@ -82,6 +83,8 @@ export default function BlogPost() {
             Fundador de DASTAN X-TECH · 6 min de lectura
           </p>
         </div>
+
+        <PortadaArticulo slug="como-aparecer-en-chatgpt" />
 
         <p className="art-entrada">
           Para que ChatGPT recomiende tu negocio, tiene que poder <strong>encontrarlo, leerlo y fiarse de él</strong>. La respuesta no se compra: la IA nombra a los negocios cuya información pública es clara, coherente y está respaldada por otros sitios. Estos son los 7 pasos que seguimos, y sirven igual para Gemini, Perplexity y Claude.

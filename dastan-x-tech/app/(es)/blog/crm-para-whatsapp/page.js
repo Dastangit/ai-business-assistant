@@ -2,6 +2,7 @@
 import React from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -39,7 +40,7 @@ const jsonLd = [
     dateModified: REVISIONES['/blog/crm-para-whatsapp'],
     description: DESCRIPCION,
     mainEntityOfPage: 'https://dastanxtech.com/blog/crm-para-whatsapp',
-    image: 'https://dastanxtech.com/opengraph-image',
+    image: 'https://dastanxtech.com/portadas/crm-para-whatsapp.png',
   },
   {
     '@context': 'https://schema.org',
@@ -65,6 +66,8 @@ export default function BlogPost() {
             Fundador de DASTAN X-TECH · 4 min de lectura
           </p>
         </div>
+
+        <PortadaArticulo slug="crm-para-whatsapp" />
 
         <p className="art-entrada">
           Un CRM para WhatsApp es un sistema que <strong>guarda cada conversación junto a la ficha del cliente</strong>: quién escribió, qué pidió, en qué quedaron y cuándo toca volver a hablar. Si en tu negocio se quedan mensajes sin contestar o presupuestos sin seguimiento, eso es lo que viene a resolver.

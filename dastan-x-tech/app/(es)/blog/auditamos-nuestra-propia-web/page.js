@@ -2,6 +2,7 @@
 import React from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -15,7 +16,7 @@ const articleJsonLd = {
   dateModified: REVISIONES['/blog/auditamos-nuestra-propia-web'],
   description: 'Le aplicamos nuestra propia Auditoría Completa de Negocio a dastanxtech.com. Esto fue lo que encontramos, lo que ya corregimos y lo que sigue pendiente.',
   mainEntityOfPage: 'https://dastanxtech.com/blog/auditamos-nuestra-propia-web',
-  image: 'https://dastanxtech.com/opengraph-image',
+  image: 'https://dastanxtech.com/portadas/auditamos-nuestra-propia-web.png',
 };
 
 export default function BlogPost() {
@@ -44,6 +45,8 @@ export default function BlogPost() {
             Fundador de DASTAN X-TECH · 4 min de lectura
           </p>
         </div>
+
+        <PortadaArticulo slug="auditamos-nuestra-propia-web" />
 
         <p className="art-entrada">
           Vendemos una Auditoría Completa de Negocio que revisa dónde un negocio pierde tiempo y clientes, con evidencia real, no suposiciones. Nos pareció justo aplicarnos el mismo estándar antes de pedírselo a nadie más. Esto es lo que encontramos en <strong>dastanxtech.com</strong>, sin adornar nada.

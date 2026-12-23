@@ -2,6 +2,7 @@
 import React from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -18,7 +19,7 @@ const articleJsonLd = {
   dateModified: REVISIONES['/blog/nuestra-web-diagnostico-seo'],
   description: 'Pasamos dastanxtech.com tres veces por nuestro diagnóstico SEO: qué encontró, qué corregimos y cómo subimos de 77 a 91 sobre 100.',
   mainEntityOfPage: 'https://dastanxtech.com/blog/nuestra-web-diagnostico-seo',
-  image: 'https://dastanxtech.com/opengraph-image',
+  image: 'https://dastanxtech.com/portadas/nuestra-web-diagnostico-seo.png',
 };
 
 const h2 = { fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' };
@@ -50,6 +51,8 @@ export default function BlogPost() {
             Fundador de DASTAN X-TECH · 4 min de lectura
           </p>
         </div>
+
+        <PortadaArticulo slug="nuestra-web-diagnostico-seo" />
 
         <p className="art-entrada">
           Nuestro diagnóstico SEO gratis le pone a una web una nota de 0 a 100 y señala las 5 correcciones más urgentes. Antes de mandárselo a ningún negocio, lo usamos con <strong>dastanxtech.com</strong>: tres veces, con casi dos meses entre la primera y la última. Estas son las notas, lo que encontró cada vez y lo que corregimos.

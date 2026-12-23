@@ -3,6 +3,7 @@ import React from 'react';
 import { respuestaAeo } from '@/lib/lexRespuestas';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import PortadaArticulo from '@/components/PortadaArticulo';
 import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
@@ -18,7 +19,7 @@ const articleJsonLd = {
   dateModified: REVISIONES['/blog/perfeccionamos-nuestra-web-auditor-aeo'],
   description: 'Pasamos dastanxtech.com por nuestro propio auditor AEO: qué mide, qué encontró, qué corregimos y cómo pasamos de 94 a 97 sobre 100.',
   mainEntityOfPage: 'https://dastanxtech.com/blog/perfeccionamos-nuestra-web-auditor-aeo',
-  image: 'https://dastanxtech.com/opengraph-image',
+  image: 'https://dastanxtech.com/portadas/perfeccionamos-nuestra-web-auditor-aeo.png',
 };
 
 const h2 = { fontSize: '1.5rem', fontWeight: '600', color: 'var(--ink)', letterSpacing: '-0.01em', marginTop: '2.5rem', marginBottom: '1rem' };
@@ -50,6 +51,8 @@ export default function BlogPost() {
             Fundador de DASTAN X-TECH · 4 min de lectura
           </p>
         </div>
+
+        <PortadaArticulo slug="perfeccionamos-nuestra-web-auditor-aeo" />
 
         <p className="art-entrada">
           Para el Posicionamiento AEO construimos nuestro propio auditor: una herramienta que mide si ChatGPT, Perplexity, Claude y Gemini pueden leer, entender y citar una web. Antes de usarlo con ningún cliente, lo pasamos por <strong>dastanxtech.com</strong>. Esto es lo que encontró, lo que corregimos y el resultado.
