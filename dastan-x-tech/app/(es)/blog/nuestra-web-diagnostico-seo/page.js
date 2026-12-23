@@ -7,7 +7,7 @@ import { REVISIONES } from '@/lib/revisiones';
 import { ruta } from '@/lib/i18n';
 
 // Caso de estudio con fecha: las cifras salen de los diagnósticos SEO del 24 de septiembre y del 18 de noviembre
-// de 2026 (~/Desktop/Prospect/Diagnosticos/dastanxtech-com/, no se publican) y de PageSpeed Insights del 18-nov.
+// de 2026 y del 19 de diciembre (~/Desktop/Prospect/Diagnosticos/dastanxtech-com/, no se publican) y de PageSpeed Insights del 18-nov.
 // Si cambias algo aquí, cambia lo mismo en la versión en inglés.
 const articleJsonLd = {
   '@context': 'https://schema.org',
@@ -101,6 +101,11 @@ export default function BlogPost() {
         </p>
         <p className="art-p">
           Para terminar medimos la velocidad con PageSpeed Insights, la herramienta de Google: <strong>98 a 100 de rendimiento en móvil, 100 en ordenador</strong>, y 100 en accesibilidad, buenas prácticas y SEO.
+        </p>
+
+        <h2 className="art-h2">19 de diciembre: 92 sobre 100</h2>
+        <p className="art-p">
+          Un mes después lo pasamos por las 50 páginas de la web, ya con 21 artículos en el blog, y sacó 92. Nada impedía indexar ni posicionar. Los dos errores eran de detalle: 6 artículos se compartían en redes con la tarjeta de la portada en lugar de la suya, y el artículo de precios enlazaba a una fuente que ya no existía. Los corregimos esa misma noche.
         </p>
 
         <h2 className="art-h2">Lo que no se arregla con código</h2>

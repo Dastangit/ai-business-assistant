@@ -1,6 +1,7 @@
 // Portadas de las entradas del blog: título y categoría que salen en la imagen (lib/portadaBlog.jsx).
 // Se sirven en /portadas/<slug>.png (URL fija, para la portada del artículo y el JSON-LD) y como
-// opengraph-image de cada entrada. Al añadir una entrada nueva, añádela aquí.
+// opengraph-image de cada entrada. Al añadir una entrada nueva, añádela aquí y ejecuta
+// scripts/portadas-estaticas.mjs (copia en public/img/portadas para la portada del artículo).
 export const PORTADAS = {
   '5-signs-your-website-is-losing-customers': { titulo: "5 signs your website is losing you customers", categoria: "Practical guide", alt: "Cover: 5 signs your website is losing you customers" },
   'how-much-does-a-website-cost': { titulo: "How much does a website cost in 2026?", categoria: "Pricing guide", alt: "Cover: How much does a website cost in 2026?" },

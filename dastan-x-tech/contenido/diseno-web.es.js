@@ -3,7 +3,7 @@
 const t = {
   metadata: {
     title: 'Diseño web para negocios y pymes | DASTAN X-TECH',
-    description: 'Renovamos la web de tu negocio con tu marca real, tus servicios, tus precios y tu WhatsApp a un toque.',
+    description: 'Diseño web para negocios y pymes: tu marca real, tus servicios, tus precios y tu WhatsApp a un toque, lista para Google y para la IA.',
     keywords: ['Diseño web para pymes', 'Diseño web para negocios locales', 'Diseño web profesional', 'Posicionamiento AEO'],
     ogTitle: 'Diseño web para negocios y pymes | DASTAN X-TECH',
     ogDescription: 'Diseño de páginas web para negocios y pymes, optimizadas para SEO local y motores de respuesta AEO.',
@@ -16,7 +16,7 @@ const t = {
   },
   hero: {
     etiqueta: 'Servicio · Diseño web',
-    titulo: <>Tu web nueva, con tu marca y tu <span className="accent-light">WhatsApp</span> a un toque.</>,
+    titulo: <>Diseño web para negocios, con tu marca y tu <span className="accent-light">WhatsApp</span> a un toque.</>,
     texto: 'Renovamos la web de tu negocio: tus servicios explicados, tus precios claros y tu WhatsApp siempre visible. Con la estructura que Google y los asistentes de IA necesitan para entender qué ofreces.',
     mensajeChat: 'Quiero información sobre Diseño Web para mi negocio',
     boton: 'Consultar proyecto',

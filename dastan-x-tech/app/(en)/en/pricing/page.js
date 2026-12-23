@@ -1,3 +1,4 @@
+import MigasJsonLd from '@/components/MigasJsonLd';
 import Pagina from './Pagina';
 import t from '@/contenido/precios.en';
 import { alternates } from '@/lib/i18n';
@@ -20,5 +21,10 @@ export const generateMetadata = conImagenHeredada(metadata);
 
 // en/pricing: el diseño está en components/paginas/Precios.jsx, los textos en contenido/precios.en.js y las cifras en lib/precios.js
 export default function PreciosPage() {
-  return <Pagina />;
+  return (
+    <>
+      <MigasJsonLd lang="en" ruta="/en/pricing" titulo="Pricing" />
+      <Pagina />
+    </>
+  );
 }
