@@ -12,12 +12,12 @@ import { ruta } from '@/lib/i18n';
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: 'From 77 to 91: we ran our website through our SEO report',
+  headline: 'From 77 to 92: we ran our website through our SEO report',
   author: { '@type': 'Person', name: 'Agustín Tamayo', alternateName: 'Dastan Tamayo', jobTitle: 'Founder', worksFor: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' } },
   publisher: { '@type': 'Organization', '@id': 'https://dastanxtech.com/#organization', name: 'DASTAN X-TECH', url: 'https://dastanxtech.com/en' },
   datePublished: '2026-11-18',
   dateModified: REVISIONES['/en/blog/our-website-seo-report'],
-  description: 'We ran dastanxtech.com through our SEO report three times: what it found, what we fixed and how we went from 77 to 91 out of 100.',
+  description: 'We ran dastanxtech.com through our SEO report three times: what it found, what we fixed and how we went from 77 to 92 out of 100.',
   mainEntityOfPage: 'https://dastanxtech.com/en/blog/our-website-seo-report',
   image: 'https://dastanxtech.com/portadas/our-website-seo-report.png',
   inLanguage: 'en',
@@ -42,7 +42,7 @@ export default function BlogPost() {
           Internal case study · November 18, 2026
         </p>
         <h1 className="art-h1">
-          From 77 to 91: we ran our website through our SEO report
+          From 77 to 92: we ran our website through our SEO report
         </h1>
         <div className="byline">
           <div className="byline-avatar" aria-hidden="true">AT</div>

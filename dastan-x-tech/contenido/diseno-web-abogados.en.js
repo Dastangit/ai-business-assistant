@@ -46,7 +46,7 @@ const t = {
       { titulo: 'Your practice areas, without jargon', texto: 'Divorce, estates, employment, claims: each area with the cases you handle and what the client can expect, written for people who aren’t lawyers. AI assistants need this too, to recommend you when someone asks them for a lawyer.' },
       { titulo: 'Discreet, simple contact', texto: 'WhatsApp, phone or email one tap away, and a clear explanation of what happens after they write to you. The website doesn’t ask for case details: that conversation happens with you, not in a form.' },
       { titulo: 'First consultation and fees, clear', texto: <>Whether the first consultation is free or paid, how long it lasts, whether you meet online or at your office, and where you are. Fewer calls asking the same thing. For a sense of prices, see <a href="/en/blog/how-much-does-a-website-cost" className="text-link">how much a website costs</a>.</> },
-      { titulo: 'Ready for Google and AI', texto: <>We structure the code and content so Google and AI assistants understand which areas you handle and where you practice. We did it to our own website first: <a href="/en/blog/our-website-seo-report" className="text-link">from 77 to 91 on our SEO report</a>.</> },
+      { titulo: 'Ready for Google and AI', texto: <>We structure the code and content so Google and AI assistants understand which areas you handle and where you practice. We did it to our own website first: <a href="/en/blog/our-website-seo-report" className="text-link">from 77 to 92 on our SEO report</a>.</> },
     ],
   },
   caminos: {

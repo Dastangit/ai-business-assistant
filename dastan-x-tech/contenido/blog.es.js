@@ -28,8 +28,8 @@ const t = {
     },
     {
       clave: 'blogDiagnosticoSeo',
-      title: 'De 77 a 91: pasamos nuestra web por nuestro diagnóstico SEO',
-      excerpt: 'Tres pasadas de nuestro diagnóstico SEO por dastanxtech.com: qué encontró cada vez, qué corregimos y cómo subimos de 77 a 91 sobre 100.',
+      title: 'De 77 a 92: pasamos nuestra web por nuestro diagnóstico SEO',
+      excerpt: 'Tres pasadas de nuestro diagnóstico SEO por dastanxtech.com: qué encontró cada vez, qué corregimos y cómo subimos de 77 a 92 sobre 100.',
       date: '18 de noviembre de 2026',
     },
     {

@@ -45,7 +45,7 @@ const t = {
     etiqueta: 'Real case',
     titulo: 'We tried it on our own website first',
     texto: 'We ran dastanxtech.com through the same report three times: it started at 77 out of 100 and, after the fixes, reached 91.',
-    enlace: 'Read how we went from 77 to 91 →',
+    enlace: 'Read how we went from 77 to 92 →',
   },
   faqTitulo: 'Frequently asked questions',
   faq: [

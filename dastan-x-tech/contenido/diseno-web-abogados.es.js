@@ -46,7 +46,7 @@ const t = {
       { titulo: 'Tus áreas de práctica, sin jerga', texto: 'Divorcios, herencias, despidos, reclamaciones: cada área con los casos que llevas y lo que puede esperar el cliente, escrito para quien no es abogado. Los asistentes de IA también lo necesitan para recomendarte cuando alguien les pide un abogado.' },
       { titulo: 'Un contacto discreto y sencillo', texto: 'WhatsApp, teléfono o correo a un toque, y una explicación clara de qué pasa después de escribirte. La web no pide detalles del caso: eso se habla contigo, no en un formulario.' },
       { titulo: 'Primera consulta y honorarios, claros', texto: <>Si la primera consulta es gratuita o de pago, cuánto dura, si atiendes en línea o en el despacho y dónde estás. Menos llamadas para preguntar lo mismo. Si quieres orientarte con precios, mira <a href="/blog/cuanto-cuesta-una-pagina-web" className="text-link">cuánto cuesta una página web en España</a>.</> },
-      { titulo: 'Preparada para Google y la IA', texto: <>Estructuramos el código y el contenido para que Google y los asistentes de IA entiendan qué áreas llevas y dónde ejerces. Lo aplicamos primero a nuestra web: <a href="/blog/nuestra-web-diagnostico-seo" className="text-link">de 77 a 91 en nuestro diagnóstico SEO</a>.</> },
+      { titulo: 'Preparada para Google y la IA', texto: <>Estructuramos el código y el contenido para que Google y los asistentes de IA entiendan qué áreas llevas y dónde ejerces. Lo aplicamos primero a nuestra web: <a href="/blog/nuestra-web-diagnostico-seo" className="text-link">de 77 a 92 en nuestro diagnóstico SEO</a>.</> },
     ],
   },
   caminos: {

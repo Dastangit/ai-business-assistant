@@ -22,8 +22,8 @@ const t = {
     },
     {
       clave: 'blogDiagnosticoSeo',
-      title: 'From 77 to 91: we ran our website through our SEO report',
-      excerpt: 'Three passes of our SEO report on dastanxtech.com: what it found each time, what we fixed and how we went from 77 to 91 out of 100.',
+      title: 'From 77 to 92: we ran our website through our SEO report',
+      excerpt: 'Three passes of our SEO report on dastanxtech.com: what it found each time, what we fixed and how we went from 77 to 92 out of 100.',
       date: 'November 18, 2026',
     },
     {

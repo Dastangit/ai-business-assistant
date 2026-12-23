@@ -46,7 +46,7 @@ const t = {
       { titulo: 'Tu enfoque, en palabras sencillas', texto: 'En qué ayudas (ansiedad, pareja, duelo…), cómo trabajas y con quién, escrito para que la gente se reconozca. Los asistentes de IA también lo necesitan para recomendarte cuando alguien les pide un psicólogo.' },
       { titulo: 'Un primer contacto privado y sencillo', texto: 'WhatsApp, teléfono o correo a un toque, y una explicación clara de qué pasa después de escribirte. Sin formularios largos que pidan datos personales.' },
       { titulo: 'Tarifas y formato, claros', texto: 'Duración de la sesión, tarifas, en línea o presencial y dónde estás: menos mensajes de ida y vuelta antes de la primera sesión.' },
-      { titulo: 'Preparada para Google y la IA', texto: <>Estructuramos el código y el contenido para que Google y los asistentes de IA entiendan qué ofreces, dónde y cómo. Lo aplicamos primero a nuestra web: <a href="/blog/nuestra-web-diagnostico-seo" className="text-link">de 77 a 91 en nuestro diagnóstico SEO</a>.</> },
+      { titulo: 'Preparada para Google y la IA', texto: <>Estructuramos el código y el contenido para que Google y los asistentes de IA entiendan qué ofreces, dónde y cómo. Lo aplicamos primero a nuestra web: <a href="/blog/nuestra-web-diagnostico-seo" className="text-link">de 77 a 92 en nuestro diagnóstico SEO</a>.</> },
     ],
   },
   caminos: {
