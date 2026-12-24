@@ -95,6 +95,12 @@ const nextConfig = {
   // Páginas que cambiaron de dirección: los enlaces antiguos (Instagram, Google) siguen funcionando
   redirects() {
     return [
+      // Quien escribe la dirección con ñ llega a la página buena (Next compara la ruta ya codificada)
+      {
+        source: `/servicios/${encodeURIComponent('diseño-web')}/:ruta*`,
+        destination: '/servicios/diseno-web/:ruta*',
+        permanent: true,
+      },
       // El muestrario de ocho estilos se retiró (2-dic-2026): el ejemplo vive ahora en Diseño web
       { source: '/muestrario', destination: '/servicios/diseno-web', permanent: true },
       { source: '/muestrario/:ruta*', destination: '/servicios/diseno-web', permanent: true },
