@@ -7,7 +7,7 @@ uniform vec2 uRes,uLook,uAnt,uMI,uMD;uniform vec3 uRot,uDet,uAro,uCuerpo,uMano,u
 uniform float uT,uBlink,uFeliz,uGuino,uSmile,uSusto,uStretch,uY,uDark,uHat;
 // uBI/uBD: ángulo del brazo, largo, giro de la mano, z · uMI/uMD: puño 0-1, pulgar arriba 0-1 · uAro: altura, giro, inclinación
 #define K .86 // tamaño del cuerpo respecto al aro y las manos
-const vec3 CREMA=vec3(.955,.945,.915),TURQ=vec3(.176,.831,.749),TINTA=vec3(.18,.122,.333);
+const vec3 CREMA=vec3(.955,.945,.915),ROJO=vec3(.87,.13,.15),TINTA=vec3(.18,.122,.333);
 float gM,gL=.05; // gL: margen para saltarse piezas lejanas
 mat2 R(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
@@ -91,7 +91,7 @@ void main(){
  float dif=clamp(dot(n,L)*.5+.5,0.,1.),nv=clamp(dot(n,-rd),0.,1.);
  float banda=mix(dif,smoothstep(.34,.62,dif),.5);
  bool aro=abs(m-5.)<.5,cre=m<1.5||abs(m-4.)<.5||m>5.5;
- vec3 base=m<1.5?uCuerpo:m>5.5?uMano:cre?CREMA:abs(m-3.)<.5?TURQ:aro?uDet:uDest;
+ vec3 base=m<1.5?uCuerpo:m>5.5?uMano:cre?CREMA:abs(m-3.)<.5?ROJO:aro?uDet:uDest;
  vec3 som=cre?vec3(.76,.70,.87):vec3(.62,.54,.80);
  vec3 lz=mix(som,vec3(1.04),banda)*mix(vec3(.78,.73,.88),vec3(1.),ao);
  vec3 col=base*lz;
@@ -105,7 +105,7 @@ void main(){
 }`;
 // Poses de un brazo (el izquierdo es su espejo): ángulo · largo · giro de la mano · z · puño · pulgar
 const POSE = {
-  reposo: [-1.33, .40, 0, .08, .5, 0],
+  reposo: [-1.33, .33, 0, .08, .5, 0],
   saludo: [.98, .36, .2, .12, 0, 0],
   pulgar: [.30, .27, -.30, .30, 1, 1],
   arriba: [1.05, .42, .1, .06, 0, 0],
