@@ -701,6 +701,14 @@ a.credencial { color: inherit; text-decoration: underline; text-underline-offset
 }
 .chat-send-btn:hover { color: var(--text); }
 
+.chat-cerrar-btn {
+  display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px;
+  background: none; border: 0; color: var(--text-2); cursor: pointer;
+}
+.chat-cerrar-btn:hover { color: var(--text); background: var(--chat-opcion-activa, var(--border-strong)); }
+/* Sitio para Lex en 3D debajo de la ventana (components/LexEsquina.jsx), donde sin ella va el botón de cerrar */
+.chat-window--lex { margin-bottom: 67px; }
+
 /* Velo detrás del chat: en escritorio no tapa la página; en móvil sí, para centrar la atención */
 .chat-overlay {
   position: fixed;
@@ -960,6 +968,8 @@ html, body { overflow-x: clip; width: 100%; }
     height: min(680px, 75vh);
     z-index: 1000;
   }
+
+  .chat-window--lex { margin-bottom: 12px; }
 
   .chat-overlay {
     background: rgba(7, 5, 10, 0.5);

@@ -1,0 +1,88 @@
+/* Lex en 3D en la esquina (components/LexEsquina.jsx). Se descarga con ella, tras el primer gesto del visitante */
+.esquina {
+  --tarjeta: #FFFFFF; --letra: #1A1722; --trazo: #2B2140; --polvo: #CFCBD6;
+  position: fixed; right: 20px; bottom: 14px; width: 164px; height: 164px; pointer-events: none;
+  transform-origin: 100% 100%; transition: transform 0.4s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.oscuro { --tarjeta: #14121A; --letra: #F5F4EF; --trazo: #C7B3EB; --polvo: #322C3D; }
+.esquina[hidden] { display: none; }
+/* Con el chat abierto: más pequeña, debajo de la ventana y por delante de ella si levanta los brazos */
+.charla { transform: scale(0.6); z-index: 1001; }
+
+/* El botón es algo más pequeño que el dibujo: el aire de alrededor no tapa los enlaces de la página */
+.boton {
+  position: absolute; inset: 14% 12% 8%; border: 0; padding: 0; background: none; border-radius: 40px;
+  cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent;
+}
+.boton:focus-visible { outline: 2px solid var(--trazo); outline-offset: 2px; }
+.lienzo { position: absolute; inset: 0; }
+.lienzo canvas { width: 100%; height: 100%; display: block; }
+.lienzo[data-e='entra'] { animation: vuela 0.8s cubic-bezier(0.3, 0.1, 0.3, 1) both; }
+.lienzo[data-e='aterriza'] { animation: cae 0.42s ease-out; }
+@keyframes vuela { 0% { transform: translate(46vw, -72vh) rotate(38deg) scale(0.45); } 100% { transform: none; } }
+@keyframes cae {
+  0% { transform: scale(1.16, 0.8); transform-origin: 50% 95%; }
+  55% { transform: scale(0.95, 1.06); transform-origin: 50% 95%; }
+  100% { transform: none; transform-origin: 50% 95%; }
+}
+.sombra {
+  position: absolute; left: 30%; right: 30%; bottom: 8px; height: 9px; border-radius: 50%;
+  background: #1A1722; opacity: 0.16; filter: blur(3px);
+}
+.oscuro .sombra { background: #A855F7; opacity: 0.3; }
+.polvo {
+  position: absolute; bottom: 4px; left: 50%; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--polvo); animation: polvo 0.65s ease-out both;
+}
+@keyframes polvo {
+  0% { transform: translate(-50%, 0) scale(0.4); opacity: 0.95; }
+  100% { transform: translate(calc(-50% + var(--x)), var(--y)) scale(1.5); opacity: 0; }
+}
+
+/* Bocadillo: tres puntos salen de la cabeza, crece desde la punta del pico (sin tocarla) y las palabras llegan una a una.
+   data-e: piensa (puntos) → sale → vuelve (a la cabeza) o humo (al hacer scroll) */
+.mente { position: absolute; left: 50px; top: 36px; width: 0; height: 0; }
+.mente > i {
+  position: absolute; width: var(--d); height: var(--d); margin: calc(var(--d) / -2); left: var(--x); top: var(--y);
+  border-radius: 50%; background: var(--tarjeta); border: 1.75px solid var(--trazo); opacity: 0;
+}
+.mente[data-e='piensa'] > i, .mente[data-e='sale'] > i { animation: punto 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) var(--r) both; }
+@keyframes punto {
+  0% { transform: translate(8px, 12px) scale(0); opacity: 0; }
+  40%, 75% { transform: none; opacity: 1; }
+  100% { transform: translate(-3px, -6px) scale(0.6); opacity: 0; }
+}
+.globo {
+  position: absolute; right: -22px; bottom: 17px; width: max-content; padding: 9px 16px 11px;
+  background: var(--tarjeta); color: var(--letra); border: 1.75px solid var(--trazo); border-radius: 18px;
+  font: italic 400 21px/1.08 var(--font-lex), Georgia, serif; letter-spacing: 0.002em; text-align: center; white-space: pre-line;
+  transform-origin: calc(100% - 22px) calc(100% + 17px); opacity: 0;
+}
+.globo b { font-weight: 400; }
+.globo span { display: inline-block; }
+.globo svg { position: absolute; right: 20px; top: calc(100% - 1.75px); width: 26px; height: 18px; overflow: visible; }
+.globo rect { fill: var(--tarjeta); }
+.globo path { fill: var(--tarjeta); stroke: var(--trazo); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: butt; }
+/* Mientras se lee también se puede pulsar; el resto del tiempo no estorba */
+.mente[data-e='sale'] .globo { opacity: 1; pointer-events: auto; cursor: pointer; animation: brota 0.5s cubic-bezier(0.25, 1.35, 0.45, 1) both; }
+.mente[data-e='sale'] .globo span { animation: palabra 0.3s ease-out calc(0.2s + var(--n) * 65ms) both; }
+.mente[data-e='vuelve'] .globo { animation: vuelve 0.22s ease-in both; }
+.mente[data-e='humo'] .globo { animation: humo 0.34s ease-out both; }
+@keyframes brota { 0% { opacity: 0; transform: scale(0.06); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes palabra { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: none; } }
+@keyframes vuelve { 0% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: scale(0.08); } }
+@keyframes humo {
+  0% { opacity: 1; transform: none; filter: none; }
+  100% { opacity: 0; transform: translate(-6px, -18px) scale(1.06); filter: blur(9px); }
+}
+
+@media (max-width: 760px) {
+  .esquina { width: 120px; height: 120px; right: 8px; }
+  .charla { transform: translateY(10px) scale(0.76); }
+  .mente { left: 36px; top: 25px; }
+  .globo { font-size: 19px; padding: 8px 13px 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .esquina, .esquina * { animation: none !important; transition: none !important; }
+}
+@media print { .esquina { display: none; } }
