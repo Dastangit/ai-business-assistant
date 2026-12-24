@@ -157,6 +157,9 @@ function darVida({ lex, esquina, lienzo, mente, boton, frases }) {
   return { despedir, conversar, destruir: () => { salir(); fin.abort(); } };
 }
 
+// Todo diciembre y hasta el 6 de enero, incluido.
+const esNavidad = (f) => f.getMonth() === 11 || (f.getMonth() === 0 && f.getDate() <= 6);
+
 export default function LexEsquina({ abierto, momento, oscuro, lang, diagnostico, texto, botonRef, alPulsar, alListo, alFallar }) {
   const [lista, setLista] = useState(false);
   const esquinaRef = useRef(null);
@@ -174,7 +177,7 @@ export default function LexEsquina({ abierto, momento, oscuro, lang, diagnostico
     lienzo.append(canvas);
     const lex = new Lex(canvas, {
       oscuro,
-      gorro: new Date().getMonth() === 11, // en diciembre lleva gorro de Navidad en lugar de la estrella
+      gorro: esNavidad(new Date()), // gorro de Navidad en lugar de la estrella
       alListo: () => { setLista(true); propsRef.current.alListo(); },
       alFallar: () => propsRef.current.alFallar(),
     });

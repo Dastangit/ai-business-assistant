@@ -50,7 +50,7 @@ float map(vec3 p){
  // anillo: va suelto y llega tarde a cada movimiento
  vec3 o=p-vec3(0.,uAro.x,0.);o.xy=R(uAro.y)*o.xy;o.yz=R(uAro.z)*o.yz;
  u(d,length(vec2(length(o.xz)-.87,o.y))-.019,5.);
- // en diciembre, gorro de Navidad; el resto del año, broche: destello de cuatro puntas pegado a la superficie, gira en su plano
+ // en diciembre y hasta el 6 de enero, gorro de Navidad; el resto del año, broche: destello de cuatro puntas pegado a la superficie, gira en su plano
  vec3 n=normalize(vec3(.52,.62,.62)),X=normalize(cross(vec3(0.,1.,0.),n)),Y=cross(n,X),g=h-n*.665;
  if(uHat<.5){float lb=(length(g)-.2)*K;if(lb>gL)u(d,lb,2.);else{
  g=vec3(dot(g,X),dot(g,Y),dot(g,n)*1.3);g.xy=R(uT*.9)*g.xy;g=abs(g);
