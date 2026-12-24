@@ -1,23 +1,11 @@
 'use client';
 import { useEffect } from 'react';
+import { enviar, leerCampana } from '@/lib/medir';
 
 // Microconversiones (SEO-001): cuenta los clics en enlaces de WhatsApp y de correo de toda la web,
 // con la página donde ocurrieron, en Supabase (eventos_web). Sin cookies ni datos de la persona.
 // Si la visita llega con UTM (?utm_source=youtube&utm_campaign=video), cuenta la visita y apunta la
 // campaña en sus clics. Se recuerda en sessionStorage: se borra al cerrar la pestaña.
-// sendBeacon sigue enviando aunque el clic saque al usuario de la página.
-function enviar(evento) {
-  const datos = JSON.stringify(evento);
-  const blob = new Blob([datos], { type: 'application/json' });
-  if (!navigator.sendBeacon?.('/api/eventos', blob)) {
-    fetch('/api/eventos', { method: 'POST', body: datos, headers: { 'Content-Type': 'application/json' }, keepalive: true }).catch(() => {});
-  }
-}
-
-// El almacenamiento puede estar bloqueado en el navegador: entonces no hay campaña y el resto sigue igual.
-function leerCampana() {
-  try { return sessionStorage.getItem('campana') || undefined; } catch { return undefined; }
-}
 
 export default function MedirContactos() {
   useEffect(() => {

@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { contarAperturaChat } from '@/lib/medir';
 
 // Textos del chat por idioma. Un solo nombre para la asistente (Lex) en todo el chat.
 // pedirDiagnostico y noTengoWebQuiero deben coincidir con BOTONES de app/api/chat/route.js (el prompt los nombra).
@@ -230,6 +231,12 @@ export default function ChatWidget({ couponApplied = false, diagnostico = 'chat'
     };
   }, []);
 
+  const alternar = (abrir) => {
+    if (abrir) contarAperturaChat();
+    setEtiqueta(false);
+    setIsOpen(abrir);
+  };
+
   const handleClearChat = () => {
     setMessages([{ role: 'bot', text: t.saludo }]);
   };
@@ -379,9 +386,9 @@ export default function ChatWidget({ couponApplied = false, diagnostico = 'chat'
       )}
 
       {etiqueta && !isOpen && (
-        <button type="button" className="chat-etiqueta" onClick={() => { setEtiqueta(false); setIsOpen(true); }}>{t.etiqueta}</button>
+        <button type="button" className="chat-etiqueta" onClick={() => alternar(true)}>{t.etiqueta}</button>
       )}
-      <button type="button" className={isOpen ? 'chat-toggle-btn' : 'chat-toggle-btn chat-toggle-btn--llamada'} onClick={() => { setEtiqueta(false); setIsOpen(!isOpen); }} aria-label={isOpen ? t.cerrar : t.abrir}>
+      <button type="button" className={isOpen ? 'chat-toggle-btn' : 'chat-toggle-btn chat-toggle-btn--llamada'} onClick={() => alternar(!isOpen)} aria-label={isOpen ? t.cerrar : t.abrir}>
         {isOpen ? (
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>

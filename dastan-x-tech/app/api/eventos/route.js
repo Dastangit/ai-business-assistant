@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
 
-// Recibe las visitas con UTM y los clics en WhatsApp y en el correo (components/MedirContactos.jsx) y los guarda en eventos_web.
+// Recibe las visitas con UTM, los clics en WhatsApp y en el correo (components/MedirContactos.jsx) y las aperturas del chat
+// (components/ChatWidget.jsx), y los guarda en eventos_web.
 // Los leads del chat no pasan por aquí: los registra /api/leads al guardarlos, para contar solo los válidos.
 // Es pública, así que solo acepta los tipos conocidos y recorta la página y la campaña.
-const TIPOS = ['click_whatsapp', 'click_email', 'visita_utm'];
+const TIPOS = ['click_whatsapp', 'click_email', 'visita_utm', 'abrir_chat'];
 
 export async function POST(request) {
   const body = await request.json().catch(() => null);
