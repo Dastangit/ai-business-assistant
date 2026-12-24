@@ -114,6 +114,15 @@ const botonSecundario = {
   padding: '10px', fontWeight: 600, fontSize: '14px', cursor: 'pointer',
 };
 
+// Primer gesto del visitante: hasta entonces no se carga nada que PageSpeed, que nunca interactúa, pueda medir
+const GESTOS = ['scroll', 'pointermove', 'pointerdown', 'keydown', 'touchstart'];
+function alPrimerGesto(hacer) {
+  const quitar = () => GESTOS.forEach((g) => window.removeEventListener(g, alMoverse));
+  const alMoverse = () => { quitar(); hacer(); };
+  GESTOS.forEach((g) => window.addEventListener(g, alMoverse, { passive: true }));
+  return quitar;
+}
+
 // diagnostico: dónde se pide el diagnóstico SEO gratis en la página actual.
 // 'chat' = botón en el chat; 'final' = botón al final de la página; 'ninguno' = no se ofrece (AEO y sus guías);
 // 'web' = no se ofrece y Lex se centra en el Diseño web (guía de cuánto cuesta una web).
@@ -206,36 +215,60 @@ export default function ChatWidget({ couponApplied = false, diagnostico = 'chat'
 
   // Etiqueta junto a la burbuja: sale 3 s después de que el visitante se mueva por la página (scroll, toque, ratón o
   // tecla), se va sola a los 8 s y solo una vez por visita (si el navegador bloquea sessionStorage, vuelve a salir).
-  // Esperar a ese primer gesto la saca de la carga que mide PageSpeed, que nunca interactúa, y no alarga su Speed Index
+  // Con Lex en 3D no hace falta: habla ella con su bocadillo. Queda para los equipos que no pueden con el 3D
   const [etiqueta, setEtiqueta] = useState(false);
   useEffect(() => {
     let vista = false;
     try { vista = sessionStorage.getItem('chat-etiqueta-vista') === '1'; } catch { /* sin almacenamiento */ }
     if (vista) return undefined;
-    const gestos = ['scroll', 'pointermove', 'pointerdown', 'keydown', 'touchstart'];
     let mostrar;
     let ocultar;
-    const alMoverse = () => {
-      gestos.forEach((g) => window.removeEventListener(g, alMoverse));
+    const quitar = alPrimerGesto(() => {
       mostrar = setTimeout(() => {
         setEtiqueta(true);
         try { sessionStorage.setItem('chat-etiqueta-vista', '1'); } catch { /* sin almacenamiento */ }
       }, 3000);
       ocultar = setTimeout(() => setEtiqueta(false), 11000);
-    };
-    gestos.forEach((g) => window.addEventListener(g, alMoverse, { passive: true }));
+    });
     return () => {
-      gestos.forEach((g) => window.removeEventListener(g, alMoverse));
+      quitar();
       clearTimeout(mostrar);
       clearTimeout(ocultar);
     };
   }, []);
 
+  // Lex en 3D sustituye al botón redondo: se descarga tras el primer gesto, cuando el navegador está libre.
+  // Hasta que está lista, y si el equipo no puede con ella, se queda el botón de siempre
+  const [Lex, setLex] = useState(null);
+  const [lexLista, setLexLista] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    const cargar = () => import('./LexEsquina').then((m) => { if (vivo) setLex(() => m.default); }).catch(() => { /* queda el botón */ });
+    const quitar = alPrimerGesto(() => (window.requestIdleCallback ? window.requestIdleCallback(cargar, { timeout: 1500 }) : setTimeout(cargar, 200)));
+    return () => { vivo = false; quitar(); };
+  }, []);
+
+  // Si el foco estaba en el botón de siempre cuando Lex lo sustituye, pasa a ella (teclado)
+  const botonRef = useRef(null);
+  const lexRef = useRef(null);
+  const teniaFoco = useRef(false);
+  useEffect(() => {
+    if (lexLista && teniaFoco.current) lexRef.current?.focus({ preventScroll: true });
+  }, [lexLista]);
   const alternar = (abrir) => {
     if (abrir) contarAperturaChat();
     setEtiqueta(false);
     setIsOpen(abrir);
   };
+  // La X de la cabecera desaparece con la ventana: el foco vuelve a Lex
+  const cerrarDesdeCabecera = () => { alternar(false); lexRef.current?.focus({ preventScroll: true }); };
+
+  // Qué pasa en el chat, para que Lex reaccione
+  let momento = 'atenta';
+  if (isLoading) momento = 'piensa';
+  else if (messages[messages.length - 1].text === t.sinConexion) momento = 'apenada';
+  else if (input.trim()) momento = 'escribe';
+  else if (leadEnviado) momento = 'feliz';
 
   const handleClearChat = () => {
     setMessages([{ role: 'bot', text: t.saludo }]);
@@ -297,16 +330,25 @@ export default function ChatWidget({ couponApplied = false, diagnostico = 'chat'
     {isOpen && <div className={tono === 'claro' ? 'chat-overlay chat-overlay--claro' : 'chat-overlay'} onClick={() => setIsOpen(false)}></div>}
     <div className={tono === 'claro' ? 'chat-widget chat-widget--claro' : 'chat-widget'}>
       {isOpen && (
-        <div className="chat-window">
+        <div className={lexLista ? 'chat-window chat-window--lex' : 'chat-window'}>
 
           <div className="chat-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <div className="chat-header-dot"></div>
               <div style={{ fontSize: '15px', fontWeight: '600' }}>{t.nombre}</div>
             </div>
-            <button type="button" onClick={handleClearChat} className="chat-clear-btn">
-              {t.limpiar}
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <button type="button" onClick={handleClearChat} className="chat-clear-btn">
+                {t.limpiar}
+              </button>
+              {lexLista && (
+                <button type="button" onClick={cerrarDesdeCabecera} className="chat-cerrar-btn" aria-label={t.cerrar}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="chat-messages" ref={listaRef}>
@@ -385,10 +427,17 @@ export default function ChatWidget({ couponApplied = false, diagnostico = 'chat'
         </div>
       )}
 
-      {etiqueta && !isOpen && (
+      {Lex && (
+        <Lex abierto={isOpen} momento={momento} oscuro={tono !== 'claro'} lang={lang} diagnostico={diagnostico} botonRef={lexRef}
+          texto={isOpen ? t.cerrar : t.abrir} alPulsar={() => alternar(!isOpen)}
+          alListo={() => { teniaFoco.current = document.activeElement === botonRef.current; setLexLista(true); }}
+          alFallar={() => { setLexLista(false); setLex(null); }} />
+      )}
+      {etiqueta && !isOpen && !lexLista && (
         <button type="button" className="chat-etiqueta" onClick={() => alternar(true)}>{t.etiqueta}</button>
       )}
-      <button type="button" className={isOpen ? 'chat-toggle-btn' : 'chat-toggle-btn chat-toggle-btn--llamada'} onClick={() => alternar(!isOpen)} aria-label={isOpen ? t.cerrar : t.abrir}>
+      {!lexLista && (
+      <button ref={botonRef} type="button" className={isOpen ? 'chat-toggle-btn' : 'chat-toggle-btn chat-toggle-btn--llamada'} onClick={() => alternar(!isOpen)} aria-label={isOpen ? t.cerrar : t.abrir}>
         {isOpen ? (
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -401,6 +450,7 @@ export default function ChatWidget({ couponApplied = false, diagnostico = 'chat'
           </svg>
         )}
       </button>
+      )}
     </div>
     </>
   );
