@@ -257,9 +257,27 @@ a.service-card.service-card--light:hover, a.service-card.service-card--light:act
 .vip-idioma { position: absolute; top: 18px; right: 20px; z-index: 20; color: var(--text-2); }
 .vip-idioma a { color: inherit; text-decoration: none; }
 /* Aviso de idioma: barra fina encima de todo, sin tapar la cabecera fija */
-.aviso-idioma { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 14px; padding: 8px 44px 8px 16px; position: relative; font-size: 14px; background: #1A1424; color: var(--text); border-bottom: 1px solid var(--border); }
-.aviso-idioma a { color: var(--action); font-weight: 600; text-decoration: none; }
-.aviso-idioma button { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-2); font-size: 16px; cursor: pointer; padding: 6px; }
+/* Aviso de idioma: mensaje flotante bajo el selector ES | EN; el pico señala el idioma que se ofrece */
+.idioma-ancla { position: relative; display: inline-flex; }
+.aviso-idioma {
+  --pico: 86%; position: absolute; top: calc(100% + 14px); left: var(--pico); transform: translateX(-50%); z-index: 1;
+  display: flex; align-items: center; gap: 14px; padding: 10px 8px 10px 16px; white-space: nowrap; font-size: 14px;
+  background: #1A1424; color: #F5F4EF; border-radius: 12px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+  animation: aviso-idioma-entra 0.3s ease-out both;
+}
+.aviso-idioma--es { --pico: 14%; }
+.aviso-idioma::before {
+  content: ''; position: absolute; left: 50%; top: -6px; width: 14px; height: 14px; margin-left: -7px;
+  background: inherit; border-radius: 3px 0 0; transform: rotate(45deg);
+}
+.site-header .site-header-links .aviso-idioma a { position: relative; padding: 7px 12px; border-radius: 8px; background: #2DD4BF; color: #0B0910; font-weight: 600; }
+.aviso-idioma button { background: none; border: none; color: #C9C5D1; font-size: 16px; cursor: pointer; padding: 8px 10px; }
+@keyframes aviso-idioma-entra { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translateX(-50%); } }
+/* Sin sitio para la frase: queda el botón, que ya dice lo mismo */
+@media (max-width: 900px) {
+  .aviso-idioma { gap: 2px; padding: 6px 4px 6px 6px; }
+  .aviso-idioma span { display: none; }
+}
 /* Cristal grisáceo: deja ver, difuminado, el contenido que pasa por detrás */
 .site-header--light {
   color: var(--ink); border-bottom: 1px solid rgba(26, 23, 34, 0.08); background: rgba(228, 226, 222, 0.55);

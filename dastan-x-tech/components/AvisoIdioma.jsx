@@ -9,25 +9,30 @@ const TEXTOS = {
   es: { texto: 'Esta página también está en español.', enlace: 'Ver en español', cerrar: 'Cerrar' },
 };
 
-// Si el navegador está en el otro idioma, una barra fina lo ofrece. Nunca redirige.
+// El primero de los idiomas del navegador que tengamos; quien no tiene ninguno (francés, alemán…) recibe inglés
+function idiomaPreferido() {
+  const lista = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+  return lista.map((l) => l.toLowerCase().slice(0, 2)).find((l) => l === 'es' || l === 'en') || 'en';
+}
+
+// Si el navegador está en el otro idioma, un mensaje flotante lo ofrece y señala el selector ES | EN de la cabecera
+// (components/SiteHeader.jsx). No mueve el contenido y nunca redirige.
 // En /vip no sale: a la propuesta se llega con un enlace ya en el idioma del cliente.
 // Tampoco en páginas sin pareja en el otro idioma (/admin, 404).
-// Ni en la portada: ahí el selector ES | EN de la cabecera basta y el aviso empujaba el hero hacia abajo.
 export default function AvisoIdioma() {
   const pathname = usePathname() || '/';
   const [destino, setDestino] = useState(null);
 
   useEffect(() => {
     const clave = claveDeRuta(pathname);
-    if (!clave || clave === 'vip' || clave === 'inicio') return;
+    if (!clave || clave === 'vip') return;
     let cerrado = false;
     try { cerrado = localStorage.getItem(CLAVE) === '1'; } catch { /* almacenamiento bloqueado: se vuelve a mostrar */ }
     if (cerrado) return;
-    const prefiere = (navigator.languages?.[0] || navigator.language || '').toLowerCase().slice(0, 2);
-    const lang = idiomaDeRuta(pathname);
+    const prefiere = idiomaPreferido();
     // Se decide en el navegador (idioma y almacenamiento solo existen ahí); antes de montar no se pinta nada
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if ((prefiere === 'en' || prefiere === 'es') && prefiere !== lang) setDestino(prefiere);
+    setDestino(prefiere !== idiomaDeRuta(pathname) ? prefiere : null);
   }, [pathname]);
 
   if (!destino) return null;
@@ -37,7 +42,7 @@ export default function AvisoIdioma() {
     setDestino(null);
   };
   return (
-    <div className="aviso-idioma" lang={destino} role="region" aria-label={t.texto}>
+    <div className={`aviso-idioma aviso-idioma--${destino}`} lang={destino} role="region" aria-label={t.texto}>
       <span>{t.texto}</span>
       <a href={rutaEquivalente(pathname)} hrefLang={destino} onClick={conAncla}>{t.enlace} →</a>
       <button type="button" onClick={cerrar} aria-label={t.cerrar}>✕</button>
