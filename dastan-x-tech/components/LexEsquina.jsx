@@ -52,6 +52,13 @@ function darVida({ lex, tactil, esquina, lienzo, mente, boton, frases }) {
     sessionStorage.setItem(VISTA, '1');
   } catch { /* sin almacenamiento */ }
 
+  // La letra del bocadillo se descarga durante la entrada: si llegaba con la primera frase ya en pantalla, daba un tirón.
+  // Con una red muy lenta no se espera más de 2,5 s
+  const letra = Promise.race([
+    document.fonts.load(`italic 400 21px ${getComputedStyle(esquina).getPropertyValue('--font-lex')}`).catch(() => { /* sale con Georgia */ }),
+    new Promise((sigue) => { setTimeout(sigue, 2500); }),
+  ]);
+
   const callar = (como = 'vuelve') => {
     clearTimeout(turno);
     if (mente.dataset.e === 'sale') mente.dataset.e = como;
@@ -68,7 +75,7 @@ function darVida({ lex, tactil, esquina, lienzo, mente, boton, frases }) {
     }));
     mente.dataset.e = 'piensa';
     lex.idea();
-    turno = setTimeout(() => { mente.dataset.e = 'sale'; alSalir?.(); }, 380);
+    turno = setTimeout(() => { mente.dataset.e = 'sale'; alSalir?.(); }, 280);
   };
   const apuntar = (n, cuando) => {
     dichas = n; proxima = cuando;
@@ -125,7 +132,7 @@ function darVida({ lex, tactil, esquina, lienzo, mente, boton, frases }) {
   const entrar = () => {
     salir();
     const mia = vez;
-    const empezar = () => { if (mia === vez) { activa = true; hablar(); } };
+    const empezar = () => letra.then(() => { if (mia === vez) { activa = true; hablar(); } });
     if (quieto.matches || !volar) { volar = true; empezar(); return; }
     void lienzo.offsetWidth; // reinicia la animación si vuelve a entrar
     // En pantallas táctiles se asoma desde abajo: cruzar la pantalla volando se veía a tirones
@@ -155,12 +162,22 @@ function darVida({ lex, tactil, esquina, lienzo, mente, boton, frases }) {
     sobreBoton = cta;
     if (activa && !encima) lex.hacer(cta ? 'bien' : 'idle');
   }), { passive: true, signal });
+  // Con el scroll se desplaza hacia donde va la página y vuelve al parar. Es CSS: no cuesta un dibujo nuevo
+  let quietud, rumbo = 0;
+  const desplazar = (v) => {
+    const nuevo = Math.abs(v) < 0.05 ? rumbo : Math.sign(v);
+    clearTimeout(quietud);
+    quietud = setTimeout(() => { rumbo = 0; delete lienzo.dataset.scroll; }, 140);
+    if (nuevo === rumbo) return;
+    rumbo = nuevo;
+    lienzo.dataset.scroll = nuevo > 0 ? 'baja' : 'sube';
+  };
   let y0 = scrollY, t0 = performance.now();
   addEventListener('scroll', () => {
     const t = performance.now(), v = (scrollY - y0) / Math.max(t - t0, 8);
     y0 = scrollY; t0 = t; ultimoScroll = t;
     if (antes) return;
-    if (!quieto.matches) lex.scroll(v);
+    if (!quieto.matches) { lex.scroll(v); desplazar(v); }
     if (!activa) return;
     // Si el scroll se lleva la frase antes de poder leerla, no cuenta: la repite al parar
     if (dichaEn && mente.dataset.e === 'sale' && !encima && t - dichaEn < 1500) apuntar(dichas - 1, 0);
@@ -170,7 +187,7 @@ function darVida({ lex, tactil, esquina, lienzo, mente, boton, frases }) {
     vuelve = setTimeout(hablar, 900);
   }, { passive: true, signal });
 
-  return { despedir, conversar, destruir: () => { salir(); fin.abort(); } };
+  return { despedir, conversar, destruir: () => { salir(); clearTimeout(quietud); fin.abort(); } };
 }
 
 // Todo diciembre y hasta el 6 de enero, incluido.

@@ -15,8 +15,15 @@
   cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent;
 }
 .boton:focus-visible { outline: 2px solid var(--trazo); outline-offset: 2px; }
-.lienzo { position: absolute; inset: 0; }
-.lienzo canvas { width: 100%; height: 100%; display: block; }
+.lienzo { position: absolute; inset: 0; will-change: transform; }
+.lienzo canvas {
+  width: 100%; height: 100%; display: block; will-change: transform;
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+/* Mientras se mueve la página, ella también: baja o sube un poco, y al parar vuelve con un rebote */
+.lienzo[data-scroll] canvas { transition: transform 0.22s ease-out; }
+.lienzo[data-scroll='baja'] canvas { transform: translateY(9%) rotate(4deg); }
+.lienzo[data-scroll='sube'] canvas { transform: translateY(-15%) rotate(-4deg); }
 .lienzo[data-e='entra'] { animation: vuela 0.8s cubic-bezier(0.3, 0.1, 0.3, 1) both; }
 .lienzo[data-e='asoma'] { animation: asoma 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
 .lienzo[data-e='aterriza'] { animation: cae 0.42s ease-out; }
@@ -66,8 +73,8 @@
 .globo rect { fill: var(--tarjeta); }
 .globo path { fill: var(--tarjeta); stroke: var(--trazo); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: butt; }
 /* Mientras se lee también se puede pulsar; el resto del tiempo no estorba */
-.mente[data-e='sale'] .globo { opacity: 1; pointer-events: auto; cursor: pointer; animation: brota 0.5s cubic-bezier(0.25, 1.35, 0.45, 1) both; }
-.mente[data-e='sale'] .globo span { animation: palabra 0.3s ease-out calc(0.2s + var(--n) * 65ms) both; }
+.mente[data-e='sale'] .globo { opacity: 1; pointer-events: auto; cursor: pointer; animation: brota 0.4s cubic-bezier(0.25, 1.35, 0.45, 1) both; }
+.mente[data-e='sale'] .globo span { animation: palabra 0.26s ease-out calc(0.12s + var(--n) * 50ms) both; }
 .mente[data-e='vuelve'] .globo { animation: vuelve 0.22s ease-in both; }
 .mente[data-e='humo'] .globo { animation: humo 0.34s ease-out both; }
 @keyframes brota { 0% { opacity: 0; transform: scale(0.06); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } }
@@ -84,8 +91,12 @@
   .mente { left: 32px; top: 22px; }
   .globo { font-size: 19px; padding: 8px 13px 9px; }
 }
-/* Sin desenfoque en pantallas táctiles: esta frase se va justo al empezar el scroll */
-@media (pointer: coarse) { .mente[data-e='humo'] .globo { animation-name: vuelve; } }
+/* Pantallas táctiles: sin desenfoque (esta frase se va justo al empezar el scroll) y el texto sale con el globo,
+   de una pieza: animar cada palabra por separado se veía a tirones */
+@media (pointer: coarse) {
+  .mente[data-e='humo'] .globo { animation-name: vuelve; }
+  .mente[data-e='sale'] .globo span { animation: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .esquina, .esquina * { animation: none !important; transition: none !important; }
 }
