@@ -55,7 +55,8 @@ float map(vec3 p){
  if(uHat<.5){float lb=(length(g)-.2)*K;if(lb>gL)u(d,lb,2.);else{
  g=vec3(dot(g,X),dot(g,Y),dot(g,n)*1.3);g.xy=R(uT*.9)*g.xy;g=abs(g);
  u(d,min(cono(g,vec3(0.),vec3(0.,.17,0.),.062,.012),cono(g,vec3(0.),vec3(.17,0.,0.),.062,.012))*.8*K,2.);}}
- else{vec3 k=h-vec3(-.1,.55,0.);k.xy=R(-.16)*k.xy;float lg=(length(k-vec3(-.1,.22,0.))-.52)*K;if(lg>gL)u(d,lg,3.);else gorro(d,k*K,.8*K);}
+ // el gorro gira alrededor del centro de la cabeza: así el borde se apoya igual por los dos lados
+ else{vec3 k=h;k.xy=R(.2)*k.xy;k.y-=.565;float lg=(length(k-vec3(-.1,.22,0.))-.52)*K;if(lg>gL)u(d,lg,3.);else gorro(d,k*K,.8*K);}
  return d*.92;
 }
 vec3 cara(vec3 q,vec3 col,float luz){
@@ -119,8 +120,8 @@ const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
 export default class Lex {
   // alListo: ya puede dibujarse · alFallar: sin WebGL, sin tarjeta gráfica o demasiado lenta (queda el botón de siempre)
-  constructor(canvas, { oscuro = false, gorro = false, alListo, alFallar } = {}) {
-    Object.assign(this, { c: canvas, oscuro, gorro, alFallar, modo: 'idle', mirada: null, hasta: 0, dir: 0, dirFin: 0, dirIni: 0, m: {}, visible: true, nitidez: 2, lentos: 0, medidos: 0 });
+  constructor(canvas, { oscuro = false, gorro = false, tactil = false, alListo, alFallar } = {}) {
+    Object.assign(this, { c: canvas, oscuro, gorro, tactil, alFallar, modo: 'idle', mirada: null, hasta: 0, dir: 0, dirFin: 0, dirIni: 0, leve: 0, leveFin: 0, quietaHasta: 0, T: 0, foto: false, m: {}, visible: true, nitidez: tactil ? 3 : 2, lentos: 0, medidos: 0 });
     this.quieto = matchMedia('(prefers-reduced-motion: reduce)');
     this.raton = { x: null, y: null };
     this.fin = new AbortController();
@@ -145,7 +146,7 @@ export default class Lex {
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       const a = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
       this.u = {}; U.forEach((n) => { this.u[n] = gl.getUniformLocation(p, n); });
-      this.t0 = this.previo = performance.now(); this.parpadeo = this.t0 + 1800;
+      this.previo = performance.now(); this.parpadeo = this.previo + 1800;
       this.io = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; this.pintado = null; }); this.io.observe(canvas);
       this.raf = requestAnimationFrame(bucle);
       alListo?.();
@@ -157,45 +158,54 @@ export default class Lex {
     this.fin.abort(); cancelAnimationFrame(this.raf); this.io?.disconnect();
     this.gl?.getExtension('WEBGL_lose_context')?.loseContext();
   }
-  // Si el equipo no llega a unos 22 fotogramas por segundo, baja la nitidez y, si ni así, se retira.
-  // El límite deja fuera los 30 fps del modo de ahorro de batería del iPhone, que no son lentitud
+  // Si el equipo no llega a unos 18 fotogramas por segundo, baja un poco la nitidez (nunca tanto que se vea borrosa) y,
+  // si ni así, se queda como una foto nítida que solo cambia con los gestos.
+  // El límite deja fuera los 30 fps del móvil y los del modo de ahorro de batería, que no son lentitud
   vigilar(ms) {
     if (ms > 250) return; // pestaña en segundo plano o un tirón suelto de la página
-    this.medidos++; if (ms > 45) this.lentos++;
+    this.medidos++; if (ms > 55) this.lentos++;
     if (this.medidos < 45) return;
     const lenta = this.lentos > 27; this.medidos = this.lentos = 0;
     if (!lenta) return;
-    if (this.nitidez > 1) this.nitidez = 1; else this.fallar();
+    const minima = this.tactil ? 2 : 1.5;
+    if (this.nitidez > minima) this.nitidez = minima; else this.foto = true;
   }
   // 'saludo' | 'bien' (pulgar y guiño) | 'feliz' (brazos arriba) | 'idle'; ms = 0 lo mantiene
   hacer(modo, ms = 0) { this.modo = modo; this.hasta = ms ? performance.now() + ms : 0; }
   // La estrella da un salto: se le acaba de ocurrir algo
   idea() { if (this.m.ay && !this.quieto.matches) this.m.ay.v += 1.6; }
-  // v > 0: la página baja y ella cae; v < 0: sube. El gesto dura un poco más que el scroll para que se lea
+  // La entrada volando: cae y se agarra al aro
+  caer() { this.dir = 1; this.dirIni = performance.now(); this.dirFin = this.dirIni + 480; }
+  // Scroll de la página (v en px/ms, > 0 si baja): un gesto leve, según la velocidad, que acaba con el scroll.
+  // En pantallas táctiles no se dibuja mientras tanto: la tarjeta gráfica queda entera para mover la página
   scroll(v) {
-    if (Math.abs(v) < .04) return;
-    const d = Math.sign(v), t = performance.now();
-    if (d !== this.dir) { this.dir = d; this.dirIni = t; }
-    this.dirFin = t + 480;
+    const t = performance.now();
+    if (this.tactil) { this.quietaHasta = t + 140; return; }
+    this.leve = Math.max(-1, Math.min(1, v / 3)); this.leveFin = t + 90;
   }
   mu(k, obj, dt, r = 120, a = 14) { const m = this.m[k] ??= { x: obj, v: 0 }; m.v += ((obj - m.x) * r - m.v * a) * dt; m.x += m.v * dt; return m.x; }
   pintar(ahora) {
     if (!this.visible || document.hidden) { this.previo = ahora; return; }
+    if (ahora < this.quietaHasta) { this.previo = ahora; return; }
     if (this.hasta && ahora > this.hasta) this.hacer('idle');
-    if (this.modo === 'idle' && !this.dir && ahora - this.previo < 30) return; // en reposo, 30 fps: gasta la mitad
-    const parado = this.quieto.matches, clave = [this.oscuro, this.gorro, this.modo, this.mirada].join();
+    if (ahora > this.leveFin) this.leve = 0;
+    // En reposo, y siempre en pantallas táctiles, 30 fps: gasta la mitad
+    if ((this.tactil || (this.modo === 'idle' && !this.dir && !this.leve)) && ahora - this.previo < 30) return;
+    const parado = this.quieto.matches || this.foto, clave = [this.oscuro, this.gorro, this.modo, this.mirada, this.c.clientWidth].join();
     if (parado && this.pintado === clave) return;
     if (parado) this.m = {};
     else if (this.modo !== 'idle' || this.dir) this.vigilar(ahora - this.previo);
     if (this.fin.signal.aborted) return;
     const dt = Math.min((ahora - this.previo) / 1000, .033); this.previo = ahora;
-    const T = parado ? 0 : (ahora - this.t0) / 1000;
+    if (!parado) this.T += dt; // tiempo propio: tras una pausa sigue donde estaba, sin saltos
+    const T = parado ? 0 : this.T;
     if (this.dir && ahora > this.dirFin) this.dir = 0;
     const cae = this.dir > 0, sube = this.dir < 0;
     const c = this.c, r = c.getBoundingClientRect(), dpr = Math.min(Math.max(devicePixelRatio || 1, 1.6), this.nitidez);
     const w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr); if (!w) return;
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     // Mira al frente, a la persona; solo sigue el cursor si está cerca (de 60 a 180 px del borde se va soltando)
+    const g = this.mu('g', this.leve, dt, 420, 36); // scroll leve, de -1 (sube) a 1 (baja)
     let lx = Math.sin(T * .5) * .04, ly = Math.sin(T * .37) * .03;
     if (this.mirada) { lx += this.mirada[0]; ly += this.mirada[1]; } // [x, y] de -1 a 1: con el chat abierto atiende a la conversación
     else if (this.raton.x !== null) {
@@ -205,6 +215,7 @@ export default class Lex {
     }
     // Mira hacia donde va: abajo al caer, arriba al subir
     if (cae || sube) { lx *= .25; ly = cae ? -1.15 : 1.15; }
+    ly -= g * .4;
     lx = this.mu('lx', lx, dt, 90, 15); ly = this.mu('ly', ly, dt, 130, 17);
     let bl = 0; const b = ahora - this.parpadeo;
     if (b > 0 && !parado) { bl = Math.sin(Math.min(b / 170, 1) * Math.PI); if (b > 170) this.parpadeo = ahora + 2000 + Math.random() * 3500; }
@@ -214,10 +225,11 @@ export default class Lex {
     if (M === 'feliz') { const k = Math.sin(T * 11); izq[0] += k * .14; der[0] -= k * .14; }
     if (M === 'bien') der[0] += Math.sin(T * 6) * .05;
     if (M === 'idle') { izq[0] += Math.sin(T * 1.7) * .05; der[0] += Math.sin(T * 1.7 + .6) * .05; }
+    izq[0] += Math.abs(g) * .12; der[0] += Math.abs(g) * .12;
     if (sube) { izq = p('abajo'); der = p('abajo'); izq[0] += Math.sin(T * 15) * .03; der[0] += Math.sin(T * 15 + 1) * .03; }
     // El aro: en la cintura; al caer se le escapa por arriba, ella lo agarra y tira de él
     const suelto = cae && ahora - this.dirIni < 230, viento = Math.sin(T * 14);
-    const aY = this.mu('aroY', cae ? (suelto ? 1.0 : .74 + Math.sin(T * 19) * .025) : ARO.cintura + (sube ? -.05 : Math.sin(T * 1.7 - .8) * .02), dt, cae ? 260 : 130, cae ? 20 : 11);
+    const aY = this.mu('aroY', cae ? (suelto ? 1.0 : .74 + Math.sin(T * 19) * .025) : ARO.cintura + (sube ? -.05 : Math.sin(T * 1.7 - .8) * .02) + g * .05, dt, cae ? 260 : 130, cae ? 20 : 11);
     const aG = this.mu('aroG', cae ? viento * .1 : -.17 + Math.sin(T * 1.1) * .04 - lx * .06, dt, 140, 10);
     const aI = this.mu('aroI', cae ? -.2 : sube ? .2 : .32 + Math.sin(T * .9) * .03, dt, 110, 11);
     if (cae) [izq, der] = [-1, 1].map(l => {
@@ -226,7 +238,7 @@ export default class Lex {
     });
     const rig = cae && !suelto ? 420 : 170, fre = cae && !suelto ? 34 : 18;
     const I = izq.map((v, i) => this.mu('i' + i, v, dt, rig, fre)), D = der.map((v, i) => this.mu('d' + i, v, dt, rig, fre));
-    const y = Math.sin(T * 1.7) * .04 + (M === 'feliz' ? Math.abs(Math.sin(T * 6)) * .1 : 0) + (cae ? -.16 : sube ? .1 : 0);
+    const y = Math.sin(T * 1.7) * .04 + (M === 'feliz' ? Math.abs(Math.sin(T * 6)) * .1 : 0) + (cae ? -.16 : sube ? .1 : 0) - g * .03;
     const inclina = cae ? viento * .04 : sube ? 0 : M === 'saludo' ? -.13 : M === 'bien' ? .08 : Math.sin(T * .8) * .03;
     const gl = this.gl, n = this.u;
     gl.viewport(0, 0, w, h); gl.uniform2f(n.uRes, w, h); gl.uniform1f(n.uT, T); gl.uniform2f(n.uLook, lx, ly);

@@ -3,7 +3,7 @@
 // al cambiar el texto de una página, actualiza aquí su fecha y vale para los dos.
 // Si todas las páginas llevan la fecha del día, la señal deja de servir para saber qué cambió.
 export const REVISIONES = {
-  '/': '2026-12-05',
+  '/': '2026-12-26',
   '/servicios': '2026-12-09',
   '/precios': '2026-12-09',
   '/servicios/diseno-web': '2026-12-23',
@@ -26,14 +26,14 @@ export const REVISIONES = {
   '/blog/como-aparecer-en-resultados-de-ia': '2026-12-02',
   '/blog/nuestra-web-diagnostico-seo': '2026-12-23',
   '/nuestra-historia': '2026-12-02',
-  '/privacidad': '2026-12-03',
-  '/condiciones': '2026-12-09',
+  '/privacidad': '2026-12-26',
+  '/condiciones': '2026-12-26',
   // Informe AEO real (public/ejemplo-informe-aeo.html): fecha en que se generó
   '/ejemplo-informe-aeo': '2026-10-03',
   // Diagnóstico SEO real (public/diagnostico-seo-dastanxtech.html): fecha en que se generó
   '/diagnostico-seo-dastanxtech': '2026-12-19',
   // Versión en inglés: fecha en que se escribió su texto
-  '/en': '2026-12-05',
+  '/en': '2026-12-26',
   '/en/services': '2026-12-09',
   '/en/pricing': '2026-12-09',
   '/en/services/web-design': '2026-12-05',
@@ -51,8 +51,8 @@ export const REVISIONES = {
   '/en/blog/how-to-appear-in-ai-search-results': '2026-12-02',
   '/en/blog/our-website-seo-report': '2026-12-23',
   '/en/our-story': '2026-12-02',
-  '/en/privacy': '2026-12-03',
-  '/en/terms': '2026-12-09',
+  '/en/privacy': '2026-12-26',
+  '/en/terms': '2026-12-26',
   '/en/services/web-design/dentists': '2026-12-05',
   '/en/services/web-design/therapists': '2026-12-05',
   '/en/services/web-design/lawyers': '2026-12-05',

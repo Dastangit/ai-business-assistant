@@ -56,13 +56,14 @@ const t = {
     // Cinta móvil bajo la apertura: todos los servicios de un vistazo (la de IA lleva a /servicios)
     cinta: 'Nuestros servicios',
     cintaDiagnostico: 'Diagnóstico SEO gratis',
+    cintaMarketing: 'Marketing y Redes sociales',
     todos: 'Ver todos los servicios →',
     // Sin página propia: cada fila abre el chat con su pregunta. Nombres según lo que busca la gente (Semrush y Google, 28-nov-2026)
     ia: [
       { title: 'Asistente IA de WhatsApp', cta: 'Consultar precio', text: 'Una recepcionista virtual que contesta tu WhatsApp las 24 horas, en un número secundario de tu negocio.', mensaje: 'Quiero información sobre la recepcionista virtual por WhatsApp' },
-      { title: 'Chatbot con IA para tu web', cta: 'Pruébalo aquí', text: 'Responde a cualquier hora las dudas de tus clientes con la información de tu negocio.', mensaje: 'Quiero información sobre el chat automático 24 h para mi web' },
-      { title: 'Automatización de procesos con IA', cta: 'Cuéntanos tu caso', text: 'Recordatorios de citas, seguimiento de presupuestos y petición de reseñas que se hacen solos, con n8n y Make.', mensaje: 'Quiero automatizar procesos de mi negocio' },
-      { title: 'CRM conectado a tu WhatsApp', cta: 'Ver qué incluye', text: 'Tus contactos ordenados en un CRM, unido a tu web y a tu WhatsApp, para no perder ningún cliente.', mensaje: 'Quiero información sobre un CRM para mi negocio' },
+      { title: 'Chatbot con IA para tu web', nombreCinta: 'Chatbot para tu web', cta: 'Pruébalo aquí', text: 'Responde a cualquier hora las dudas de tus clientes con la información de tu negocio.', mensaje: 'Quiero información sobre el chat automático 24 h para mi web' },
+      { title: 'Automatización de procesos con IA', nombreCinta: 'Automatización de procesos', cta: 'Cuéntanos tu caso', text: 'Recordatorios de citas, seguimiento de presupuestos y petición de reseñas que se hacen solos, con n8n y Make.', mensaje: 'Quiero automatizar procesos de mi negocio' },
+      { title: 'CRM para tus clientes', cta: 'Ver qué incluye', text: 'Tus contactos ordenados en un CRM, unido al formulario de tu web, para no perder ningún cliente.', mensaje: 'Quiero información sobre un CRM para mi negocio' },
     ],
     tarjetas: [
       {
@@ -80,6 +81,7 @@ const t = {
         capturaAlt: 'Ejemplo de auditoría de negocio: informe de una clínica dental ficticia con sus notas y cifras',
         label: '02 · Auditoría',
         title: 'Auditoría Completa',
+        nombreCinta: 'Auditoría de Negocio',
         text: 'Sabemos exactamente dónde tu negocio pierde tiempo y dinero, con evidencia, no suposiciones.',
         items: ['Presencia digital sobre 100.', 'Madurez tecnológica sobre 5.', 'Análisis de procesos.', 'Plan de acción por fases.'],
         link: 'Descubre la Auditoría de Negocio →',
@@ -90,6 +92,7 @@ const t = {
         capturaAlt: 'Informe de auditoría AEO de dastanxtech.com con una nota de 97 sobre 100',
         label: '03 · IA y AEO',
         title: 'Posicionamiento AEO',
+        nombreCinta: 'Posicionamiento para Google y la IA',
         text: 'Que la Inteligencia Artificial recomiende tu negocio, no solo las búsquedas en Google.',
         items: ['Ficha de Google y redes ordenadas.', 'Contenido citable por IA.', 'Reseñas y señales de confianza.'],
         link: 'Conoce el Posicionamiento AEO →',
@@ -128,7 +131,7 @@ const t = {
       { p: '¿Cuánto cuesta una página web?', r: 'Nuestro Diseño web cuesta 100 USD (1,970 MXN en México), pago único: renovamos tu web con tu marca real, tus servicios y tu WhatsApp a un toque.', enlace: { clave: 'blogPrecioWeb', texto: 'Cuánto cuesta una página web en 2026 →' } },
       { p: '¿Ofrecen mantenimiento web?', r: 'Sí, por 35 USD al mes, sin permanencia: cada mes revisamos tu web en Search Console y PageSpeed, corregimos errores, hacemos pequeños cambios y te mandamos un informe con qué mejoró y qué toca ajustar. No prometemos posiciones: te damos los datos.', enlace: { clave: 'disenoWeb', texto: 'Más sobre el Diseño web →' } },
     { p: '¿Cuánto cuesta un chatbot para WhatsApp?', r: 'El Asistente IA de WhatsApp cuesta 150 USD de instalación y 39 USD al mes; el chat automático 24 h para tu web, 49 USD de instalación y 15 USD al mes. Sin permanencia: si un mes no pagas, el servicio se pausa.' },
-      { p: '¿Qué se puede automatizar en un negocio pequeño?', r: 'Lo que se repite cada día: recordatorios de citas, seguimiento de presupuestos, petición de reseñas o pasar los contactos de tu web y tu WhatsApp a un CRM. Una automatización puntual cuesta desde 70 USD, pago único, y se instala en tus propias cuentas.' },
+      { p: '¿Qué se puede automatizar en un negocio pequeño?', r: 'Lo que se repite cada día: recordatorios de citas, seguimiento de presupuestos, petición de reseñas o pasar los contactos de tu web a un CRM. Una automatización puntual cuesta desde 70 USD, pago único, y se instala en tus propias cuentas.' },
       { p: '¿Cómo hago que mi negocio aparezca en ChatGPT?', r: 'La IA recomienda a los negocios que entiende y en los que confía: una web clara que pueda citar, una ficha de Google completa y reseñas. A eso lo llamamos Posicionamiento AEO.', enlace: { clave: 'blogChatgpt', texto: 'Cómo aparecer en ChatGPT →' } },
       { p: '¿Trabajan con negocios fuera de México?', r: 'Sí. Trabajamos 100 % en remoto con negocios de México, Colombia, Estados Unidos, España y el resto del mundo. En México pagas en pesos por SPEI; fuera, por PayPal en USD o transferencia.' },
     ],

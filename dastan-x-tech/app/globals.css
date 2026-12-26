@@ -139,12 +139,12 @@ p { text-wrap: pretty; }
 .btn-primary:hover { background: var(--action-hover); }
 .btn-secondary { color: var(--text); border-color: var(--border-strong); font-weight: 500; }
 .btn-secondary:hover { border-color: var(--action); }
-/* Versiones para fondo claro */
-.btn-outline-light { color: var(--ink); border-color: var(--border-light); font-weight: 500; }
-.btn-outline-light:hover { border-color: var(--ink); }
-/* Botón principal en fondo claro: lavanda claro (antes casi negro, demasiado contraste sobre crema) */
-.btn-suave { background: #ECE6F8; color: #2E1F55; border-color: #D5CAEE; }
-.btn-suave:hover { background: #E1D8F4; border-color: #C4B5EA; }
+/* Versiones para fondo claro. El principal va relleno de violeta y el secundario en lavanda con borde violeta:
+   antes eran lavanda muy claro y solo borde gris, y pasaban desapercibidos sobre crema */
+.btn-outline-light { background: #E9E0FA; color: #4C1D95; border-color: var(--brand-on-light); }
+.btn-outline-light:hover { background: #DCCEF7; }
+.btn-suave { background: var(--brand-on-light); color: #FFFFFF; }
+.btn-suave:hover { background: #6D28D9; }
 .btn-block { width: 100%; }
 
 /* Enlace de texto con flecha */
@@ -284,6 +284,8 @@ a.service-card.service-card--light:hover, a.service-card.service-card--light:act
   -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header--light { background: rgba(232, 231, 227, 0.96); } }
+/* En móvil, fondo casi opaco: el cristal obliga a desenfocar lo que pasa por detrás en cada fotograma del scroll */
+@media (max-width: 900px), (pointer: coarse) { .site-header--light { background: rgba(232, 231, 227, 0.97); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .site-header--light .site-header-links a { color: var(--ink-2); opacity: 1; }
 .site-header--light .site-header-links a:hover { color: var(--ink); }
 .site-header--dark { color: var(--text); background: rgba(7, 5, 10, 0.82); }
@@ -1291,6 +1293,15 @@ html, body { overflow-x: clip; width: 100%; }
   .ed-anim .ed-h2:not(.is-visto) .ed-palabra-r { opacity: 0; transform: translateY(0.45em); filter: blur(6px); }
   .ed-anim .ed-h2.is-visto .ed-palabra-r { animation: ed-palabra 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 45ms); }
 }
+/* En móvil, sin desenfoques y más deprisa: animar «filter» en cada bloque frenaba el scroll */
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px), (prefers-reduced-motion: no-preference) and (pointer: coarse) {
+  .ed-palabra, .ed-anim .ed-h2.is-visto .ed-palabra-r { animation-name: ed-palabra-ligera; }
+  .ed-anim .ed-revela:not(.ed-h2):not(.is-visto), .ed-anim .ed-h2:not(.is-visto) .ed-palabra-r { filter: none; }
+  .ed-anim .ed-revela.is-visto:not(.ed-h2) { animation: ed-revela-ligera 0.45s ease-out backwards; animation-delay: calc(var(--r, 0) * 50ms); }
+  .ed-anim .ed-h2.is-visto .ed-palabra-r { animation-duration: 0.45s; animation-delay: calc(var(--i) * 20ms); }
+}
+@keyframes ed-palabra-ligera { from { opacity: 0.01; transform: translateY(0.45em); } to { opacity: 1; transform: none; } }
+@keyframes ed-revela-ligera { from { opacity: 0.01; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes ed-palabra { from { opacity: 0.01; transform: translateY(0.45em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes ed-revela { from { opacity: 0.01; transform: translateY(24px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes ed-sube { from { opacity: 0.01; transform: translateY(28px); } to { opacity: 1; transform: none; } }

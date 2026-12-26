@@ -26,7 +26,7 @@ const organizationJsonLd = {
     addressRegion: 'Puebla',
     addressCountry: 'MX',
   },
-  email: 'dastanxtech.services@gmail.com',
+  email: 'contacto@dastanxtech.com',
   telephone: '+1-605-500-3653',
   founder: {
     '@type': 'Person',
@@ -60,7 +60,7 @@ const organizationJsonLd = {
     '@type': 'ContactPoint',
     contactType: 'customer service',
     telephone: '+1-605-500-3653',
-    email: 'dastanxtech.services@gmail.com',
+    email: 'contacto@dastanxtech.com',
     availableLanguage: ['es', 'en'],
   },
 };

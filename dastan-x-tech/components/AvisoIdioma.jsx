@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { idiomaDeRuta, rutaEquivalente, claveDeRuta, conAncla } from '@/lib/i18n';
 
-const CLAVE = 'aviso-idioma-cerrado';
+const CLAVE = 'aviso-idioma-cerrado-en'; // cuándo se cerró: vuelve a salir pasados 30 días
+const DESCANSO = 30 * 24 * 60 * 60 * 1000;
 const TEXTOS = {
   en: { texto: 'This page is also in English.', enlace: 'View in English', cerrar: 'Close' },
   es: { texto: 'Esta página también está en español.', enlace: 'Ver en español', cerrar: 'Cerrar' },
@@ -27,7 +28,7 @@ export default function AvisoIdioma() {
     const clave = claveDeRuta(pathname);
     if (!clave || clave === 'vip') return;
     let cerrado = false;
-    try { cerrado = localStorage.getItem(CLAVE) === '1'; } catch { /* almacenamiento bloqueado: se vuelve a mostrar */ }
+    try { cerrado = Date.now() - Number(localStorage.getItem(CLAVE)) < DESCANSO; } catch { /* almacenamiento bloqueado: se vuelve a mostrar */ }
     if (cerrado) return;
     const prefiere = idiomaPreferido();
     // Se decide en el navegador (idioma y almacenamiento solo existen ahí); antes de montar no se pinta nada
@@ -38,7 +39,7 @@ export default function AvisoIdioma() {
   if (!destino) return null;
   const t = TEXTOS[destino];
   const cerrar = () => {
-    try { localStorage.setItem(CLAVE, '1'); } catch { /* sin almacenamiento: solo se cierra ahora */ }
+    try { localStorage.setItem(CLAVE, String(Date.now())); } catch { /* sin almacenamiento: solo se cierra ahora */ }
     setDestino(null);
   };
   return (

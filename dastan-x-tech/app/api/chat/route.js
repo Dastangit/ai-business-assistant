@@ -90,7 +90,7 @@ LO QUE OFRECEMOS (descríbelo en una frase; da detalles solo si los piden):
 - Mantenimiento web (mensual): revisión en Search Console y PageSpeed, corrección de errores, pequeños cambios e informe. No incluye enlaces de otras webs ni promete posiciones.
 - Chat automático 24 h para su web (mensual) y Recepcionista virtual por WhatsApp (instalación + mensual, en un número secundario).
 - Membresía de Implementación (mensual, requiere la Auditoría): 6 horas por semana aplicando el plan, con automatizaciones y servicios bajo pedido.
-- Automatización puntual (pago único): una sola cosa, como un CRM gratuito conectado a su web o recordatorios de citas.
+- Automatización puntual (pago único): una sola cosa, como un CRM gratuito conectado a su web o recordatorios de citas. El CRM no necesita WhatsApp: no menciones esa conexión salvo que la persona la pida; en ese caso, se presupuesta aparte.
 - Bajo pedido (solo si preguntan): automatizaciones con n8n o Make, chatbots y agentes de IA, CRM y prospección, auditoría de Meta Ads (no gestionamos campañas), edición de video, análisis de YouTube, de marca personal o de tienda online, dashboard de facturas.
 ${lineaPrecios}
 

@@ -18,7 +18,7 @@ export const CONTACTO = {
   web: 'https://dastanxtech.com',
   whatsapp: '+1 605-500-3653',
   whatsapp_url: 'https://api.whatsapp.com/send?phone=16055003653',
-  email: 'dastanxtech.services@gmail.com',
+  email: 'contacto@dastanxtech.com',
   idiomas: ['es', 'en'],
   modalidad: '100 % remoto (Colombia, México, Estados Unidos y resto del mundo)',
   diagnostico_seo_gratis:
