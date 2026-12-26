@@ -9,7 +9,7 @@ import s from './LexEsquina.module.css';
 
 // Frases del bocadillo, con los saltos de línea a mano para que quepa junto a Lex.
 // Van según lo que ofrece el chat en cada página (prop `diagnostico` de ChatWidget): fuera de 'chat' no se nombra el diagnóstico.
-// La segunda de cada lista es la única que sale en móvil.
+// La segunda de cada lista es la única que sale con movimiento reducido.
 const FRASES = {
   es: {
     clic: '¡Haz clic\nen mí!',
@@ -32,23 +32,25 @@ const DICHAS = 'lex-frases'; // cuántas frases lleva en esta visita: los enlace
 // Hacia dónde mira en cada momento del chat, que queda arriba a su izquierda
 const MIRADAS = { atenta: [-0.5, 0.6], escribe: [-0.85, 0.35], piensa: [0.45, 0.85], feliz: [-0.4, 0.5], apenada: [-0.3, -0.7] };
 const PROXIMA = 'lex-proxima'; // hora a partir de la que puede volver a hablar, también en la página siguiente
-const pausa = () => 15000 + Math.random() * 5000; // de una frase a la siguiente, de 15 a 20 s
+// De una frase a la siguiente, de 15 a 20 s; en móvil, de 25 a 30, porque el bocadillo cae sobre el texto
+const pausa = (movil) => (movil ? 25000 : 15000) + Math.random() * 5000;
+const VISTA = 'lex-vista'; // ya ha entrado en esta visita: en las páginas siguientes (y al cambiar de idioma) no vuelve a volar
 
 // Todo lo que pasa fuera de React: la entrada, las frases y los gestos. frases() devuelve las de la página actual
-function darVida({ lex, esquina, lienzo, mente, boton, frases }) {
+function darVida({ lex, tactil, esquina, lienzo, mente, boton, frases }) {
   const fin = new AbortController();
   const { signal } = fin;
   const texto = mente.querySelector('b');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
-  // En móvil y tableta el bocadillo cae sobre el texto: una sola frase por visita (y con movimiento reducido también)
-  const pocas = matchMedia('(max-width: 1023px), (prefers-reduced-motion: reduce)');
-  let dichas = 0, proxima = 0, vez = 0, encima = false, activa = false, ultimoScroll = 0;
+  const movil = matchMedia('(max-width: 1023px)');
+  let dichas = 0, proxima = 0, dichaEn = 0, volar = true, vez = 0, encima = false, activa = false, ultimoScroll = 0;
   let turno, vuelve, paso, ideas;
   try {
     dichas = Number(sessionStorage.getItem(DICHAS)) || 0;
     proxima = Number(sessionStorage.getItem(PROXIMA)) || 0;
+    volar = sessionStorage.getItem(VISTA) !== '1';
+    sessionStorage.setItem(VISTA, '1');
   } catch { /* sin almacenamiento */ }
-  let volar = dichas === 0; // en las páginas siguientes ya está en su sitio
 
   const callar = (como = 'vuelve') => {
     clearTimeout(turno);
@@ -68,20 +70,24 @@ function darVida({ lex, esquina, lienzo, mente, boton, frases }) {
     lex.idea();
     turno = setTimeout(() => { mente.dataset.e = 'sale'; alSalir?.(); }, 380);
   };
+  const apuntar = (n, cuando) => {
+    dichas = n; proxima = cuando;
+    try { sessionStorage.setItem(DICHAS, n); sessionStorage.setItem(PROXIMA, cuando); } catch { /* sin almacenamiento */ }
+  };
   const hablar = () => {
     clearTimeout(turno);
-    if (!activa || performance.now() - ultimoScroll < 850) return; // al parar el scroll se vuelve a intentar
+    if (!activa) return;
+    if (performance.now() - ultimoScroll < 850) { turno = setTimeout(hablar, 900); return; } // cuando pare el scroll
     if (mente.dataset.e === 'sale') { callar(); turno = setTimeout(hablar, 240); return; }
     if (encima) { pensar(frases().clic); return; }
-    const una = pocas.matches;
+    const una = quieto.matches; // con movimiento reducido, una sola frase por visita
     if (una && dichas) return;
     const falta = proxima - Date.now();
     if (falta > 0) { turno = setTimeout(hablar, falta); return; }
     const lista = frases().lista;
     pensar(una ? lista[1] : lista[dichas % lista.length], () => {
-      dichas++;
-      proxima = Date.now() + pausa();
-      try { sessionStorage.setItem(DICHAS, dichas); sessionStorage.setItem(PROXIMA, proxima); } catch { /* sin almacenamiento */ }
+      dichaEn = performance.now();
+      apuntar(dichas + 1, Date.now() + pausa(movil.matches));
       turno = setTimeout(() => { callar(); hablar(); }, 4150);
     });
   };
@@ -122,8 +128,15 @@ function darVida({ lex, esquina, lienzo, mente, boton, frases }) {
     const empezar = () => { if (mia === vez) { activa = true; hablar(); } };
     if (quieto.matches || !volar) { volar = true; empezar(); return; }
     void lienzo.offsetWidth; // reinicia la animación si vuelve a entrar
+    // En pantallas táctiles se asoma desde abajo: cruzar la pantalla volando se veía a tirones
+    if (tactil) {
+      lienzo.dataset.e = 'asoma';
+      lex.hacer('saludo', 2000);
+      paso = setTimeout(empezar, 900);
+      return;
+    }
     lienzo.dataset.e = 'entra';
-    lex.scroll(1);
+    lex.caer();
     paso = setTimeout(() => {
       lienzo.dataset.e = 'aterriza';
       polvo();
@@ -149,6 +162,9 @@ function darVida({ lex, esquina, lienzo, mente, boton, frases }) {
     if (antes) return;
     if (!quieto.matches) lex.scroll(v);
     if (!activa) return;
+    // Si el scroll se lleva la frase antes de poder leerla, no cuenta: la repite al parar
+    if (dichaEn && mente.dataset.e === 'sale' && !encima && t - dichaEn < 1500) apuntar(dichas - 1, 0);
+    dichaEn = 0;
     callar('humo');
     clearTimeout(vuelve);
     vuelve = setTimeout(hablar, 900);
@@ -175,14 +191,15 @@ export default function LexEsquina({ abierto, momento, oscuro, lang, diagnostico
     const lienzo = lienzoRef.current;
     const canvas = document.createElement('canvas');
     lienzo.append(canvas);
+    const tactil = matchMedia('(pointer: coarse)').matches;
     const lex = new Lex(canvas, {
-      oscuro,
+      oscuro, tactil,
       gorro: esNavidad(new Date()), // gorro de Navidad en lugar de la estrella
       alListo: () => { setLista(true); propsRef.current.alListo(); },
       alFallar: () => propsRef.current.alFallar(),
     });
     vidaRef.current = darVida({
-      lex, lienzo,
+      lex, lienzo, tactil,
       esquina: esquinaRef.current,
       mente: menteRef.current,
       boton: botonRef.current,

@@ -4,7 +4,7 @@
     "title": "DASTAN X-TECH public agent API",
     "version": "1.0.0",
     "description": "Read-only endpoints for AI agents. No authentication. The MCP server is described by its MCP Server Card at /.well-known/mcp/server-card.json.",
-    "contact": { "name": "DASTAN X-TECH", "url": "https://dastanxtech.com", "email": "dastanxtech.services@gmail.com" }
+    "contact": { "name": "DASTAN X-TECH", "url": "https://dastanxtech.com", "email": "contacto@dastanxtech.com" }
   },
   "servers": [{ "url": "https://dastanxtech.com" }],
   "security": [],

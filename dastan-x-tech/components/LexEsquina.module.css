@@ -1,13 +1,13 @@
 /* Lex en 3D en la esquina (components/LexEsquina.jsx). Se descarga con ella, tras el primer gesto del visitante */
 .esquina {
   --tarjeta: #FFFFFF; --letra: #1A1722; --trazo: #2B2140; --polvo: #CFCBD6;
-  position: fixed; right: 20px; bottom: 14px; width: 164px; height: 164px; pointer-events: none;
+  position: fixed; right: 20px; bottom: 14px; width: 146px; height: 146px; pointer-events: none;
   transform-origin: 100% 100%; transition: transform 0.4s cubic-bezier(0.3, 1.3, 0.5, 1);
 }
 .oscuro { --tarjeta: #14121A; --letra: #F5F4EF; --trazo: #C7B3EB; --polvo: #322C3D; }
 .esquina[hidden] { display: none; }
 /* Con el chat abierto: más pequeña, debajo de la ventana y por delante de ella si levanta los brazos */
-.charla { transform: scale(0.6); z-index: 1001; }
+.charla { transform: scale(0.67); z-index: 1001; }
 
 /* El botón es algo más pequeño que el dibujo: el aire de alrededor no tapa los enlaces de la página */
 .boton {
@@ -18,8 +18,10 @@
 .lienzo { position: absolute; inset: 0; }
 .lienzo canvas { width: 100%; height: 100%; display: block; }
 .lienzo[data-e='entra'] { animation: vuela 0.8s cubic-bezier(0.3, 0.1, 0.3, 1) both; }
+.lienzo[data-e='asoma'] { animation: asoma 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
 .lienzo[data-e='aterriza'] { animation: cae 0.42s ease-out; }
 @keyframes vuela { 0% { transform: translate(46vw, -72vh) rotate(38deg) scale(0.45); } 100% { transform: none; } }
+@keyframes asoma { 0% { transform: translateY(45%) scale(0.7); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @keyframes cae {
   0% { transform: scale(1.16, 0.8); transform-origin: 50% 95%; }
   55% { transform: scale(0.95, 1.06); transform-origin: 50% 95%; }
@@ -41,7 +43,7 @@
 
 /* Bocadillo: tres puntos salen de la cabeza, crece desde la punta del pico (sin tocarla) y las palabras llegan una a una.
    data-e: piensa (puntos) → sale → vuelve (a la cabeza) o humo (al hacer scroll) */
-.mente { position: absolute; left: 50px; top: 36px; width: 0; height: 0; }
+.mente { position: absolute; left: 44px; top: 32px; width: 0; height: 0; }
 .mente > i {
   position: absolute; width: var(--d); height: var(--d); margin: calc(var(--d) / -2); left: var(--x); top: var(--y);
   border-radius: 50%; background: var(--tarjeta); border: 1.75px solid var(--trazo); opacity: 0;
@@ -77,11 +79,13 @@
 }
 
 @media (max-width: 760px) {
-  .esquina { width: 120px; height: 120px; right: 8px; }
-  .charla { transform: translateY(10px) scale(0.76); }
-  .mente { left: 36px; top: 25px; }
+  .esquina { width: 106px; height: 106px; right: 8px; }
+  .charla { transform: translateY(10px) scale(0.86); }
+  .mente { left: 32px; top: 22px; }
   .globo { font-size: 19px; padding: 8px 13px 9px; }
 }
+/* Sin desenfoque en pantallas táctiles: esta frase se va justo al empezar el scroll */
+@media (pointer: coarse) { .mente[data-e='humo'] .globo { animation-name: vuelve; } }
 @media (prefers-reduced-motion: reduce) {
   .esquina, .esquina * { animation: none !important; transition: none !important; }
 }

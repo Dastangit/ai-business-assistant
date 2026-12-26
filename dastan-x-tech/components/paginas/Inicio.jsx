@@ -66,7 +66,8 @@ function useRevelar() {
         e.target.classList.add('is-visto');
         observador.unobserve(e.target);
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
+    // En móvil empiezan antes de asomar: si no, con un scroll rápido parece que la página carga tarde
+    }, { rootMargin: matchMedia('(max-width: 900px), (pointer: coarse)').matches ? '0px 0px 25% 0px' : '0px 0px -8% 0px' });
     elementos.forEach((e) => observador.observe(e));
     return () => observador.disconnect();
   }, []);
@@ -75,11 +76,13 @@ function useRevelar() {
 export default function Inicio({ t, lang }) {
   useRevelar();
   const palabrasTitulo = t.titulo.trim().split(/\s+/).length;
-  // Cinta: los tres servicios con página propia, el diagnóstico gratis y los de IA (estos llevan a /servicios)
+  // Cinta: los tres servicios con página propia, el diagnóstico gratis y el resto (llevan a /servicios).
+  // Usa sus propios nombres (nombreCinta), más llanos que los del índice, donde los hay
   const cinta = [
-    ...t.servicios.tarjetas.map((s) => ({ texto: s.title, href: ruta(s.clave, lang) })),
+    ...t.servicios.tarjetas.map((s) => ({ texto: s.nombreCinta ?? s.title, href: ruta(s.clave, lang) })),
     { texto: t.servicios.cintaDiagnostico, href: ruta('auditoriaGratis', lang) },
-    ...t.servicios.ia.map((s) => ({ texto: s.title, href: ruta('servicios', lang) })),
+    ...t.servicios.ia.map((s) => ({ texto: s.nombreCinta ?? s.title, href: ruta('servicios', lang) })),
+    { texto: t.servicios.cintaMarketing, href: `${ruta('servicios', lang)}#bajo-pedido` },
   ];
   const equipo = FOTOS.map((foto, i) => ({ foto, ...t.equipo[i] }));
   // Preguntas frecuentes también como datos estructurados (FAQPage): mismas preguntas y respuestas que se ven

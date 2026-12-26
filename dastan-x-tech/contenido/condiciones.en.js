@@ -16,7 +16,7 @@ const t = {
         { tipo: 'p', contenido: <>DASTAN X-TECH, the trade name of <strong>Agustín Tamayo (Dastan)</strong>, with registered address in Puebla, Puebla, Mexico. We work remotely with businesses in any country.</> },
         { tipo: 'ul', contenido: [
           <>WhatsApp: <a href="https://wa.me/16055003653" className="text-link">+1 605 500 3653</a></>,
-          <>Email: <a href="mailto:dastanxtech.services@gmail.com" className="text-link">dastanxtech.services@gmail.com</a></>,
+          <>Email: <a href="mailto:contacto@dastanxtech.com" className="text-link">contacto@dastanxtech.com</a></>,
         ] },
       ],
     },

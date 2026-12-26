@@ -31,4 +31,4 @@ None. If a future service needs credentials (for example, acting inside a client
 
 ## Contact
 
-dastanxtech.services@gmail.com · WhatsApp +1 605-500-3653
+contacto@dastanxtech.com · WhatsApp +1 605-500-3653

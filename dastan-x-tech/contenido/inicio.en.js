@@ -54,13 +54,14 @@ const t = {
     grupoIa: 'Automation and AI',
     cinta: 'Our services',
     cintaDiagnostico: 'Free SEO report',
+    cintaMarketing: 'Marketing & Social Media',
     todos: 'See all services →',
     // No page of their own: each row opens the chat with its question. Names follow what people search (Semrush and Google, 28-Nov-2026)
     ia: [
       { title: 'AI WhatsApp Assistant', cta: 'Check pricing', text: 'A virtual receptionist that answers your WhatsApp 24/7, on a secondary business number.', mensaje: 'I want information about the Virtual WhatsApp Receptionist' },
-      { title: 'AI chatbot for your website', cta: 'Try it here', text: 'Answers your customers’ questions at any hour, using your business information.', mensaje: 'I want information about the 24/7 Automated Chat for my website' },
-      { title: 'AI automation for small businesses', cta: 'Tell us your case', text: 'Appointment reminders, quote follow-ups and review requests that run on their own, built with n8n and Make.', mensaje: 'I want to automate processes in my business' },
-      { title: 'CRM connected to WhatsApp', cta: 'See what’s included', text: 'Your contacts organized in a CRM, linked to your website and WhatsApp, so no customer slips through.', mensaje: 'I want information about a CRM for my business' },
+      { title: 'AI chatbot for your website', nombreCinta: 'Chatbot for your website', cta: 'Try it here', text: 'Answers your customers’ questions at any hour, using your business information.', mensaje: 'I want information about the 24/7 Automated Chat for my website' },
+      { title: 'AI automation for small businesses', nombreCinta: 'Business process automation', cta: 'Tell us your case', text: 'Appointment reminders, quote follow-ups and review requests that run on their own, built with n8n and Make.', mensaje: 'I want to automate processes in my business' },
+      { title: 'CRM for your customers', cta: 'See what’s included', text: 'Your contacts organized in a CRM, linked to your website form, so no customer slips through.', mensaje: 'I want information about a CRM for my business' },
     ],
     tarjetas: [
       {
@@ -78,6 +79,7 @@ const t = {
         capturaAlt: 'Business audit example: report for a fictional dental clinic with its scores and figures',
         label: '02 · Audit',
         title: 'Digital Business Audit',
+        nombreCinta: 'Business Audit',
         text: 'We pinpoint exactly where your business is losing time and money, with evidence, not guesswork.',
         items: ['Digital presence score out of 100.', 'Tech maturity score out of 5.', 'Process analysis.', 'A phased action plan.'],
         link: 'Discover the Digital Business Audit →',
@@ -88,6 +90,7 @@ const t = {
         capturaAlt: 'AEO audit report for dastanxtech.com with a score of 97 out of 100',
         label: '03 · AI & AEO',
         title: 'AI Search Optimization (AEO)',
+        nombreCinta: 'Google & AI Visibility',
         text: 'Get your business recommended by AI, not just found in Google searches.',
         items: ['Google Business Profile and social media in order.', 'Content AI can quote.', 'Reviews and trust signals.'],
         link: 'Explore AI Search Optimization →',
@@ -126,7 +129,7 @@ const t = {
       { p: 'How much does a small business website cost?', r: 'Our Web Design costs 100 USD, one-time: we rebuild your website with your real brand, your services and your WhatsApp one tap away.', enlace: { clave: 'blogPrecioWeb', texto: 'How much does a website cost in 2026? →' } },
       { p: 'Do you offer website maintenance?', r: 'Yes, for 35 USD a month with no lock-in: every month we check your website in Search Console and PageSpeed, fix errors, make small changes and send you a report on what improved and what to adjust next. We don’t promise rankings: we give you the data.', enlace: { clave: 'disenoWeb', texto: 'More about Web Design →' } },
       { p: 'How much does an AI chatbot cost?', r: 'The AI WhatsApp Assistant costs 150 USD to set up and 39 USD a month; the 24/7 Automated Chat for your website, 49 USD to set up and 15 USD a month. No lock-in: if you skip a month, the service pauses.' },
-      { p: 'What can a small business automate?', r: 'Whatever repeats every day: appointment reminders, quote follow-ups, review requests, or moving contacts from your website and WhatsApp into a CRM. A one-off automation costs from 70 USD, one-time, and is set up in your own accounts.' },
+      { p: 'What can a small business automate?', r: 'Whatever repeats every day: appointment reminders, quote follow-ups, review requests, or moving contacts from your website into a CRM. A one-off automation costs from 70 USD, one-time, and is set up in your own accounts.' },
       { p: 'How do I get my business to show up in ChatGPT?', r: 'AI recommends businesses it understands and trusts: a clear website it can quote, a complete Google Business Profile and reviews. That is what we call AI Search Optimization (AEO).', enlace: { clave: 'blogChatgpt', texto: 'How to show up in ChatGPT →' } },
       { p: 'Do you work with businesses outside the United States?', r: 'Yes. We work 100% remotely with businesses in the United States, Mexico, Colombia, Spain and the rest of the world. Outside Mexico you pay by PayPal in USD or bank transfer.' },
     ],

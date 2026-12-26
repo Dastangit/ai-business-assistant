@@ -123,6 +123,18 @@ function alPrimerGesto(hacer) {
   return quitar;
 }
 
+// Espera a que la página lleve un momento sin moverse (5 s como mucho): preparar a Lex en pleno scroll lo frenaba en el móvil
+function alParar(hacer) {
+  let turno;
+  const fin = () => { clearTimeout(turno); clearTimeout(tope); window.removeEventListener('scroll', otraVez); };
+  const listo = () => { fin(); hacer(); };
+  const otraVez = () => { clearTimeout(turno); turno = setTimeout(listo, 300); };
+  const tope = setTimeout(listo, 5000);
+  window.addEventListener('scroll', otraVez, { passive: true });
+  otraVez();
+  return fin;
+}
+
 // diagnostico: dónde se pide el diagnóstico SEO gratis en la página actual.
 // 'chat' = botón en el chat; 'final' = botón al final de la página; 'ninguno' = no se ofrece (AEO y sus guías);
 // 'web' = no se ofrece y Lex se centra en el Diseño web (guía de cuánto cuesta una web).
@@ -238,14 +250,20 @@ export default function ChatWidget({ couponApplied = false, diagnostico = 'chat'
   }, []);
 
   // Lex en 3D sustituye al botón redondo: se descarga tras el primer gesto, cuando el navegador está libre.
+  // Si ya salió en esta visita (otra página, cambio de idioma), no espera al gesto.
   // Hasta que está lista, y si el equipo no puede con ella, se queda el botón de siempre
   const [Lex, setLex] = useState(null);
   const [lexLista, setLexLista] = useState(false);
   useEffect(() => {
     let vivo = true;
     const cargar = () => import('./LexEsquina').then((m) => { if (vivo) setLex(() => m.default); }).catch(() => { /* queda el botón */ });
-    const quitar = alPrimerGesto(() => (window.requestIdleCallback ? window.requestIdleCallback(cargar, { timeout: 1500 }) : setTimeout(cargar, 200)));
-    return () => { vivo = false; quitar(); };
+    const enCalma = () => (window.requestIdleCallback ? window.requestIdleCallback(cargar, { timeout: 1500 }) : setTimeout(cargar, 200));
+    let vista = false;
+    try { vista = sessionStorage.getItem('lex-vista') === '1'; } catch { /* sin almacenamiento */ }
+    let quitarParada;
+    const preparar = () => { quitarParada = alParar(enCalma); };
+    const quitar = vista ? preparar() : alPrimerGesto(preparar);
+    return () => { vivo = false; quitar?.(); quitarParada?.(); };
   }, []);
 
   // Si el foco estaba en el botón de siempre cuando Lex lo sustituye, pasa a ella (teclado)

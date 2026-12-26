@@ -5,7 +5,7 @@ import s from './TarjetaDigital.module.css';
 
 const WHATSAPP = '+1 605 500 3653';
 const WA_URL = 'https://wa.me/16055003653?text=Hola%20Agust%C3%ADn%2C%20vi%20tu%20tarjeta';
-const CORREO = 'dastanxtech.services@gmail.com';
+const CORREO = 'contacto@dastanxtech.com';
 const WEB_URL = 'https://dastanxtech.com/?t=2'; // t=2: visitas desde la tarjeta digital (t=1 es la impresa)
 
 const SERVICIOS = [

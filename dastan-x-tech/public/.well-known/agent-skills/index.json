@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Answer questions about DASTAN X-TECH (services, fixed prices in USD, how to hire, contact) and read any page of dastanxtech.com as Markdown. Use when a user asks about this consultancy, wants a website, a business audit or AEO (SEO for AI assistants), or asks how to contact it.",
       "url": "https://dastanxtech.com/.well-known/agent-skills/consultar-dastan-x-tech/SKILL.md",
-      "digest": "sha256:ed13aa61ce5fc76ff4b07629ed97a608725f61a4ec84342a939f76f19458db5f"
+      "digest": "sha256:251e14fbb523bbe96e9380617d6a13fce16b1fd07cd35e2376de5cd092e4ceba"
     }
   ]
 }
