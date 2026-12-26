@@ -162,12 +162,13 @@ function darVida({ lex, tactil, esquina, lienzo, mente, boton, frases }) {
     sobreBoton = cta;
     if (activa && !encima) lex.hacer(cta ? 'bien' : 'idle');
   }), { passive: true, signal });
-  // Con el scroll se desplaza hacia donde va la página y vuelve al parar. Es CSS: no cuesta un dibujo nuevo
+  // Con el scroll se desplaza hacia donde va la página y vuelve al parar. Es CSS: no cuesta un dibujo nuevo.
+  // El gesto (caer agarrada al aro o impulsarse) lo hace lex.scroll
   let quietud, rumbo = 0;
   const desplazar = (v) => {
     const nuevo = Math.abs(v) < 0.05 ? rumbo : Math.sign(v);
     clearTimeout(quietud);
-    quietud = setTimeout(() => { rumbo = 0; delete lienzo.dataset.scroll; }, 140);
+    quietud = setTimeout(() => { rumbo = 0; delete lienzo.dataset.scroll; }, 160);
     if (nuevo === rumbo) return;
     rumbo = nuevo;
     lienzo.dataset.scroll = nuevo > 0 ? 'baja' : 'sube';

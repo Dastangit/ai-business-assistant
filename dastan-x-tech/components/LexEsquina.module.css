@@ -27,6 +27,7 @@
 .lienzo[data-e='entra'] { animation: vuela 0.8s cubic-bezier(0.3, 0.1, 0.3, 1) both; }
 .lienzo[data-e='asoma'] { animation: asoma 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
 .lienzo[data-e='aterriza'] { animation: cae 0.42s ease-out; }
+@keyframes tiembla { from { translate: -0.6px -1px; } to { translate: 0.6px 1px; } }
 @keyframes vuela { 0% { transform: translate(46vw, -72vh) rotate(38deg) scale(0.45); } 100% { transform: none; } }
 @keyframes asoma { 0% { transform: translateY(45%) scale(0.7); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @keyframes cae {
@@ -94,6 +95,8 @@
 /* Pantallas táctiles: sin desenfoque (esta frase se va justo al empezar el scroll) y el texto sale con el globo,
    de una pieza: animar cada palabra por separado se veía a tirones */
 @media (pointer: coarse) {
+  /* Mientras cae o sube, el 3D mantiene la postura y tiembla con esto, que no gasta dibujos */
+  .lienzo[data-scroll] canvas { animation: tiembla 0.09s ease-in-out 0.4s infinite alternate; }
   .mente[data-e='humo'] .globo { animation-name: vuelve; }
   .mente[data-e='sale'] .globo span { animation: none; }
 }
