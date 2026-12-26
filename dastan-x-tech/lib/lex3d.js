@@ -121,6 +121,7 @@ const POSE = {
   pulgar: [.30, .27, -.30, .30, 1, 1],
   arriba: [1.05, .42, .1, .06, 0, 0],
   abajo: [-1.45, .47, 0, .02, .5, 0],
+  brazada: [-.15, .44, 0, .06, 0, 0],
 };
 const ARO = { r: .87, cintura: -.08, hombro: [.525, -.01] };
 // Crema y violeta. aro (también el destello): [sobre claro, sobre oscuro]
@@ -131,7 +132,7 @@ const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 export default class Lex {
   // alListo: ya puede dibujarse · alFallar: sin WebGL, sin tarjeta gráfica o demasiado lenta (queda el botón de siempre)
   constructor(canvas, { oscuro = false, gorro = false, tactil = false, alListo, alFallar } = {}) {
-    Object.assign(this, { c: canvas, oscuro, gorro, tactil, alFallar, modo: 'idle', mirada: null, hasta: 0, dir: 0, dirFin: 0, dirIni: 0, leve: 0, leveFin: 0, quietaHasta: 0, T: 0, foto: false, m: {}, visible: true, nitidez: tactil ? 3 : 2, minima: tactil ? 2 : 1.5, lentos: 0, medidos: 0, muyLentos: 0, vivaHasta: 0 });
+    Object.assign(this, { c: canvas, oscuro, gorro, tactil, alFallar, modo: 'idle', mirada: null, hasta: 0, dir: 0, dirFin: 0, dirIni: 0, leve: 0, leveFin: 0, agarra: 0, scrollHasta: 0, vel: 0, coste: 0, T: 0, foto: false, m: {}, visible: true, nitidez: tactil ? 3 : 2, minima: tactil ? 2 : 1.5, lentos: 0, medidos: 0, muyLentos: 0, vivaHasta: 0 });
     this.quieto = matchMedia('(prefers-reduced-motion: reduce)');
     this.raton = { x: null, y: null };
     this.fin = new AbortController();
@@ -158,7 +159,9 @@ export default class Lex {
       gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); // espera a que termine de dibujar
       if (!vuelta++) { this.raf = requestAnimationFrame(calentar); return; }
       const ms = performance.now() - antes;
-      if (ms > 9) this.nitidez = Math.max(this.minima, this.nitidez * Math.sqrt(9 / ms));
+      const nitida = this.nitidez;
+      if (ms > 9) this.nitidez = Math.max(this.minima, nitida * Math.sqrt(9 / ms));
+      this.coste = ms * (this.nitidez / nitida) ** 2; // lo que tardará cada dibujo, en ms
       this.previo = performance.now(); this.pintado = null;
       this.io.observe(canvas);
       this.raf = requestAnimationFrame(bucle);
@@ -198,14 +201,22 @@ export default class Lex {
   // La estrella da un salto: se le acaba de ocurrir algo
   idea() { if (this.m.ay && !this.quieto.matches) this.m.ay.v += 1.6; }
   // La entrada volando: cae y se agarra al aro
-  caer() { this.dir = 1; this.dirIni = performance.now(); this.dirFin = this.dirIni + 480; }
-  // Scroll de la página (v en px/ms, > 0 si baja): mira hacia donde va, levanta los brazos y el aro llega tarde.
-  // El desplazamiento lo pone LexEsquina con CSS. En pantallas táctiles no se dibuja mientras tanto (la tarjeta gráfica
-  // queda entera para mover la página) y el gesto sale al parar
+  caer() { this.dir = 1; this.dirIni = performance.now(); this.agarra = this.dirIni + 190; this.dirFin = this.dirIni + 480; }
+  // Scroll de la página (v en px/ms, > 0 si baja). Al bajar cae: el aro se le escapa por arriba, lo agarra y se cuelga de él.
+  // Al subir se impulsa con los brazos y mira hacia arriba. Acaba casi a la vez que el scroll, y si es muy lento solo
+  // mira hacia donde va. El desplazamiento lo pone LexEsquina con CSS.
+  // En pantallas táctiles el gesto se dibuja con cuentagotas (ver pintar), para no quitarle fluidez a la página
   scroll(v) {
     const t = performance.now();
-    this.leve = Math.max(-1, Math.min(1, v / 1.5)); this.leveFin = t + 120; this.vivaHasta = t + 700;
-    if (this.tactil) { this.quietaHasta = t + 140; this.leveFin = t + 280; }
+    // Media de los últimos avisos: un salto suelto en un scroll lento no la hace caer
+    v = this.vel = ((t < this.scrollHasta ? this.vel : 0) + v) / 2;
+    const d = Math.sign(v), va = Math.abs(v);
+    this.vivaHasta = t + 700; this.scrollHasta = t + 140;
+    if (va > .15 || (va > .02 && d === this.dir)) {
+      // Con la rueda el scroll va a golpes: si aún no ha soltado el aro, sigue agarrada en vez de empezar de nuevo
+      if (d !== this.dir) { this.dir = d; this.dirIni = t; this.agarra = this.m.aroY?.x > .4 ? 0 : t + 190; }
+      this.dirFin = Math.max(this.dirFin, t + 180); this.leve = 0;
+    } else if (!this.dir) { this.leve = Math.max(-1, Math.min(1, v / .3)) * .5; this.leveFin = t + (this.tactil ? 280 : 120); }
   }
   // Muelle hacia obj. Si el fotograma tardó mucho se avanza en pasos cortos: sigue estable y a su velocidad real
   mu(k, obj, dt, r = 120, a = 14) {
@@ -215,22 +226,25 @@ export default class Lex {
   }
   pintar(ahora) {
     if (!this.visible || document.hidden) { this.previo = ahora; return; }
-    if (ahora < this.quietaHasta) { this.previo = ahora; return; }
+    // Táctil y con la página en marcha: dibuja el arranque del gesto usando como mucho una cuarta parte del tiempo de la
+    // tarjeta gráfica y luego mantiene la postura; el temblor de la caída lo pone el CSS
+    const frugal = this.tactil && ahora < this.scrollHasta;
+    if (frugal && (!this.dir || ahora - this.dirIni > 650)) { this.previo = ahora; return; }
     if (this.hasta && ahora > this.hasta) this.hacer('idle');
     if (ahora > this.leveFin) this.leve = 0;
     // En reposo, 30 fps: gasta la mitad. Con un gesto (y mientras vuelve de él), hasta 60-90
     const viva = this.modo !== 'idle' || this.dir || this.leve || ahora < this.vivaHasta;
-    if (ahora - this.previo < (viva ? 10 : 30)) return;
+    if (ahora - this.previo < (frugal ? Math.max(30, this.coste * 4) : viva ? 10 : 30)) return;
+    if (this.dir && ahora > this.dirFin) this.dir = 0;
     const c = this.c, ancho = c.clientWidth || (innerWidth <= 760 ? 106 : 146); // oculta mide 0: su tamaño en LexEsquina.module.css
-    const parado = this.quieto.matches || this.foto, clave = [this.oscuro, this.gorro, this.modo, this.mirada, ancho].join();
+    const parado = this.quieto.matches || this.foto, clave = [this.oscuro, this.gorro, this.modo, this.mirada, this.dir, ancho].join();
     if (parado && this.pintado === clave) return;
     if (parado) this.m = {};
-    else if (this.modo !== 'idle' || this.dir) this.vigilar(ahora - this.previo);
+    else if (!frugal && (this.modo !== 'idle' || this.dir)) this.vigilar(ahora - this.previo);
     if (this.fin.signal.aborted) return;
     const dt = Math.min((ahora - this.previo) / 1000, .1); this.previo = ahora;
     if (!parado) this.T += dt; // tiempo propio: tras una pausa sigue donde estaba, sin saltos
     const T = parado ? 0 : this.T;
-    if (this.dir && ahora > this.dirFin) this.dir = 0;
     const cae = this.dir > 0, sube = this.dir < 0;
     const r = c.getBoundingClientRect(), dpr = Math.min(Math.max(devicePixelRatio || 1, 1.6), this.nitidez);
     const w = Math.round(ancho * dpr), h = w;
@@ -257,10 +271,13 @@ export default class Lex {
     if (M === 'bien') der[0] += Math.sin(T * 6) * .05;
     if (M === 'idle') { izq[0] += Math.sin(T * 1.7) * .05; der[0] += Math.sin(T * 1.7 + .6) * .05; }
     izq[0] += Math.abs(g) * .55; der[0] += Math.abs(g) * .55;
-    if (sube) { izq = p('abajo'); der = p('abajo'); izq[0] += Math.sin(T * 15) * .03; der[0] += Math.sin(T * 15 + 1) * .03; }
+    // Al subir da una brazada: abre los brazos y los empuja hacia abajo
+    const brazada = sube && !parado && ahora - this.dirIni < 130;
+    if (brazada) { izq = p('brazada'); der = p('brazada'); }
+    else if (sube) { izq = p('abajo'); der = p('abajo'); izq[0] += Math.sin(T * 15) * .03; der[0] += Math.sin(T * 15 + 1) * .03; }
     // El aro: en la cintura; al caer se le escapa por arriba, ella lo agarra y tira de él
-    const suelto = cae && ahora - this.dirIni < 230, viento = Math.sin(T * 14);
-    const aY = this.mu('aroY', cae ? (suelto ? 1.0 : .74 + Math.sin(T * 19) * .025) : ARO.cintura + (sube ? -.05 : Math.sin(T * 1.7 - .8) * .02) + g * .16, dt, cae ? 260 : 130, cae ? 20 : 11);
+    const suelto = cae && !parado && ahora < this.agarra, viento = Math.sin(T * 14);
+    const aY = this.mu('aroY', cae ? (suelto ? .83 : .74 + Math.sin(T * 19) * .025) : ARO.cintura + (sube ? -.05 : Math.sin(T * 1.7 - .8) * .02) + g * .16, dt, cae ? 260 : 130, cae ? 20 : 11);
     const aG = this.mu('aroG', cae ? viento * .1 : -.17 + Math.sin(T * 1.1) * .04 - lx * .06, dt, 140, 10);
     const aI = this.mu('aroI', cae ? -.2 : sube ? .2 : .32 + Math.sin(T * .9) * .03, dt, 110, 11);
     if (cae) [izq, der] = [-1, 1].map(l => {
@@ -269,7 +286,7 @@ export default class Lex {
     });
     const rig = cae && !suelto ? 420 : 240, fre = cae && !suelto ? 34 : 22;
     const I = izq.map((v, i) => this.mu('i' + i, v, dt, rig, fre)), D = der.map((v, i) => this.mu('d' + i, v, dt, rig, fre));
-    const y = Math.sin(T * 1.7) * .04 + (M === 'feliz' ? Math.abs(Math.sin(T * 6)) * .1 : 0) + (cae ? -.16 : sube ? .1 : 0) - g * .06;
+    const y = Math.sin(T * 1.7) * .04 + (M === 'feliz' ? Math.abs(Math.sin(T * 6)) * .1 : 0) + (cae ? -.16 : brazada ? -.05 : sube ? .1 : 0) - g * .06;
     const inclina = cae ? viento * .04 : sube ? 0 : M === 'saludo' ? -.13 : M === 'bien' ? .08 : Math.sin(T * .8) * .03;
     const gl = this.gl, n = this.u;
     gl.viewport(0, 0, w, h); gl.uniform2f(n.uRes, w, h); gl.uniform1f(n.uT, T); gl.uniform2f(n.uLook, lx, ly);
